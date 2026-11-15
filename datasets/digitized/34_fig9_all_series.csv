@@ -1,0 +1,45 @@
+panel,series,N,y,y_err,method,note
+left,model,2,,,occluded,hidden behind bold real-robot diamond
+left,model,3,,,occluded,merged with diamond bottom vertex and bar cap
+left,model,4,,,occluded,merged with diamond top vertex
+left,model,5,0.9909,0.1219,centroid+caps,asterisk inside diamond hollow; thick caps 424.0/478.0
+left,model,6,1.3849,,centroid,asterisk separate; caps not attributable
+left,model,7,1.6761,0.1411,asterisk_cluster,cap_asym 0.2px
+left,model,8,1.9312,0.1625,asterisk_cluster,cap_asym 1.0px
+left,model,9,2.1298,0.158,asterisk_cluster,cap_asym 1.0px
+left,model,10,2.3025,0.1445,asterisk_cluster,cap_asym 0.2px
+left,model,11,2.4458,0.1479,asterisk_cluster,cap_asym 1.2px
+left,model,12,1.6633,0.1185,asterisk_cluster,cap_asym 0.6px
+left,model,13,0.0,,on_axis_zero,asterisk on axis; exact 0 per text
+left,real_robots,2,0.1817,,diamond_extent,max_width=31px
+left,real_robots,3,0.4165,,diamond_extent,max_width=31px
+left,real_robots,4,0.5451,,diamond_extent,max_width=31px
+left,real_robots,5,0.9989,,diamond_extent,max_width=30px
+left,real_robots,6,1.2698,,diamond_extent,max_width=32px
+left,webots,2,,,occluded,hidden behind bold real-robot diamond
+left,webots,3,,,occluded,hidden behind bold real-robot diamond
+left,webots,4,0.6567,,centroid,"open diamond, 100px"
+left,webots,5,1.0395,0.1332,bar_center,thin caps 411.0/470.0; marker occluded by real diamond
+left,webots,6,1.5148,0.0722,centroid+caps,caps 318.0/350.0 symmetric about diamond
+right,model,2,0.0619,0.0201,bar_center,thick caps 516.5/592.0; asterisk centroid row 553.6 agrees; overlaps webots
+right,model,3,0.1145,,centroid,"asterisk below diamond; top cap occluded, sd n/a"
+right,model,4,0.1549,,centroid,"asterisk separate; cap pairing ambiguous, sd n/a"
+right,model,5,0.2046,0.0303,bar_center,thick caps 230.0/343.5; asterisk merged with real diamond hollow
+right,model,6,0.2304,,centroid,"asterisk separate; cap pairing ambiguous, sd n/a"
+right,model,7,0.2394,0.0203,asterisk_cluster,cap_asym 0.5px
+right,model,8,0.2408,0.0203,asterisk_cluster,cap_asym 0.0px
+right,model,9,0.236,0.0177,asterisk_cluster,cap_asym 0.2px
+right,model,10,0.2301,0.0148,asterisk_cluster,cap_asym 0.2px
+right,model,11,0.2232,0.0135,asterisk_cluster,cap_asym 0.2px
+right,model,12,0.1394,0.0097,asterisk_cluster,cap_asym 1.2px
+right,model,13,0.0,,on_axis_zero,asterisk on axis; exact 0 per text
+right,real_robots,2,0.0946,,diamond_extent,max_width=29px
+right,real_robots,3,0.1406,,diamond_extent,max_width=29px
+right,real_robots,4,0.1348,,diamond_extent,max_width=29px
+right,real_robots,5,0.1999,,diamond_extent,max_width=30px
+right,real_robots,6,0.212,,diamond_extent,max_width=29px
+right,webots,2,0.0634,,centroid,overlaps model asterisk; +-0.002
+right,webots,3,,,occluded,inside bold real-robot diamond
+right,webots,4,0.1661,,centroid,"open diamond, 77px"
+right,webots,5,0.2024,0.0207,bar_center,thin caps 252.0/329.7; marker merged with real diamond top
+right,webots,6,0.2512,,centroid,"open diamond, 86px"

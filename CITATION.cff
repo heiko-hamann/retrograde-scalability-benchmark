@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use these data or this code, please cite the paper (preferred-citation) and this repository."
+title: "Retrograde scalability benchmark: data and code for 'Can Scalability Laws Extrapolate?'"
+type: dataset
+authors:
+  - family-names: Hamann
+    given-names: Heiko
+    affiliation: "University of Konstanz"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/heiko-hamann/retrograde-scalability-benchmark"
+keywords:
+  - scalability
+  - curve fitting
+  - model selection
+  - extrapolation
+  - swarm robotics
+  - benchmark
+# Fill in when the archived copy exists (for example on Zenodo):
+# doi: "10.5281/zenodo.XXXXXXX"
+# version: "1.0.0"
+# date-released: "2026-MM-DD"
+preferred-citation:
+  type: article
+  title: "Can Scalability Laws Extrapolate? A Cross-Domain Benchmark of Retrograde Performance Curves"
+  authors:
+    - family-names: Hamann
+      given-names: Heiko
+      affiliation: "University of Konstanz"
+  notes: "Manuscript submitted for publication."
+  # doi: "10.xxxx/..."
+  # year: 2026

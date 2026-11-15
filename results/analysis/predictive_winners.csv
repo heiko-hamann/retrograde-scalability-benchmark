@@ -1,0 +1,37 @@
+dataset_id,dataset_label,description,n_data,aicc_winner,loocv_winner,loocv_best_rmse,holdout_winner,holdout_best_rmse,aicc_loocv_agree,loocv_mean_baseline_rmse,holdout_mean_baseline_rmse,excluded
+1,ds01,Car traffic (1_carTraffic),77,electrolyte2,double_power,27.0577,f,26.7267,False,113.604,107.51,False
+2,ds02,Car traffic (2_carTraffic),275,double_power,logistic,357.782,double_power,358.971,False,483.584,467.086,False
+3,ds03,Denebourg ant foraging,5,linear,lognormal_peak,31.7964,,,False,109.583,,True
+4,ds04,Lerman robot foraging (y inverted),10,lognormal_peak,lognormal_peak,113.955,,,True,222.493,,False
+5,ds05,Task allocation (BruPin 2014),52,sqrt_affine,sqrt_affine,1.51521,sqrt_affine,1.84688,True,116.621,119.859,False
+6,ds06,Ma swarm performance,24,planck,planck,0.0738879,planck,0.0731017,True,0.352959,0.35229,False
+7,ds07,Bucket brigading (7a),8,electrolyte,electrolyte2,3.64678,,,False,20.7187,,False
+8,ds08,Lerman-Galstyan foraging (8a),39,gen_hamann,gen_hamann,2.03336e-05,gen_hamann,2.31781e-05,True,0.000977891,0.000959684,False
+9,ds09,Rosenfeld team coordination (9a),29,double_power,planck,0.779012,double_power,0.782116,False,6.46424,6.40598,False
+10,ds10,Hamann ARCS 2018 network,44,richards,richards,0.0112123,richards,0.011921,True,0.0511614,0.0505645,False
+11,ds11,Taxis success rate,51,gamma_peak,planck,0.049739,gamma_peak,0.0468348,False,0.354178,0.367526,False
+12,ds12,Car traffic (duplicate of ds01),77,electrolyte2,electrolyte2,26.8134,f,26.4521,True,108.138,106.659,True
+13,ds13,"HNO₃ electrolyte conductivity, 20 °C isotherm (Haase 1965; file 13_20)",12,electrolyte2,gen_hamann,0.0425935,,,False,0.284723,,False
+14,ds14,"Collective response to a localised perturbation vs number of interacting neighbours (Mateo, Kuan & Bouffanais 2017, Sci. Rep. 7:10388, random topology)",20,gen_hamann,gen_hamann,0.00333836,gen_hamann,0.00329507,True,0.0543085,0.0553627,False
+15,ds15,Coverage (y²/x transform),20,hamel,gunther,10.6407,gunther,10.835,False,57.7816,55.9985,False
+16,ds16,Heterogeneous swarm tracking (arXiv:2207.13523),37,double_power,double_power,0.00595234,double_power,0.0049928,True,0.0562885,0.0544883,False
+17,ds17,Collective chase-escape dynamics,14,richards,richards,4.49555,,,True,38.6126,,False
+18,ds18,Competitive multi-swarm puck collection,10,gamma_peak,gen_hamann,1.53644,,,False,13.291,,False
+19,ds19,LiPF6 electrolyte conductivity vs salt fraction,11,gen_hamann,gen_hamann,0.100744,,,True,1.49431,,False
+20,ds20,Distributed odor source localization,10,hamann,planck,0.00122453,,,False,0.00666955,,False
+21,ds21,Cooperative excavation completion time,8,power_law,quad_peak,7.05939,,,False,17.9909,,True
+22,ds22,MySQL scalability (sysbench OLTP RW),18,gen_hamann,gen_hamann,891.741,gen_hamann,841.385,True,4937.43,4933.27,False
+23,ds23,Robot swarm object manipulation reward,15,f,planck,0.000167534,planck,0.000148424,False,0.00118308,0.00106386,False
+24,ds24,Juvenile trout foraging success vs group size,66,gumbel,gumbel,2.65647,gumbel,2.9347,True,3.55856,3.79666,False
+25,ds25,Automated warehousing multi-robot throughput,52,double_power,double_power,0.267574,double_power,0.241317,True,1.28116,1.29978,False
+26,ds26,"N-bead swimmer locomotion (neuroevolution, rise-then-fall)",26,gen_hamann,gunther,0.00128345,gunther,0.00124243,False,0.00440878,0.00433626,False
+27,ds27,"Multi-robot foraging throughput (s=6, d=1)",35,double_power,double_power,1.20736,double_power,1.19231,True,4.45977,4.48244,False
+28,ds28,Collective decision accuracy vs competition,27,richards,richards,0.0343752,richards,0.0331973,True,0.116112,0.116263,False
+29,ds29,Zero-temperature Ising dynamics on random graphs: mean absorption time vs mean degree (not an order parameter; a relaxation time),41,double_power,double_power,13.0095,double_power,13.4945,True,200.328,204.163,False
+30,ds30,Sailfish group hunting attack rate,59,gunther,double_power,0.193388,gunther,0.260377,False,1.60764,1.70068,False
+31,ds31,Multi-robot foraging collected items (4 areas),13,double_power,double_power,82.1888,,,True,334.591,,False
+32,ds32,PDE solver scalability,15,richards,gumbel,6.06464e-09,logistic,4.99352e-09,False,1.75851e-07,1.80694e-07,False
+33,ds33,LiFePO4 battery fast charge performance,25,gen_hamann,gen_hamann,0.069589,gen_hamann,0.0499023,True,1.89706,1.88721,False
+34,ds34,"Stick pulling, real robots (Ijspeert et al. 2001, Fig. 9 left). n=5 (N=2..6) — EXCLUDED from aggregates on sample-size grounds: AICc's n-k-1 denominator is undefined at k=4 and near-degenerate at k=3, so only k<=2 functions are comparable. Its scientific value is as the truncated window whose ground truth we possess independently (ARGoS toys 107-109); see docs/RESULTS_STICK_PULLING.md and datasets/digitized/34_README.md",5,linear,electrolyte,0.0743105,,,False,0.495437,,True
+40,ds40,"LMAPF-R2 lifelong MAPF throughput, Paris_1_256_small map (Causal PIBT). The published window ends BEFORE the peak (N*=384) — see docs/RESULTS_LMAPF.md B3",10,mm,amdahl,0.0436374,,,True,0.212416,,False
+41,ds41,"Stick pulling, ARGoS regeneration (envelope: optimal total collaboration rate over gripping time, N=2..32, 120 seeds/point; superlinear onset at low N; our own generated data, datasets/generated/toy_stick_pulling_envelope.csv). Registered 30 Aug 2026, v2-only",31,hamann,hamann,0.0592813,planck,0.0592154,True,0.463512,0.428395,False

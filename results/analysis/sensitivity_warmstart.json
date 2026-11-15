@@ -1,0 +1,11 @@
+{
+ "n_identical": 81,
+ "n_cells": 81,
+ "warm_better_train": 71,
+ "cold_better_train": 1,
+ "n_pairs": 2255,
+ "cold_median_rank": 5.0,
+ "warm_median_rank": 5.0,
+ "cold_is_best": 15,
+ "warm_is_best": 15
+}

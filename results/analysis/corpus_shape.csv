@@ -1,0 +1,37 @@
+dataset_id,label,n,decline,curve_shape,shape_name,transform,x_variable,x_type,in_corpus_v2
+1,ds01,77,0.7817,R,retrograde,—,vehicle accumulation,count,True
+2,ds02,275,0.4921,R,retrograde,—,vehicle density (veh/km),density,True
+3,ds03,5,0.0711,m,mild decline,—,group size N,count,False
+4,ds04,10,0.4669,R,retrograde,1200 - t,group size N,count,True
+5,ds05,52,0.0183,S,monotone / saturating,—,group size N,count,True
+6,ds06,24,0.9528,R,retrograde,—,control parameter,coupling,True
+7,ds07,8,0.3219,R,retrograde,—,group size N,count,True
+8,ds08,39,0.981,R,retrograde,—,group size N,count,True
+9,ds09,29,0.892,R,retrograde,—,group size N,count,True
+10,ds10,44,0.2124,m,mild decline,—,sensor range r,coupling,True
+11,ds11,51,1.0,R,retrograde,—,group size N,count,True
+12,ds12,77,0.7817,R,retrograde,—,group size N,count,False
+13,ds13,12,0.9426,R,retrograde,—,HNO₃ concentration (wt%),composition,True
+14,ds14,20,0.9756,R,retrograde,—,interacting neighbours k,count,True
+15,ds15,20,0.9638,R*,retrograde in a derived metric only (raw curve monotone),y^2/x  (raw coverage monotone),group size N,count,True
+16,ds16,37,0.7462,R,retrograde,—,group size N,count,True
+17,ds17,14,0.0636,m,mild decline,—,group size N,count,True
+18,ds18,10,0.815,R,retrograde,—,group size N,count,True
+19,ds19,11,0.7523,R,retrograde,—,salt mole fraction,composition,True
+20,ds20,10,0.6492,R,retrograde,—,group size N,count,True
+21,ds21,8,0.8993,R,retrograde,—,group size N,count,False
+22,ds22,18,0.731,R,retrograde,—,client threads,count,True
+23,ds23,15,0.5826,R,retrograde,—,group size N,count,True
+24,ds24,66,0.7494,R,retrograde,—,group size N,count,True
+25,ds25,52,0.9651,R,retrograde,—,group size N,count,True
+26,ds26,26,0.5004,R,retrograde,—,group size N,count,True
+27,ds27,35,0.9828,R,retrograde,—,group size N,count,True
+28,ds28,27,0.2231,m,mild decline,—,competition strength β,coupling,True
+29,ds29,41,0.9996,R,retrograde,—,mean degree,coupling,True
+30,ds30,59,0.9913,R,retrograde,—,group size N,count,True
+31,ds31,13,0.2262,m,mild decline,—,group size N,count,True
+32,ds32,15,0.0114,S,monotone / saturating,—,MPI ranks,count,True
+33,ds33,25,0.7036,R,retrograde,—,C-rate,composition,True
+34,ds34,5,0.305,R,retrograde,—,number of robots,count,False
+40,ds40,10,0.0232,S,monotone / saturating,—,number of agents,count,True
+41,ds41,31,0.4429,R,retrograde,—,number of robots,count,True

@@ -1,0 +1,8 @@
+# Versions of the Python 3.11.6 environment that produced the stored results
+# (read from that interpreter on 15 Nov 2026).  Python 3.11 is required:
+# numpy 1.24 has no wheels for Python 3.13 or later.
+numpy==1.24.3
+scipy==1.10.1
+pandas==2.1.4
+matplotlib==3.8.2
+sympy==1.14.0

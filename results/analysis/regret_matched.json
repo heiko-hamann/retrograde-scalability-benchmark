@@ -1,0 +1,87 @@
+{
+ "bins": [
+  "1-2x",
+  "2-4x",
+  "4-8x",
+  "8-infx"
+ ],
+ "by_ladder": {
+  "P": {
+   "bin_diffs": {
+    "2-4x": 0.3405745,
+    "4-8x": 0.5063047399999999,
+    "8-infx": 0.041019700000000006
+   },
+   "n_cells": 64,
+   "n_datasets": 18,
+   "n_datasets_both_strata": 14,
+   "n_post": 12,
+   "n_pre": 38,
+   "p_block": 0.01998001998001998,
+   "p_perm": 0.029970029970029972,
+   "populated_bins": [
+    "2-4x",
+    "4-8x",
+    "8-infx"
+   ],
+   "post_median": 0.03538505,
+   "pre_higher_in_all_bins": true,
+   "pre_median": 0.341958,
+   "stat": 0.37085501333333326
+  },
+  "S": {
+   "bin_diffs": {
+    "1-2x": 0.02178293
+   },
+   "n_cells": 76,
+   "n_datasets": 27,
+   "n_datasets_both_strata": 1,
+   "n_post": 67,
+   "n_pre": 8,
+   "p_block": 0.6703296703296703,
+   "p_perm": 0.022977022977022976,
+   "populated_bins": [
+    "1-2x"
+   ],
+   "post_median": 0.00382067,
+   "pre_higher_in_all_bins": true,
+   "pre_median": 0.0256036,
+   "stat": 0.02178293
+  }
+ },
+ "interpretation": "descriptive; permutation p-values are not a test of an independent content effect",
+ "n_perm": 1000,
+ "paired_f": {
+  "datasets": [
+   "ds01",
+   "ds02",
+   "ds06",
+   "ds08",
+   "ds09",
+   "ds10",
+   "ds11",
+   "ds22",
+   "ds23",
+   "ds24",
+   "ds25",
+   "ds27",
+   "ds28",
+   "ds30",
+   "ds33",
+   "ds41"
+  ],
+  "mean_paired_diff": 0.1758744944375,
+  "median_dist_f100": 2.9093549999999997,
+  "median_dist_f125": 2.435545,
+  "median_f100": 0.330451,
+  "median_f125": 0.016639435,
+  "median_paired_diff": 0.00035396000000000006,
+  "n_better_at_f100": 2,
+  "n_pairs": 16,
+  "n_tied": 6,
+  "n_worse_at_f100": 8,
+  "p_sign_test": 0.109375,
+  "p_signed_rank": 0.02182427562605354
+ },
+ "seed": 5042
+}
