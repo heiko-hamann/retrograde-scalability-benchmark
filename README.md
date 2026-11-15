@@ -30,6 +30,17 @@ works.
 - **One command** regenerates every number, table and figure of the paper and
   checks the numbers against the published values.
 
+## The function library
+
+Each curve is fitted with 28 candidate laws. They differ most in what they
+predict beyond the data, so the paper groups them into six classes by their
+behavior at large size: persistent growth, a nonzero ceiling, algebraic decline,
+exponential-family decline, lognormal decline, or a local polynomial that
+eventually turns or diverges. Supplementary Table S2 of the paper gives the
+formulas, parameters and origins; `functions.py` implements them.
+
+![The 28 laws in six classes, each drawn with typical parameters, with its formula.](assets/function_library.png)
+
 ## Quick start
 
 Python 3.11 is required (the pinned NumPy 1.24 has no wheels for 3.13 or later).
@@ -112,8 +123,8 @@ missing files.
 The traffic automata are run by `sims/nasch/nasch_traffic.py`,
 `sims/nasch_vdr/nasch_vdr.py` and `sims/nasch_krauss/nasch_krauss.py`; the
 studies by `sims/studies/c5_full_density.py` and `c6_weighted_fits.py`. Each
-script's header gives its parameters and command line. The image above is drawn
-by `paper/fig_readme.py`.
+script's header gives its parameters and command line. The header image is drawn
+by `paper/fig_readme.py`, the function-library image by `paper/fig_readme_laws.py`.
 
 ## Data
 
