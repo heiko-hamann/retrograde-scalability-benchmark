@@ -439,7 +439,7 @@ def _make_registry():
         ),
         FitFunction(
             name="f",
-            display_name="Gamma Decay (f)",
+            display_name="Gamma Decay",
             func=f_func,
             param_names=["a7", "b7"],
             n_params=2,
@@ -450,7 +450,7 @@ def _make_registry():
         ),
         FitFunction(
             name="g",
-            display_name="Mixed Powers (g)",
+            display_name="Mixed Powers",
             func=g_func,
             param_names=["a8", "b8", "c8"],
             n_params=3,
