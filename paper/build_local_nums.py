@@ -8,7 +8,7 @@ writes them as \\Loc... macros.  Nothing is typed by hand, nothing is fitted,
 and nothing outside this folder is written.  When corpus_v2.paper_nums
 gains these values, delete the macro here and rename it in the text.
 
-    cd paper_from_video/manuscript && python3.11 build_local_nums.py
+    python3.11 paper/build_local_nums.py
 
 Sources (relative to the repository root):
   config.py, functions.py, nesting.py, corpus_shape.py, fit_all.py,
@@ -17,6 +17,7 @@ Sources (relative to the repository root):
   analysis_semantic_clustering.py, analysis_perturbation.py,
   bootstrap_winners.py                      constants
   results/analysis/window_ladder_summary.csv  largest regret of an inside fit
+  results/analysis/regret_winners.csv         peak-relative window endpoints
   sims/studies/c6_fits.csv                  automata: R^2 and reduced chi^2
   sims/nasch*/nasch*_raw.csv                automata: sizes and replicates
   sims/studies/c5_curves.csv                the extended Nagel-Schreckenberg
@@ -24,8 +25,8 @@ Sources (relative to the repository root):
   datasets/{digitized,supplied,generated}/  corpus composition
 
 The script finds the repository root by walking up to config.py, so it runs
-from paper_from_video/manuscript/ here and from paper/ in the public release.
-Outputs go next to the script.  In the release the LMAPF curve (v1 id 40) is
+from paper/ here and in the public release.
+nums_local.tex goes next to the script, tab_chi2_automata.tex into tables/.  In the release the LMAPF curve (v1 id 40) is
 withheld; it is counted as "supplied" without its file.
 """
 import json
@@ -53,6 +54,7 @@ import fit_all                                  # noqa: E402
 import analysis_extrapolation as ae             # noqa: E402
 import analysis_extrapolation_peak as ap        # noqa: E402
 import window_ladder as wl                      # noqa: E402
+from scipy.stats import binomtest               # noqa: E402
 import analysis_window_robustness as awr        # noqa: E402
 import analysis_regret as ar                    # noqa: E402
 import analysis_semantic_clustering as sc       # noqa: E402
@@ -96,14 +98,15 @@ where = {}
 for ds in v2:
     for sub in ("digitized", "supplied", "generated"):
         if os.path.exists(os.path.join(ROOT, "datasets", sub, f"{ds}.csv")):
-            where[ds] = sub
+            # Haase et al., Table 5 (v1 id 13), replaced the figure trace.
+            where[ds] = "tabulated" if ds == 13 else sub
             break
     else:
         if ds not in WITHHELD_SUPPLIED:
             raise SystemExit(f"dataset {ds} not found")
         where[ds] = "supplied"
 comp = pd.Series(where).value_counts()
-put("LocCorpusDigitized", comp["digitized"], "datasets/digitized, v2 ids")
+put("LocCorpusDigitized", comp["digitized"], "figure traces, excluding Haase Table 5 (v1 id 13)")
 put("LocCorpusSupplied", comp["supplied"], "datasets/supplied, v2 ids")
 put("LocCorpusGenerated", comp["generated"], "datasets/generated, v2 ids")
 
@@ -111,9 +114,14 @@ put("LocCorpusGenerated", comp["generated"], "datasets/generated, v2 ids")
 reg = functions.FUNCTION_REGISTRY
 names = [r.name for r in reg]
 sr = [n for n in names if n in ("sqrt_affine", "double_gompertz")]
-assert len(sr) == 2 and len(names) == 28
+# the four forms derived from heterogeneous interference (revision 2026-12)
+derived = [n for n in names if n in ("gen_lamb_oseen", "gen_planck",
+                                     "hill_survival", "weibull_survival")]
+assert len(sr) == 2 and len(derived) == 4 and len(names) == 32
 put("LocFormsSR", len(sr), "functions.FUNCTION_REGISTRY (docstrings: symbolic regression)")
-put("LocFormsLit", len(names) - len(sr), "functions.FUNCTION_REGISTRY")
+put("LocFormsDerived", len(derived), "functions.FUNCTION_REGISTRY (heterogeneous interference)")
+put("LocFormsLit", len(names) - len(sr) - len(derived), "functions.FUNCTION_REGISTRY")
+put("LocFormsMaxK", max(r.n_params for r in reg), "functions.FUNCTION_REGISTRY")
 pairs = nesting.NESTED_EMBED
 put("LocNestedPairs", len(pairs), "nesting.NESTED_EMBED")
 
@@ -171,13 +179,65 @@ put("LocBoot", f"{awr.N_BOOT:,}".replace(",", "{,}"), "analysis_window_robustnes
 S = pd.read_csv("results/analysis/window_ladder_summary.csv")
 paired = S.groupby("v2_id").stratum.nunique()
 S = S[S.v2_id.isin(paired[paired == 3].index) & (S.stratum == "before")]
-assert len(S) == 18, len(S)
+assert len(S) == 17, len(S)   # 18 before the data corrections of Dec 2026
+# Results 2.4: compare the tested limits and check which optima are in reach.
+_M = {k: v[0] for k, v in json.load(
+    open("results/analysis/window_robustness.json"))["macros"].items()}
+_caps = [_M[f"RobPBeforeCap{k}Fit"]
+         for k in ("One", "OneHalf", "Two", "Three", "Four", "Full")]
+assert min(_caps) == _M["RobPBeforeCapTwoFit"], _caps
+# The nominal cutoff can fall between measurements. The cap uses the last
+# included measurement, just as in analysis_window_robustness.ladder_frame.
+pre = pd.read_csv("results/analysis/regret_winners.csv").query(
+    "ladder == 'P' and interp == 'linear' and peak_stratum == 'before'")
+assert len(pre) == _M["RobPBeforeN"]
+assert (pre.largest_tested_x < pre.x_opt).all()
+short = pre[2 * pre.largest_tested_x < pre.x_opt]
+assert short.cut.eq(0.5).all(), "Results attribute all shortfalls to the half-peak cutoff"
+put("LocPeakBeyondDouble", len(short),
+    "regret_winners.csv: peak-relative windows before the optimum, 2 x last size < optimum")
+assert (_M["RobSBeforeCapTwoCurvesN"] == _M["RobSBeforeCapTwoCurvesFitBetter"]
+        == 2), "prose says 'both eligible curves'"
 inside = S[S.x_hat_opt <= S.x_cut + awr.TIE_TOL]
 assert len(inside) == 3, len(inside)
 put("LocInsideMaxRegret", num(inside.regret.max(), 3),
     "window_ladder_summary.csv: before stratum, paired curves, x_hat <= x_cut")
 put("LocInsideMaxCurve", int(inside.loc[inside.regret.idxmax(), "v2_id"]),
     "same row, v2 id")
+
+# ---- library of 28 against 32 forms, and where the fixed-fraction windows end
+# (paper check 21 Dec 2026, items L4 and L5) --------------------------------
+_new = {"gen_lamb_oseen", "gen_planck", "hill_survival", "weibull_survival"}
+_iw = pd.read_csv("results/analysis/extrapolation_inwindow.csv")
+_xf = pd.read_csv("results/analysis/extrapolation_full.csv").merge(
+    _iw[["dataset_id", "cut"]], on=["dataset_id", "cut"])
+# the declared selector: lowest training AICc among finite forecasts
+_xf = _xf[np.isfinite(_xf.train_aicc) & np.isfinite(_xf.tail_nrmse)]
+
+
+def _winner_tail(t):
+    return (t.sort_values(["train_aicc", "func_name"], kind="mergesort")
+            .drop_duplicates(["dataset_id", "cut"])
+            .set_index(["dataset_id", "cut"]).tail_nrmse.sort_index())
+
+
+_t28, _t32 = _winner_tail(_xf[~_xf.func_name.isin(_new)]), _winner_tail(_xf)
+assert len(_t28) == len(_t32) == len(_iw)
+assert abs(_t32.median() - _iw.tail_nrmse.median()) < 1e-6
+_d = (_t32.groupby("dataset_id").median() - _t28.groupby("dataset_id").median())
+_lo, _hi = int((_d < -1e-9).sum()), int((_d > 1e-9).sum())
+put("LocOldLibTail", num(_t28.median(), 3),
+    "extrapolation_full.csv: median tail error of the AICc winner, 28 forms")
+put("LocLibCurvesBetter", _lo, "same: curves whose median tail error fell with 32 forms")
+put("LocLibCurvesWorse", _hi, "same: curves whose median tail error rose")
+put("LocLibCurvesTie", len(_d) - _lo - _hi, "same: curves unchanged")
+put("LocLibSignP", f"{binomtest(_lo, _lo + _hi).pvalue:.2f}", "same: exact two-sided sign test")
+_past, _bef = _iw[_iw.peak_stratum == "past"], _iw[_iw.peak_stratum == "before"]
+assert len(_past) + len(_bef) == len(_iw)
+put("LocIWPastN", len(_past), "extrapolation_inwindow.csv: windows ending past the optimum")
+put("LocIWPastBeats", int(_past.beats_median.sum()), "same, winner beats the median family")
+put("LocIWBeforeN", len(_bef), "extrapolation_inwindow.csv: windows ending before the optimum")
+put("LocIWBeforeBeats", int(_bef.beats_median.sum()), "same, winner beats the median family")
 
 # ---- traffic automata -------------------------------------------------------
 AUTO = {"toy_nasch_traffic": "sims/nasch/nasch_raw.csv",
@@ -213,6 +273,9 @@ c6 = c6[c6.dataset.isin(AUTO)]
 uw = c6[c6.kind == "unweighted"].sort_values("aicc").drop_duplicates("dataset")
 ww = c6[c6.kind == "weighted"].sort_values("aicc").drop_duplicates("dataset")
 assert len(uw) == len(ww) == 3
+# prose: with weights the USL or the double power law stays best (L6)
+assert set(ww.func) == {"gunther", "double_power"}, set(ww.func)
+assert set(uw.func) <= _new, set(uw.func)
 put("LocAutoRsqLo", num(uw.r2.min(), 3), "c6_fits.csv: R^2 of the unweighted AICc winner, min over 3 automata")
 put("LocAutoRsqHi", num(uw.r2.max(), 3), "c6_fits.csv: same, max")
 put("LocAutoChiLo", sci(ww.red_chi2.min()), "c6_fits.csv: reduced chi^2 of the weighted winner, min over 3 automata")
@@ -233,7 +296,7 @@ put("LocNaschHalfNmax", num(_c5.N[_c5.N <= _c5mod.HALF].max()),
 put("LocNaschFullNmax", num(_c5.N.max()), "c5_curves.csv: largest N (nasch)")
 
 # ---- write ------------------------------------------------------------------
-out = ["% GENERATED by paper_from_video/manuscript/build_local_nums.py -- do not edit.",
+out = ["% GENERATED by paper/build_local_nums.py -- do not edit.",
        "% Values without a macro in paper/nums.tex; source after each line."]
 for k in M:
     out.append(f"\\newcommand{{\\{k}}}{{{M[k]}}}  % {SRC[k]}")
@@ -249,13 +312,14 @@ label = {"toy_nasch_traffic": "Nagel--Schreckenberg",
 # (tab_master.tex, tab_formulas.tex), so the three tables can be matched
 from functions import FUNCTION_MAP as _FMAP          # noqa: E402
 disp = {k: v.display_name for k, v in _FMAP.items()}
-rows = ["% GENERATED by paper_from_video/manuscript/build_local_nums.py from sims/studies/c6_fits.csv"]
+rows = ["% GENERATED by paper/build_local_nums.py from sims/studies/c6_fits.csv"]
 for name in AUTO:
     u = uw[uw.dataset == name].iloc[0]
     w = ww[ww.dataset == name].iloc[0]
     rows.append(f"{label[name]} & {disp.get(u.func, u.func)} & {u.r2:.3f} & "
                 f"{disp.get(w.func, w.func)} & ${sci(w.red_chi2)}$ \\\\")
-with open(os.path.join(HERE, "tab_chi2_automata.tex"), "w") as fh:
+os.makedirs(os.path.join(HERE, "tables"), exist_ok=True)
+with open(os.path.join(HERE, "tables", "tab_chi2_automata.tex"), "w") as fh:
     fh.write("\n".join(rows) + "\n")
 
 # Print copy of the verified bibliography: ../references.bib carries a

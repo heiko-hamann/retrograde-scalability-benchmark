@@ -41,39 +41,39 @@ N_DATASETS   = 41
 DATASET_LABELS = {i: f"ds{i:02d}" for i in range(1, N_DATASETS + 1)}
 
 DATASET_Y_LABELS = {
-    1:  "throughput",
-    2:  "throughput",
+    1: "network flow q_w (veh/h)",
+    2: "flux q (veh/h)",
     3:  "performance",
-    4:  "1200 − latency (ms)",
-    5:  "throughput",
-    6:  "performance",
-    7:  "performance",
-    8:  "performance",
-    9:  "performance",
-    10: "performance",
+    4: "1200 − completion time (s)",
+    5: "objects collected in 60 min",
+    6: "success probability P",
+    7: "items collected",
+    8: "group efficiency (1/time to 80 % of pucks)",
+    9: "pucks retrieved in 9 min",
+    10: "mean best NK fitness",
     11: "success rate",
     12: "throughput",
     13: "conductivity (S/cm)",
-    14: "collective response",
+    14: "polarization speed c",
     15: "y² / x  (coverage metric)",
     16: "tracking performance",
     17: "escape time per target τ",
     18: "pucks collected",
     19: "conductivity (mS/cm)",
-    20: "performance",
+    20: "performance P",
     21: "T / t_s (norm. completion time)",
-    22: "throughput (queries/sec)",
+    22: "throughput (tps)",
     23: "reward/step",
     24: "foraging success (events/min)",
-    25: "throughput",
+    25: "throughput (tasks/timestep)",
     26: "v̄/v₀ (norm. velocity)",
-    27: "throughput",
+    27: "asymptotic throughput (1/s)",
     28: "collective accuracy",
-    29: "mean absorption time",
-    30: "attack rate",
-    31: "collected items",
-    32: "performance",
-    33: "performance",
+    29: "mean time ⟨T⟩ to final state",
+    30: "relative capture rate per predator",
+    31: "collection per robot",
+    32: "work rate (DOF·CG iterations / node / s)",
+    33: "electrolyte conductivity (mS/cm)",
     34: "collaboration rate [1/min]",
     35: "throughput (goals/timestep)",
     36: "throughput (goals/timestep)",
@@ -88,39 +88,37 @@ DATASET_DESCRIPTIONS = {
     1:  "Car traffic (1_carTraffic)",
     2:  "Car traffic (2_carTraffic)",
     3:  "Denebourg ant foraging",
-    4:  "Lerman robot foraging (y inverted)",
+    4: "Robot foraging: 1200 s minus the time to collect all objects, avoid time 3 s, embodied simulation (Lerman, Martinoli & Galstyan 2004, Fig. 3b)",
     5:  "Task allocation (BruPin 2014)",
-    6:  "Ma swarm performance",
+    6: "Robot swarm, base-target (tree formation) scenario: success probability vs robot density at fixed N = 100 (Hamann, Diplomarbeit 2006, Fig. 9.6)",
     7:  "Bucket brigading (7a)",
     8:  "Lerman-Galstyan foraging (8a)",
     9:  "Rosenfeld team coordination (9a)",
     10: "Hamann ARCS 2018 network",
-    11: "Taxis success rate",
+    11: "Swarm taxis success rate (author's unpublished simulation output, data/11/taxisSuccessRate; no published figure)",
     12: "Car traffic (duplicate of ds01)",
     13: "HNO₃ electrolyte conductivity, 20 °C isotherm (Haase 1965; file 13_20)",
-    14: "Collective response to a localised perturbation vs number of "
-        "interacting neighbours (Mateo, Kuan & Bouffanais 2017, Sci. Rep. "
-        "7:10388, random topology)",
+    14: "Linear-threshold consensus on a directed random network: polarization speed vs outdegree k at N = 2048 (Mateo, Kuan & Bouffanais 2017, Sci. Rep. 7:10388, Fig. 3, random topology)",
     15: "Coverage (y²/x transform)",
-    16: "Heterogeneous swarm tracking (arXiv:2207.13523)",
+    16: "Heterogeneous swarm tracking 2 evasive targets: performance vs number of neighbours k at N = 50 (arXiv:2207.13523, Fig. 1)",
     17: "Collective chase-escape dynamics",
-    18: "Competitive multi-swarm puck collection",
+    18: "Two competing swarms, both avoid collisions: total pucks collected in 10 min vs total robots (Katz, MSc thesis, Bar-Ilan 2023, Fig. 6.1a)",
     19: "LiPF6 electrolyte conductivity vs salt fraction",
     20: "Distributed odor source localization",
     21: "Cooperative excavation completion time",
-    22: "MySQL scalability (sysbench OLTP RW)",
+    22: "MySQL 5.7 sysbench OLTP RW (memory), no proxy: throughput vs client threads (Percona blog 2016; categorical thread axis)",
     23: "Robot swarm object manipulation reward",
-    24: "Juvenile trout foraging success vs group size",
-    25: "Automated warehousing multi-robot throughput",
+    24: "Juvenile coho salmon foraging success vs group size, 88 of the 92 groups separable in Fig. 5A (Hintz & Lonzarich 2018)",
+    25: "Warehouse lifelong MAPF, human-designed layout, RHCR planner, setup 1 (Zhang et al. IJCAI-23, Fig. 5e)",
     26: "N-bead swimmer locomotion (neuroevolution, rise-then-fall)",
     27: "Multi-robot foraging throughput (s=6, d=1)",
     28: "Collective decision accuracy vs competition",
     29: "Zero-temperature Ising dynamics on random graphs: mean absorption "
         "time vs mean degree (not an order parameter; a relaxation time)",
-    30: "Sailfish group hunting attack rate",
-    31: "Multi-robot foraging collected items (4 areas)",
-    32: "PDE solver scalability",
-    33: "LiFePO4 battery fast charge performance",
+    30: "Sailfish group-hunting model (individual-based simulation): relative per-capita capture rate at T = 0.5 h vs predator group size (Herbert-Read et al. 2016, Fig. 2b)",
+    31: "Robot foraging with virtual pheromone, 4 source areas: average collection per robot vs swarm size (Font Llenas et al. 2018, Fig. 4, right axis)",
+    32: "MFEM BP1 on 512 BG/Q nodes (16,384 MPI ranks), p = 3: work rate vs grid points per node (Fischer et al. 2020, Fig. 4b)",
+    33: "Li-ion electrolyte conductivity vs Li concentration, electrolyte e (data compiled in Prada et al. 2012, Fig. 4)",
     34: "Stick pulling, real robots (Ijspeert et al. 2001, Fig. 9 left). "
         "n=5 (N=2..6) — EXCLUDED from aggregates on sample-size grounds: "
         "AICc's n-k-1 denominator is undefined at k=4 and near-degenerate "
@@ -214,21 +212,21 @@ V1_FROM_V2 = {new: old for old, new in V2_FROM_V1.items()}
 # ---------------------------------------------------------------------------
 DEFAULT_X_LABEL = "group size N"
 DATASET_X_LABELS = {
-    1:  "vehicle accumulation",       # MFD, Thessaloniki network
+    1: "network vehicle density K_w (veh/km)",
     2:  "vehicle density (veh/km)",   # Kerner-Rehborn fundamental diagram
-    6:  "control parameter",          # Ma swarm, x in [1e-4, 0.05]
+    6: "robot density ρ (robots/mm²)",
     10: "sensor range r",
     # ds14 (v2 ds12) sweeps the outdegree k of the interaction network at a
     # FIXED swarm size N = 2048 (Mateo, Kuan & Bouffanais 2017); without this
     # entry it fell back to DEFAULT_X_LABEL "group size N", which is wrong.
-    14: "interacting neighbours k",             # ARCS 2018 Fig. 5a, N=100 robots fixed
+    14: "network outdegree k",
     13: "HNO₃ concentration (wt%)",   # Haase 1965, 20 °C isotherm
-    19: "salt mole fraction",         # LiPF6 electrolyte conductivity
+    19: "salt fraction y",
     22: "client threads",             # sysbench OLTP concurrency
     28: "competition strength β",     # n=25 curve of the source figure
-    29: "mean degree",                # Ising on random graphs
-    32: "MPI ranks",                  # PDE solver strong scaling
-    33: "C-rate",                     # LiFePO4 fast-charge
+    29: "mean degree k",
+    32: "grid points per compute node",
+    33: "Li concentration (mol/dm³)",
     34: "number of robots",           # stick pulling
     35: "number of agents",           # LMAPF-R2 (ds35-ds40)
     36: "number of agents",
@@ -237,8 +235,21 @@ DATASET_X_LABELS = {
     39: "number of agents",
     40: "number of agents",
     41: "number of robots",          # stick pulling (ARGoS envelope)
+    4: "number of robots",
+    5: "number of robots",
+    7: "number of robots",
+    8: "number of robots",
+    9: "number of robots",
+    16: "number of neighbours k",
+    17: "initial number of targets",
+    18: "number of robots",
+    23: "number of Kilobots",
+    25: "number of agents",
+    26: "number of beads N",
+    27: "number of lanes K",
+    30: "predator group size N",
+    31: "swarm size S",
 }
-
 # ---------------------------------------------------------------------------
 # What the x-axis actually scales (audit 2026-08-29, verified against source
 # PDFs and digitization workspaces). Four classes over the corpus:
@@ -256,14 +267,18 @@ DATASET_X_LABELS = {
 DEFAULT_X_TYPE = "count"
 DATASET_X_TYPE = {
     2:  "density",      # veh/km (Kerner-Rehborn)
-    6:  "coupling",     # model control parameter (Hamann Diplomarbeit 2006)
+    6:  "density",      # robot density at N = 100 (Hamann Diplomarbeit 2006, Fig. 9.6;
+                        #   was "coupling" until the 2026-12 label check)
     10: "coupling",     # sensor range r at N=100 (ARCS 2018 Fig. 5a)
+    14: "coupling",     # network outdegree k at N = 2048 (Mateo et al. 2017)
+    16: "coupling",     # number of neighbours k at N = 50 (arXiv:2207.13523)
     13: "composition",  # HNO3 wt%, 20 °C isotherm (Haase 1965 — electrolyte,
                         #   NOT foraging; same family as ds19)
     19: "composition",  # LiPF6 salt mole fraction
     28: "coupling",     # competition strength beta at n=25
     29: "coupling",     # mean degree of the random graph
-    33: "composition",  # C-rate
+    32: "density",      # problem size per node at fixed 16,384 ranks (load per node)
+    33: "composition",  # Li concentration (mol/dm^3)
 }
 
 # ---------------------------------------------------------------------------
@@ -334,6 +349,14 @@ DEFAULT_P0 = {
     "sqrt_affine":      np.array([0.0,       1.0,       1.0,    0.0]),
     # [a, b, c]
     "double_gompertz":  np.array([1.0,      -0.02,      0.03]),
+
+    # --- heterogeneous-interference candidates (Dec 2026) ---
+    # [a, b, K, d]; scale_p0 places K at the data's peak
+    "gen_lamb_oseen":   np.array([1.0,       1.0,       10.0,   2.0]),
+    "gen_planck":       np.array([1.0,       1.0,       10.0,   1.0]),
+    # [C, b, K, d, L]; scale_p0 sets K, L from the peak and C from y_max
+    "hill_survival":    np.array([1.0,       2.0,       5.0,    3.0,  15.0]),
+    "weibull_survival": np.array([1.0,       2.0,       5.0,    3.0,  15.0]),
 }
 
 # Dataset-specific p0 overrides (supersede defaults for that dataset only)
@@ -369,25 +392,10 @@ DATASET_P0_OVERRIDES = {
     21: {
         "lognormal_peak": np.array([3.5e38, -255.0, 19.7]),
     },
-    # ds16: near-optimal seed (small d≈0.064) found by Nelder-Mead grid refinement
-    16: {
-        "gen_hamann": np.array([1.51e52, 9.09, -122.6, 0.064]),
-    },
-    # ds31: near-optimal seed (small d≈0.066) found by Nelder-Mead grid refinement
-    31: {
-        "gen_hamann": np.array([1.25e33, 6.49, -72.6, 0.066]),
-    },
-    # ds32: x∈[27K,1M] — exponential-rate params need tiny values
-    32: {
-        # f peak at x=x_peak≈987630: b7=1/987630, a7=y_max·b7·e
-        "f":      np.array([1.14e-12, 1.01e-6]),
-        # gumbel: place mode beyond x_max so data sits on rising left flank
-        "gumbel": np.array([5.0e5, 2.0e6, 2.42]),
-        # planck near-optimal: b=5.04, c≈5.35e-6 found by Nelder-Mead grid search
-        "planck": np.array([5.09e-35, 5.04, 5.35e-6]),
-        # double_power near-optimal found by constrained Nelder-Mead grid search
-        "double_power": np.array([6.79e-23, 2.72, 8.059e5, 4.22]),
-    },
+    # ds16, ds31, ds32: their hand-tuned seeds were removed in the December
+    # 2026 revision; they were tuned to the stored data before the
+    # re-digitization (wrong x calibration on ds16, wrong y-axis on ds31,
+    # encoded x and envelope on ds32; docs/TODO_DIGITIZATION_2026-11.md).
     # ds06: x∈[1e-4, 0.05], peak at x≈0.015 — planck c must be ~134 (>> DE old upper 20)
     6: {
         "planck": np.array([1.26e4, 1.81, 133.9]),
@@ -435,6 +443,11 @@ PARAM_BOUNDS = {
     # nan); double_gompertz needs a>0, b<0 (collapse), c>0 (accelerating clock)
     "sqrt_affine":  None,
     "double_gompertz": ([1e-9, -1e3, 1e-9],     [INF, -1e-12, 100.0]),
+    # heterogeneous interference: the double_power box (b, d as b, c there)
+    "gen_lamb_oseen": ([1e-300, 0.01, 1e-300, 0.1], [INF, 15.0, INF, 20.0]),
+    "gen_planck":     ([1e-300, 0.01, 1e-300, 0.1], [INF, 15.0, INF, 20.0]),
+    "hill_survival":    ([1e-300, 0.01, 1e-300, 0.1, 1e-300], [INF, 15.0, INF, 20.0, INF]),
+    "weibull_survival": ([1e-300, 0.01, 1e-300, 0.1, 1e-300], [INF, 15.0, INF, 20.0, INF]),
 }
 
 # ---------------------------------------------------------------------------
@@ -474,6 +487,10 @@ DE_BOUNDS = {
     # SR-discovered (Phase 4.3)
     "sqrt_affine":  [(-1e6, 1e6),  (-1e6, 1e6),     (-1e6, 1e6), (-1e6, 1e6)],
     "double_gompertz": [(1e-9, 1e9), (-1e3, -1e-12), (1e-9, 100.0)],
+    "gen_lamb_oseen": [(1e-50, 1e9), (0.01, 15.0),  (1e-50, 1e9),   (0.1,  20.0)],
+    "gen_planck":     [(1e-50, 1e9), (0.01, 15.0),  (1e-50, 1e9),   (0.1,  20.0)],
+    "hill_survival":    [(1e-50, 1e9), (0.01, 15.0), (1e-50, 1e9), (0.1, 20.0), (1e-50, 1e9)],
+    "weibull_survival": [(1e-50, 1e9), (0.01, 15.0), (1e-50, 1e9), (0.1, 20.0), (1e-50, 1e9)],
 }
 
 # ---------------------------------------------------------------------------
@@ -530,6 +547,10 @@ DE_PARAM_ROLE = {
     "richards":        {"k": "rate", "x0": "scale"},
     "gamma_peak":      {"c": "rate"},
     "double_gompertz": {"c": "rate"},
+    "gen_lamb_oseen":  {"K": "scale"},
+    "gen_planck":      {"K": "scale"},
+    "hill_survival":   {"K": "scale", "L": "scale"},
+    "weibull_survival": {"K": "scale", "L": "scale"},
 }
 
 
@@ -637,11 +658,11 @@ DEFAULT_OBJECTIVE = {"direction": "max", "performance": True,
 DATASET_OBJECTIVE = {
     1:  {"perspective": "network throughput (MFD); decision = vehicle accumulation"},
     2:  {"perspective": "traffic flow; decision = operating density"},
-    4:  {"direction": "min", "raw": "latency (ms)", "stored": "1200 - latency",
-         "perspective": "foraging latency, smaller is better; regret is scored on"
+    4:  {"direction": "min", "raw": "completion time (s)", "stored": "1200 - time",
+         "perspective": "foraging completion time, smaller is better; regret is scored on"
                         " the RAW latency scale (performance = 1/latency)"},
-    6:  {"perspective": "swarm performance vs model control parameter; decision ="
-                        " parameter setting"},
+    6:  {"perspective": "success probability vs robot density at N = 100; decision ="
+                        " density"},
     10: {"perspective": "swarm performance vs sensor range at fixed N; decision ="
                         " range setting"},
     13: {"perspective": "electrolyte conductivity; decision = concentration"},
@@ -664,11 +685,11 @@ DATASET_OBJECTIVE = {
          "perspective": "mean absorption time of zero-temperature Ising dynamics:"
                         " a relaxation time, NOT a performance; shape analogue"
                         " only, excluded from decision regret"},
-    30: {"perspective": "attack rate of the hunting group (predators'"
+    30: {"perspective": "relative capture rate per predator (predators'"
                         " perspective); decision = group size"},
-    32: {"perspective": "PDE-solver strong-scaling performance; decision = MPI"
-                        " ranks"},
-    33: {"perspective": "fast-charge performance; decision = C-rate"},
+    32: {"perspective": "PDE-solver work rate at fixed 16,384 ranks; decision ="
+                        " problem size per node"},
+    33: {"perspective": "electrolyte conductivity; decision = Li concentration"},
 }
 
 

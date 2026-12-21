@@ -69,9 +69,9 @@ ORDER = {
     "A": ["linear", "power_law", "log_linear", "g", "sqrt_affine"],
     "B": ["amdahl", "mm", "neg_exp", "hill", "logistic", "gompertz",
           "weibull", "richards"],
-    "C": ["hamel", "hayes", "gunther", "double_power"],
+    "C": ["hamel", "hayes", "gunther", "double_power", "gen_lamb_oseen"],
     "D": ["f", "hamann", "gamma_peak", "gumbel", "planck", "gen_hamann",
-          "double_gompertz"],
+          "double_gompertz", "gen_planck", "hill_survival", "weibull_survival"],
     "E": ["lognormal_peak"],
     "F": ["electrolyte", "electrolyte2", "quad_peak"],
 }
@@ -81,7 +81,7 @@ ORIGIN = {
     "power_law": "---",
     "log_linear": "---",
     "g": "---",
-    "sqrt_affine": r"SR-discovered \cite{cranmer2023pysr}",
+    "sqrt_affine": r"this project, search with PySR \cite{cranmer2023pysr}",
     "amdahl": r"\cite{amdahl1967validity}",
     "mm": r"\cite{michaelis1913kinetik}",
     "neg_exp": "---",
@@ -99,12 +99,21 @@ ORIGIN = {
     "gamma_peak": r"(= Interference, $c\to-c$)",
     "gumbel": r"\cite{gumbel1958statistics}",
     "planck": r"Planck-form \cite{planck1901gesetz}",
-    "gen_hamann": r"this project, generalizing \cite{hamann2013towards}",
-    "double_gompertz": r"SR-discovered \cite{cranmer2023pysr}",
+    "gen_hamann": r"this project, generalizing \cite{hamann2013towards}; generalized gamma form \cite{stacy1962generalization}",
+    "double_gompertz": r"this project, search with PySR \cite{cranmer2023pysr}",
     "lognormal_peak": "---",
     "electrolyte": r"Kohlrausch \cite{kohlrausch1900quadratwurzel}, theory \cite{onsager1927theorie}",
     "electrolyte2": "extended, this project",
     "quad_peak": "---",
+    "gen_lamb_oseen": r"this project: arithmetic mean over a uniform "
+                      r"frailty \cite{vaupel1979impact,balan2020tutorial}; "
+                      r"generalizes Lamb--Oseen",
+    "gen_planck": r"this project: harmonic mean over a uniform frailty; "
+                  r"generalizes Planck-form",
+    "hill_survival": r"this project, activation $\times$ survival; Hill "
+                     r"activation \cite{hill1910possible}",
+    "weibull_survival": r"this project, activation $\times$ survival; Weibull "
+                        r"activation \cite{weibull1951statistical}",
 }
 
 # ---------------------------------------------------------------------------
@@ -167,6 +176,24 @@ PARAMS = {
                    ("b", "b", "cooperation exponent"),
                    ("c", "c", r"interference coefficient ($\le 0$)"),
                    ("d", "d", "interference exponent")],
+    "gen_lamb_oseen": [("a", "a", "amplitude"),
+                       ("b", "b", r"rising exponent ($x\ll K$)"),
+                       ("K", "K", "interference scale"),
+                       ("d", "d", r"interference exponent; tail $x^{b-d}$")],
+    "gen_planck": [("a", "a", "amplitude"),
+                   ("b", "b", r"rising exponent ($x\ll K$)"),
+                   ("K", "K", "interference scale"),
+                   ("d", "d", r"interference exponent; tail $e^{-(x/K)^{d}}$")],
+    "hill_survival": [("C", "C", "capacity"),
+                      ("b", "b", r"activation exponent ($x\ll K$)"),
+                      ("K", "K", "activation scale"),
+                      ("d", "d", "survival exponent"),
+                      ("L", "L", "congestion scale")],
+    "weibull_survival": [("C", "C", "capacity"),
+                         ("b", "b", r"activation exponent ($x\ll K$)"),
+                         ("K", "K", "activation scale"),
+                         ("d", "d", "survival exponent"),
+                         ("L", "L", "congestion scale")],
     "double_gompertz": [("a", "a", "scale"),
                         ("b", "b", r"collapse depth ($<0$); left plateau $a e^{b}$"),
                         ("c", "c", "clock rate")],
@@ -193,6 +220,8 @@ HAMEL_U = r"-W_{-1}(-e^{-1/2}/2) - 1/2"
 PLANCK_U = r"b + W_{0}(-b e^{-b})"
 SQA_S = r"(-a + \sqrt{a^{2} - 3(c d - b)})/3"
 EL2_S = r"(-3b + \sqrt{9b^{2} + 32 a c})/(8c)"
+GLO_U = r"-W_{-1}(-(1 - b/d) e^{-(1 - b/d)}) - (1 - b/d)"
+GPL_U = r"(1 + b/d) + W_{0}(-(1 + b/d) e^{-(1 + b/d)})"
 
 POINTS = {
     "log_linear": [("zero", r"e^{-b/a}", "0", r"$a\neq0$",
@@ -240,6 +269,14 @@ POINTS = {
     "double_power": [("maximum", r"K(b/(c-b))^{1/c}",
                       r"a (N^{*})^{b} (c-b)/c", r"$c>b$",
                       {"a": 1.0, "b": 1.5, "K": 5.0, "c": 4.0})],
+    "gen_lamb_oseen": [("maximum", r"K (u^{*})^{1/d}",
+                        r"a (N^{*})^{b} (1 - e^{-u^{*}})/u^{*}", r"$0<b<d$",
+                        {"a": 1.0, "b": 1.0, "K": 2.0, "d": 2.5},
+                        {r"u^{*}": GLO_U})],
+    "gen_planck": [("maximum", r"K (u^{*})^{1/d}",
+                    r"a (N^{*})^{b} u^{*}/(e^{u^{*}} - 1)", "",
+                    {"a": 1.0, "b": 1.5, "K": 2.0, "d": 1.5},
+                    {r"u^{*}": GPL_U})],
     "f": [("maximum", "1/b", r"a/(b e)", "", {"a7": 2.0, "b7": 0.2})],
     "hamann": [("maximum", "-b/c", r"a(-b/c)^{b} e^{-b}", r"$b>0>c$",
                 {"a2": 2.0, "b2": 1.5, "c2": -0.1})],
@@ -273,6 +310,8 @@ NO_POINTS = {
     "linear": "none: straight line through the origin",
     "power_law": r"none: monotone on $x>0$",
     "gunther": None, "hamel": None,
+    "hill_survival": r"one maximum where $b/(1+s)=d\,t$; no closed form",
+    "weibull_survival": r"one maximum where $b\,s/(e^{s}-1)=d\,t$; no closed form",
 }
 KIND_LABEL = {"maximum": "maximum", "stationary": "stationary point",
               "inflection": "inflection", "half": "half-ceiling",
@@ -280,7 +319,9 @@ KIND_LABEL = {"maximum": "maximum", "stationary": "stationary point",
               "collapse": "collapse point ($f=a/e$)"}
 
 # Example parameters for the formula check of functions without points.
-EXAMPLE = {"linear": {"lam": 1.3}, "power_law": {"a": 2.0, "b": 0.7}}
+EXAMPLE = {"linear": {"lam": 1.3}, "power_law": {"a": 2.0, "b": 0.7},
+           "hill_survival": {"C": 2.0, "b": 2.5, "K": 3.0, "d": 3.0, "L": 8.0},
+           "weibull_survival": {"C": 2.0, "b": 2.5, "K": 3.0, "d": 3.0, "L": 8.0}}
 
 # Exact special cases: (complex, simple) -> LaTeX statement.  Must cover
 # nesting.NESTED_PAIRS exactly (asserted).
@@ -304,6 +345,11 @@ NESTS = {
     ("electrolyte2", "electrolyte"): r"$c=0$",
     ("quad_peak", "linear"): r"$a=c=0$, $b=\lambda$",
     ("g", "linear"): r"$a=c=0$, $b=\lambda$",
+    ("gen_lamb_oseen", "hamel"):
+        r"$b=1$, $d=2$, $K=a_h^{-1/2}$, $a=a_h/b_h$",
+    ("gen_lamb_oseen", "weibull"):
+        r"$b=d=c_w$, $K=b_w$, $a=a_w/b_w^{c_w}$",
+    ("gen_planck", "planck"): r"$d=1$, $b=b_p-1$, $K=1/c_p$, $a=a_p/c_p$",
 }
 
 # Extra notes that neither the registry nor asymptotics.py carries.
@@ -332,6 +378,12 @@ NOTES = {
                       r"the lognormal-density mode $e^{\mu-\sigma^{2}}$.",
     "sqrt_affine": r"$s^{*}=\sqrt{b+cN^{*}}$ is the non-negative root of "
                    r"$3s^{2}+2as+(cd-b)=0$.",
+    "gen_lamb_oseen": r"Arithmetic mean of $e^{-zu}$, $u=(x/K)^{d}$, over "
+                      r"$z$ uniform on $[0,1]$. $u^{*}$ solves "
+                      r"$u/(e^{u}-1)=1-b/d$; no interior maximum for $b\ge d$.",
+    "gen_planck": r"Harmonic mean of $e^{-zu}$ over $z$ uniform on $[0,1]$. "
+                  r"$u^{*}$ solves $u/(1-e^{-u})=1+b/d$; one maximum for all "
+                  r"$b,d>0$.",
     "electrolyte2": r"$s^{*}=\sqrt{N^{*}}$ is the positive root of "
                     r"$2cs^{2}+\tfrac32 bs-a=0$.",
 }
@@ -580,7 +632,7 @@ def check_all() -> list:
 # Rendering
 # ===========================================================================
 def tex_esc(s: str) -> str:
-    return s.replace("_", r"\_")
+    return s.replace("_", r"\_").replace("\u00d7", r"$\times$")
 
 
 def fmt_num(v) -> str:
@@ -639,7 +691,7 @@ def entry(name: str) -> str:
     L = []
     title = tex_esc(name)
     L.append(f"\\subsubsection{{\\texorpdfstring{{\\texttt{{{title}}} "
-             f"--- {fn.display_name}}}{{{title}}}}}\\label{{fn:{name}}}")
+             f"--- {tex_esc(fn.display_name)}}}{{{title}}}}}\\label{{fn:{name}}}")
     L.append(f"\\[ f(x) = {a.formula_tex} \\]")
     fam = canonical_func_name(name)
     fam_txt = (f"; family \\texttt{{{tex_esc(fam)}}} (merged pair)"
@@ -945,11 +997,29 @@ OUTPUTS = {OUT_TABLE: render_table, OUT_BODY: render_body,
            OUT_DOC: render_doc, OUT_JSON: render_json}
 
 
+def _unrev(s: str) -> str:
+    """Drop the revision marks \\rev{...} that paper/mark_revisions.py puts
+    around changed cells, keeping their content (braces balanced)."""
+    out, i = [], 0
+    while True:
+        j = s.find("\\rev{", i)
+        if j < 0:
+            return "".join(out) + s[i:]
+        out.append(s[i:j])
+        k, depth = j + 5, 1
+        while depth:
+            depth += {"{": 1, "}": -1}.get(s[k], 0)
+            k += 1
+        out.append(_unrev(s[j + 5:k - 1]))
+        i = k
+
+
 def stale_outputs() -> list:
-    """Generated files whose content differs from a fresh render."""
+    """Generated files whose content differs from a fresh render (revision
+    marks ignored)."""
     stale = []
     for path, render in OUTPUTS.items():
-        if not os.path.exists(path) or open(path).read() != render():
+        if not os.path.exists(path) or _unrev(open(path).read()) != render():
             stale.append(os.path.relpath(path, ROOT))
     return stale
 

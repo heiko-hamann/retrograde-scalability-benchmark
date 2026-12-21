@@ -57,6 +57,18 @@ NESTED_EMBED = [
     ("double_power", "hayes",   lambda p: ([1.0 / p[0], 1.0,
                                             float(np.sqrt(p[0] / p[1])), 2.0]
                                            if _pos(p[0]) and _pos(p[1]) else None)),
+    # heterogeneous interference (Dec 2026)
+    #   hamel (1 - e^{-a3 x^2})/(b3 x) = gen_lamb_oseen(a=a3/b3, b=1, K=a3^{-1/2}, d=2)
+    ("gen_lamb_oseen", "hamel",   lambda p: ([p[0] / p[1], 1.0,
+                                              float(1.0 / np.sqrt(p[0])), 2.0]
+                                             if _pos(p[0]) and _pos(p[1]) else None)),
+    #   weibull a(1 - e^{-(x/b)^c}) = gen_lamb_oseen(a=a/b^c, b=c, K=b, d=c)
+    ("gen_lamb_oseen", "weibull", lambda p: ([p[0] / p[1] ** p[2], p[2], p[1], p[2]]
+                                             if _pos(p[0]) and _pos(p[1]) else None)),
+    #   planck a x^b/(e^{cx} - 1) = gen_planck(a=a/c, b=b-1, K=1/c, d=1)
+    ("gen_planck",     "planck",  lambda p: ([p[0] / p[2], p[1] - 1.0,
+                                              1.0 / p[2], 1.0]
+                                             if _pos(p[2]) else None)),
     # sigmoids
     ("richards", "logistic", lambda p: [p[0], p[1], p[2], 1.0]),
     ("weibull",  "neg_exp",  lambda p: ([p[0], 1.0 / p[1], 1.0]

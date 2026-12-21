@@ -18,6 +18,7 @@ Usage:
     python3 curate_fits.py --source PATH --script NAME   # explicit source
     python3 curate_fits.py --report                      # print archive status
     python3 curate_fits.py --compare                     # dry-run diff, no writes
+    python3 curate_fits.py --purge-datasets 16,31        # drop rows of corrected curves
 """
 
 from __future__ import annotations
@@ -629,6 +630,35 @@ def purge_failed_rows(dry_run: bool = False) -> int:
     return n
 
 
+def purge_datasets(ds_ids: list[int], dry_run: bool = False) -> int:
+    """Remove every archive row of the given datasets (revision 2026-12).
+
+    The archive keeps the lowest-SSE fit ever seen per (dataset, function).
+    After a curve's stored data are corrected, an old row's SSE refers to the
+    old data, so it would beat any honest refit of the new data.  Purge the
+    rows of a corrected curve before refitting it with fit_all.py --datasets.
+    """
+    if not os.path.exists(BEST_EVER_CSV):
+        print(f"No archive at {BEST_EVER_CSV}")
+        return 0
+    with open(BEST_EVER_CSV, newline="") as fh:
+        reader = csv.DictReader(fh)
+        fieldnames = list(reader.fieldnames or [])
+        rows = list(reader)
+    drop = set(int(d) for d in ds_ids)
+    keep = [r for r in rows if int(r["dataset_id"]) not in drop]
+    n = len(rows) - len(keep)
+    print(f"purge_datasets {sorted(drop)}: {n} row(s) removed"
+          + (" (dry run)" if dry_run else ""))
+    if n and not dry_run:
+        archive = {(int(r["dataset_id"]), r["func_name"]): r for r in keep}
+        _write_archive_csv(archive, fieldnames)
+        _sync_all_metrics_csv(archive, fieldnames)
+        _sync_best_fits_csv(archive)
+        _rebuild_params_json(archive)
+    return n
+
+
 def resync_from_archive():
     """
     Regenerate all_metrics.csv, best_fits.csv and best_ever_params.json from the
@@ -684,7 +714,16 @@ def main():
         "--purge-failed", action="store_true",
         help="Blank the metric columns of non-converged archive rows (review B6)",
     )
+    parser.add_argument(
+        "--purge-datasets", default=None,
+        help="comma-separated dataset ids whose archive rows are removed "
+             "(after their data were corrected; refit them next)",
+    )
     args = parser.parse_args()
+
+    if args.purge_datasets:
+        purge_datasets([int(v) for v in args.purge_datasets.split(",")])
+        return
 
     if args.purge_failed:
         purge_failed_rows()

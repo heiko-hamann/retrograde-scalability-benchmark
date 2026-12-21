@@ -45,6 +45,8 @@ FUNC_CLASS = {
     "f": "D", "hamann": "D", "gamma_peak": "D", "gumbel": "D", "planck": "D",
     "gen_hamann": "D", "double_gompertz": "D",
     "lognormal_peak": "E",
+    "gen_lamb_oseen": "C", "gen_planck": "D",
+    "hill_survival": "D", "weibull_survival": "D",
     "electrolyte": "F", "electrolyte2": "F", "quad_peak": "F",
 }
 
@@ -64,6 +66,10 @@ FUNC_COLOR = {
     "hamann": lighten(CLASS_HUE["D"], 0.16),   # merged alias of gamma_peak
     "f": darken(CLASS_HUE["D"], 0.14),
     "double_gompertz": lighten(CLASS_HUE["D"], 0.45),
+    "gen_planck": darken(CLASS_HUE["D"], 0.45),
+    "hill_survival": darken(CLASS_HUE["D"], 0.60),
+    "weibull_survival": lighten(CLASS_HUE["D"], 0.60),
+    "gen_lamb_oseen": darken(CLASS_HUE["C"], 0.50),
     # class B (yellow): richards is the base
     "richards": CLASS_HUE["B"],
     "logistic": darken(CLASS_HUE["B"], 0.22),
@@ -106,6 +112,10 @@ FUNC_DISPLAY = {
     "log_linear": "log-linear", "hill": "Hill", "gompertz": "Gompertz",
     "weibull": "Weibull", "quad_peak": "quadratic",
     "double_gompertz": "double Gompertz",
+    "gen_lamb_oseen": "generalized Lamb\u2013Oseen",
+    "gen_planck": "generalized Planck",
+    "hill_survival": "Hill activation \u00d7 survival",
+    "weibull_survival": "Weibull activation \u00d7 survival",
 }
 
 

@@ -69,6 +69,9 @@ BROAD_A = "double_power"     # a x^b / (1 + (x/K)^c)
 BROAD_B = "gen_hamann"       # a x^b exp(c x^d)
 HAMANN2013 = "gamma_peak"    # a x^b exp(-c x)  (== hamann, Hamann 2013)
 USL = "gunther"              # Gunther's Universal Scalability Law
+# the four forms from heterogeneous interference (revision 2026-12)
+GLO, GPL = "gen_lamb_oseen", "gen_planck"
+HSURV, WSURV = "hill_survival", "weibull_survival"
 
 
 def md5(path):
@@ -223,7 +226,11 @@ def main():
         n_curves=int(g.dataset_id.nunique()),
         n_families=int(g.family.nunique()),
         top_form=str(top.family), top_form_near_best=int(top.n_near_best),
-        forms={f: form(f) for f in (BROAD_A, BROAD_B, HAMANN2013, USL)},
+        forms={f: form(f) for f in (BROAD_A, BROAD_B, HAMANN2013, USL,
+                                    GLO, GPL, HSURV, WSURV) if f in F.index},
+        survival_pair_near_best=(int(((G[HSURV] <= GAP_TIGHT)
+                                      | (G[WSURV] <= GAP_TIGHT)).sum())
+                                 if HSURV in G and WSURV in G else None),
         broad_pair=[BROAD_A, BROAD_B],
         broad_pair_near_best=int(((G[BROAD_A] <= GAP_TIGHT)
                                   | (G[BROAD_B] <= GAP_TIGHT)).sum()),

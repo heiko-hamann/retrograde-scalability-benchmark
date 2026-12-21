@@ -1,6 +1,6 @@
 """
 reproduce.py — regenerate every number, table and figure of the paper
-"Can Scalability Laws Extrapolate?" from the stored results of this release.
+"Descriptive Universality in Retrograde Scalability" from the stored results of this release.
 
     python reproduce.py              # paper outputs from the stored results
     python reproduce.py --analyses   # first rerun the analyses (needs the
@@ -11,13 +11,15 @@ Outputs (all regenerated, none of them shipped):
                                      corpus_v2.py
     paper/tables/tab_formulas.tex, docs/function_catalogue.{json,tex}
                                      paper/build_catalogue.py
-    paper/nums_local.tex, paper/tab_chi2_automata.tex
+    paper/nums_local.tex, paper/tables/tab_chi2_automata.tex
                                      paper/build_local_nums.py
     paper/figures/fig1_gallery.pdf   paper/fig1_gallery.py        (Fig. 1)
     paper/figures/fig_wins_by_family.pdf
                                      paper/fig_wins_by_family.py  (Fig. 2)
+    paper/figures/fig_susceptibility.pdf, paper/nums_susceptibility.tex
+                                     paper/fig_susceptibility.py  (Fig. 3)
     paper/figures/fig_window_ladder.pdf
-                                     paper/fig_window_ladder.py   (Fig. 3)
+                                     paper/fig_window_ladder.py   (Fig. 4)
 
 After the run, every number macro the paper uses is compared with
 reference/paper_numbers.csv; the script exits 1 on any difference.
@@ -42,6 +44,7 @@ PAPER = [
     ["paper/build_local_nums.py"],
     ["paper/fig1_gallery.py"],
     ["paper/fig_wins_by_family.py"],
+    ["paper/fig_susceptibility.py"],
     ["paper/fig_window_ladder.py"],
 ]
 # the analyses whose outputs the paper producers read, in dependency order
@@ -76,7 +79,8 @@ def macros(path):
 
 
 def compare():
-    got = {**macros("paper/nums.tex"), **macros("paper/nums_local.tex")}
+    got = {**macros("paper/nums.tex"), **macros("paper/nums_local.tex"),
+           **macros("paper/nums_susceptibility.tex")}
     diff = 0
     with open(os.path.join(ROOT, "reference", "paper_numbers.csv")) as fh:
         rows = list(csv.DictReader(fh))

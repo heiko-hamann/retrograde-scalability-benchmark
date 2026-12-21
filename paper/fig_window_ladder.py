@@ -76,26 +76,25 @@ ANALYSIS = os.path.join(ROOT, "results", "analysis")
 
 # The illustrated datasets, in v1 ids; the figure prints v2 ids, which is what
 # Fig. 1 labels.  v2 ds07 / ds08 / ds10 / ds30.
-# v2 ds07 / ds19 / ds30.  (ds12, v1 14, was row (b) until 8 Sep 2026: its
+# v2 ds07 / ds23 / ds30.  (ds12, v1 14, was row (b) until 8 Sep 2026: its
 # pre-optimum window has four points, on which only the straight line has a
-# defined AICc, so it is no longer a scored window.)
-DATASETS = (8, 22, 33)
+# defined AICc, so it is no longer a scored window.  ds19, v1 22, MySQL, was
+# row (b) until 16 Dec 2026: on the corrected thread axis its first-window
+# fit peaks inside the window, so it no longer shows a fit still rising.)
+DATASETS = (8, 26, 33)
 ROW_NAME = {
     8:  "Lerman\u2013Galstyan foraging",
     22: "MySQL throughput (sysbench)",
+    26: "N-bead swimmer (evolved locomotion)",
     33: "Li-ion electrolyte conductivity",
 }
 # The symbol the row header uses for the swept quantity.  Taken per dataset
 # rather than parsed out of the axis label, which breaks on multi-word axes
 # ("interacting neighbours k" is swept in k, not in "neighbours").
-OPT_SYMBOL = {8: "$N$", 22: "$N$", 33: "$c$"}
-# v1 ds33 is the electrolyte conductivity against Li concentration (Fig. 4 of
-# its source), not a fast-charge performance against C-rate, as config.py
-# still labels it (found 15 Nov 2026; config.py is corrected with the refits,
-# docs/TODO_DIGITIZATION_2026-11.md).  (x label, y label) for this figure:
-AXIS_LABEL_OVERRIDE = {33: ("Li concentration $c$ (mol/dm$^3$)",
-                            "conductivity (mS/cm)")}
-
+OPT_SYMBOL = {8: "$N$", 22: "$N$", 26: "$N$", 33: "$c$"}
+# where the legend of a row covers no measured point (axes fractions)
+LEGEND_AT = {8: ("center right", (0.95, 0.62)),
+             26: ("center right", (0.95, 0.66))}
 COLUMN_TITLE = {
     "before":    "window ends before the optimum",
     "just_past": f"optimum + first {TAIL_A:.0%} of the decline",
@@ -181,7 +180,9 @@ def panel_window(ax, x, y, win, x_peak, ds_id, scale, first_col, first_row,
     ax.axvline(xhat, color=REC_COLOR, lw=0.9, ls=(0, (1.5, 1.5)), zorder=2)
 
     pad = 0.10 * (y.max() - y.min() or 1.0)
-    ylim = ((y.min() - pad) * scale, (y.max() + pad) * scale)
+    # headroom above the curve for the note on n (paper check 21 Dec 2026:
+    # the fit ran through "n = 7" in the first panel)
+    ylim = ((y.min() - pad) * scale, (y.max() + 2.6 * pad) * scale)
     ax.set_ylim(*ylim)
     ax.set_xlim(x.min() - 0.03 * span, x.max() + 0.03 * span)
 
@@ -213,17 +214,21 @@ def panel_window(ax, x, y, win, x_peak, ds_id, scale, first_col, first_row,
         # n_candidates counts FAMILIES with a valid fit and a defined AICc
         # (window_ladder.winners_for); fewer than the library means the
         # winner beat a smaller field, and the panel says so
-        note += f"\n{int(win.n_candidates)} of {n_lib} families fitted"
-    ax.text(0.965, 0.94, note, transform=ax.transAxes, fontsize=5.1,
+        note += f", {int(win.n_candidates)} of {n_lib} families fitted"
+    ax.text(0.945, 0.965, note, transform=ax.transAxes, fontsize=5.1,
             ha="right", va="top", color="#777777", linespacing=1.25)
     if first_row:
         ax.set_title(COLUMN_TITLE[win.stratum], fontsize=6.6, loc="left")
-    _xl, _yl = AXIS_LABEL_OVERRIDE.get(ds_id, (None, None))
-    ax.set_xlabel(_xl or DATASET_X_LABELS.get(ds_id, DEFAULT_X_LABEL), labelpad=1.5)
+    ax.set_xlabel(DATASET_X_LABELS.get(ds_id, DEFAULT_X_LABEL), labelpad=1.5)
     if first_col:
-        lab = _yl or str(DATASET_Y_LABELS.get(ds_id, "performance"))
-        ax.set_ylabel(lab + y_scaling(y)[1], labelpad=2)
-        ax.legend(fontsize=4.6, loc="lower right", framealpha=0.92,
+        lab = str(DATASET_Y_LABELS.get(ds_id, "performance"))
+        lab += y_scaling(y)[1]
+        if len(lab) > 28:        # a long label goes on two lines (panel height)
+            cut = lab.rfind(" ", 0, len(lab) // 2 + 6)
+            lab = lab[:cut] + "\n" + lab[cut + 1:]
+        ax.set_ylabel(lab, labelpad=2)
+        loc, anchor = LEGEND_AT.get(ds_id, ("lower right", (1.0, 0.0)))
+        ax.legend(fontsize=4.6, loc=loc, bbox_to_anchor=anchor, framealpha=0.92,
                   borderpad=0.28, handletextpad=0.4, labelspacing=0.25)
     ax.grid(axis="y", color=figstyle.GRID_COLOR, lw=0.4, zorder=0)
     ax.set_axisbelow(True)

@@ -1,20 +1,25 @@
 """
-fig1_gallery.py — Fig. 1 of the paper_from_video manuscript, arranged for its
+fig1_gallery.py — Fig. 1 of the paper (paper/main.tex), arranged for its
 page: text width 460.9 pt, figure plus caption on one page.
 
 Same data, colors, names and order as paper/fig1_overview.py (imported, not
 copied); only the arrangement and the type sizes differ:
   * drawn at print size, so \\includegraphics[width=\\linewidth] does not scale
     it and no label is below 5 pt (one formula is shrunk and reported);
-  * six columns without spacer columns; families keep the order of wins and
+  * seven columns (six until rev. 2026-12) without spacer columns; families keep the order of wins and
     stay whole, a family joins the previous row when it fits there;
   * the free cells next to a short row hold the key to the line colors;
   * the curve's number and system stand above each panel, R^2 goes to the
     emptiest corner, so no label covers data.
-Nothing under paper/ is written.
+  * close fits: every other family within Delta AICc < 2 of the winner (the
+    competitive set of the text, families as in analysis_aicc.py) is drawn as
+    a thin dashed curve and named, with its Delta AICc, between the title and
+    the axes (revision 2026-12, interference forms).
+Only paper/figures/fig1_gallery.pdf is written.
 
-Run:     python3.11 paper_from_video/manuscript/fig1_gallery.py
-Output:  paper_from_video/manuscript/figures/fig1_gallery.pdf
+Run:     python3.11 paper/fig1_gallery.py
+Output:  paper/figures/fig1_gallery.pdf   (the submitted version was then
+         trimmed with pdfcrop, 15 Nov 2026)
 Use:     \\includegraphics[width=\\linewidth]{figures/fig1_gallery.pdf}
 The script exits with status 1 if any label is wider than its box.
 """
@@ -44,12 +49,12 @@ import figstyle                                      # noqa: E402
 import fig1_overview as f1                           # noqa: E402
 from asymptotics import CLASS_NAMES                  # noqa: E402
 from config import RESULTS_DIR, DATASET_Y_TRANSFORM  # noqa: E402
-from functions import FUNCTION_MAP                   # noqa: E402
+from functions import FUNCTION_MAP, canonical_func_name   # noqa: E402
 from fit_all import load_dataset, prepare_xy         # noqa: E402
 
 W = 460.9                    # \linewidth of the manuscript (pt)
-N_COLS = 6
-H_AX = 43.0                  # height of a panel's axes (pt)
+N_COLS = 7
+H_AX = 52.0                  # height of a panel's axes (pt); 7 columns since rev. 2026-12
 LEGEND_MIN_CELLS = 3         # the key needs this many free cells in a row
 
 # type sizes at print size (pt)
@@ -65,6 +70,15 @@ H_TITLE = 9.2                # "ds02 highway traffic" above the axes
 H_TICK = 8.5
 H_ROWGAP = 5.5
 PAD_L, PAD_R = 17.0, 4.0     # y tick labels / gutter inside a cell
+H_RIV = 6.4                  # one line of close-fit names
+CS_BAND = 2.0                # Delta AICc of a close fit (competitive set)
+SHORT = {"gen_lamb_oseen": "gen. Lamb–Oseen", "gen_planck": "gen. Planck",
+         "gen_hamann": "gen. interference", "electrolyte2": "ext. Kohlrausch",
+         "hill_survival": "Hill act.×surv.",
+         "weibull_survival": "Weibull act.×surv.",
+         "gamma_peak": "gamma peak", "lognormal_peak": "lognormal peak"}
+RIVALS = {}                  # v1 -> [(family, form, delta AICc)], set in main
+RIV_LINES = {}               # v1 -> [[(family, form, delta), ...], ...]
 
 
 def disp(fam):
@@ -101,8 +115,10 @@ class Page:
     def __init__(self, rows):
         self.rows = rows
         self.cw = W / N_COLS
-        self.row_h = [self.hdr_h(r) + H_HGAP + H_TITLE + H_AX + H_TICK
-                      + H_ROWGAP for r in rows]
+        self.riv_h = [H_RIV * max([len(RIV_LINES.get(v1, []))
+                                   for v1 in row_ids(r)] + [0]) for r in rows]
+        self.row_h = [self.hdr_h(r) + H_HGAP + H_TITLE + rh + H_AX + H_TICK
+                      + H_ROWGAP for r, rh in zip(rows, self.riv_h)]
         self.H = sum(self.row_h) - H_ROWGAP + 1.0
         self.fig = plt.figure(figsize=(W / 72.0, self.H / 72.0))
         self.bg = self.fig.add_axes([0, 0, 1, 1])
@@ -119,7 +135,8 @@ class Page:
         return self.H - 0.5 - sum(self.row_h[:ri])
 
     def axes_top(self, ri):
-        return self.row_top(ri) - self.hdr_h(self.rows[ri]) - H_HGAP - H_TITLE
+        return (self.row_top(ri) - self.hdr_h(self.rows[ri]) - H_HGAP
+                - H_TITLE - self.riv_h[ri])
 
     def width(self, artist):
         self.fig.canvas.draw()
@@ -140,6 +157,68 @@ class Page:
         return self.fig.add_axes([
             (col * self.cw + PAD_L) / W, (self.axes_top(ri) - H_AX) / self.H,
             (self.cw - PAD_L - PAD_R) / W, H_AX / self.H])
+
+
+def row_ids(row):
+    ids = []
+    for it in row["items"]:
+        ids += it["ids"] if it["kind"] == "fam" else [v1 for _, v1 in it["items"]]
+    return ids
+
+
+def close_fits(am, v2):
+    """Other families within CS_BAND of the winner, by family as in
+    analysis_aicc.py: a family's AICc is its best form's."""
+    out = {}
+    for _, r in v2.iterrows():
+        s = am[(am.dataset_id == r.v1_id) & am.aicc.notna()].copy()
+        s["fam"] = s.func_name.map(canonical_func_name)
+        g = s.sort_values("aicc").groupby("fam", sort=False).first()
+        d = g.aicc - g.aicc.min()
+        win = canonical_func_name(r.best_aicc_func)
+        out[int(r.v1_id)] = [(fam, g.loc[fam, "func_name"], float(d[fam]))
+                             for fam in d.sort_values().index
+                             if fam != win and d[fam] < CS_BAND]
+    return out
+
+
+def riv_label(fam, delta):
+    return f"{SHORT.get(fam, disp(fam))} {delta:.1f}"
+
+
+def wrap_rivals(P, rivals):
+    """Greedy lines of close-fit labels that fit one cell."""
+    lines, cur, used = [], [], 0.0
+    avail = P.cw - PAD_L - PAD_R + 12.0
+    for fam, form, d in rivals:
+        t = P.bg.text(0, 0, riv_label(fam, d), fontsize=FS_R2)
+        w = P.width(t) + 11.0
+        t.remove()
+        if cur and used + w > avail:
+            lines.append(cur)
+            cur, used = [], 0.0
+        cur.append((fam, form, d))
+        used += w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def rival_names(P, ri, col, v1):
+    """Close fits between the title and the axes: a dashed sample of the
+    curve's color, then the short name and Delta AICc."""
+    for li, line in enumerate(RIV_LINES.get(v1, [])):
+        xx = col * P.cw + 4.0
+        y = P.axes_top(ri) + P.riv_h[ri] - H_RIV * (li + 0.5) + 0.6
+        for fam, form, d in line:
+            P.bg.plot([xx, xx + 7.0], [y, y], color=figstyle.FUNC_COLOR[fam],
+                      lw=0.9, dashes=(2.0, 1.2), solid_capstyle="butt")
+            _, w = P.text(xx + 9.0, y, riv_label(fam, d), fontsize=FS_R2,
+                          color="#555555")
+            xx += 9.0 + w + 4.0
+        if xx - 4.0 > (col + 1) * P.cw:
+            P.too_wide += 1
+            print(f"  TOO WIDE: close fits of v1 {v1}")
 
 
 def r2_place(ax, x, y, xc, yc):
@@ -194,6 +273,27 @@ def draw_panel(P, ri, col, v1, fam, v2map, r2map, params_json):
     yc = np.where(np.isfinite(yc), yc, np.nan)
     ax.plot(xc, yc, color=figstyle.FUNC_COLOR[fam], lw=1.2, zorder=4,
             solid_capstyle="round")
+    xc_all, yc_all = [xc], [yc]
+    for rfam, rform, _ in RIVALS.get(v1, []):
+        rf = FUNCTION_MAP[rform]
+        rp = params_json.get(f"ds{v1:02d}", {}).get(rform, {}).get("params")
+        if rp is None:
+            print(f"  ds{v1:02d}: no parameters for close fit {rform}")
+            continue
+        rx, _ry = prepare_xy(x_raw, y_raw, rf, v1)
+        rx0 = max(np.min(rx), 1e-9) if rform in ("hamann", "hamel") else np.min(rx)
+        rxc = np.linspace(rx0, np.max(rx), 400)
+        with np.errstate(all="ignore"):
+            ryc = rf.func(rxc, *[float(rp[n]) for n in rf.param_names])
+        ryc = np.where(np.isfinite(ryc), ryc, np.nan)
+        # keep the axes on the data: clip a rival that leaves the data range
+        lo, hi = np.nanmin(y), np.nanmax(y)
+        pad = 0.15 * (hi - lo)
+        ryc = np.where((ryc < lo - pad) | (ryc > hi + pad), np.nan, ryc)
+        ax.plot(rxc, ryc, color=figstyle.FUNC_COLOR[rfam], lw=0.75,
+                dashes=(2.4, 1.4), zorder=3.6)
+        xc_all.append(rxc)
+        yc_all.append(ryc)
     ax.margins(x=0.04, y=0.08)
     ax.locator_params(axis="x", nbins=3)
     ax.locator_params(axis="y", nbins=3)
@@ -204,7 +304,7 @@ def draw_panel(P, ri, col, v1, fam, v2map, r2map, params_json):
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
 
-    place = r2_place(ax, x, y, xc, yc)
+    place = r2_place(ax, x, y, np.concatenate(xc_all), np.concatenate(yc_all))
     cx, ha = {"R": (0.98, "right"), "L": (0.03, "left"),
               "C": (0.50, "center")}[place[1]]
     top = place[0] == "T"
@@ -213,6 +313,7 @@ def draw_panel(P, ri, col, v1, fam, v2map, r2map, params_json):
             transform=ax.transAxes, ha=ha, va="top" if top else "bottom",
             fontsize=FS_R2, color="#777777", zorder=6)
     panel_title(P, ri, col, v1, v2map)
+    rival_names(P, ri, col, v1)
 
 
 def panel_title(P, ri, col, v1, v2map):
@@ -220,7 +321,7 @@ def panel_title(P, ri, col, v1, v2map):
     # name is set as its own small text: mathtext would raise the whole name.
     v2 = int(v2map.loc[v1, "v2_id"])
     mark = "\u2020" if v1 in DATASET_Y_TRANSFORM else ""
-    xx, yb = col * P.cw + 2.0, P.axes_top(ri) + 4.2
+    xx, yb = col * P.cw + 2.0, P.axes_top(ri) + P.riv_h[ri] + 4.2
     _, w = P.text(xx, yb, f"ds{v2:02d}{mark}", fontsize=FS_ID,
                   fontweight="bold", color="#333333", va="baseline")
     xx += w + 2.2
@@ -246,7 +347,22 @@ def header(P, ri, col, span, fam, wins, cont):
     bar(P, x0, top, w, H_HDR, figstyle.FUNC_COLOR[fam], 0.82)
     y = top - H_HDR / 2
     if cont:
-        P.text(x0 + 6, y, disp(fam) + ", cont.", fontsize=FS_FAM - 0.6,
+        # a family continued in a short row: shorten the name until it fits
+        # (first words abbreviated, then the name dropped)
+        words = disp(fam).split()
+        cands = [disp(fam) + ", cont.",
+                 " ".join([x[:3] + "." for x in words[:-1]] + words[-1:])
+                 + ", cont.", "cont."]
+        for s in cands[:-1]:
+            t = P.bg.text(x0 + 6, y, s, fontsize=FS_FAM - 0.6,
+                          fontweight="bold", va="center_baseline")
+            fits = P.width(t) <= w - 8
+            t.remove()
+            if fits:
+                break
+        else:
+            s = cands[-1]
+        P.text(x0 + 6, y, s, fontsize=FS_FAM - 0.6,
                fontweight="bold", color="#222222", maxw=w - 8)
         return
     _, wn = P.text(x0 + 6, y, disp(fam), fontsize=FS_FAM, fontweight="bold",
@@ -262,7 +378,13 @@ def header_single(P, ri, col, fam):
     """Two lines over one panel: name, formula."""
     x0, top, w = col * P.cw + 1.0, P.row_top(ri), P.cw - 2.0
     bar(P, x0, top, w, H_HDR_S, figstyle.FUNC_COLOR[fam], 0.85)
-    P.text(x0 + 6, top - 5.4, disp(fam), fontsize=FS_FAM_S, fontweight="bold",
+    # name: the short name if the full one does not fit the bar
+    name = disp(fam)
+    t = P.bg.text(0, 0, name, fontsize=FS_FAM_S, fontweight="bold")
+    if P.width(t) > w - 8:
+        name = SHORT.get(fam, name)
+    t.remove()
+    P.text(x0 + 6, top - 5.4, name, fontsize=FS_FAM_S, fontweight="bold",
            color="#222222", maxw=w - 8)
     # formula at 5 pt; if too wide, set the binary operators tight, and only
     # then shrink it, reported so that a size below 5 pt never passes unseen
@@ -271,6 +393,9 @@ def header_single(P, ri, col, fam):
                    color="#444444")
     if wt > w - 6:
         t.set_text(tex.replace(" + ", "{+}").replace("-1", "{-}1"))
+        wt = P.width(t)
+    if wt > w - 6:                   # then drop the "y =" of the formula
+        t.set_text(t.get_text().replace("$y = ", "$", 1))
         wt = P.width(t)
     if wt > w - 6:
         fs = FS_FORM_S * (w - 6) / wt
@@ -293,7 +418,8 @@ def legend(P, ri, col, span):
         P.text(x + 16, y, CLASS_NAMES[c], fontsize=FS_META + 0.4,
                color="#333333", maxw=colw - 18)
     notes = ["Shades of one hue are different forms of one class.",
-             "Dots: the curve; line: the form selected by AICc."]
+             "Dots: the curve; line: the form selected by AICc.",
+             "Dashed: other families within ΔAICc < 2, named with their ΔAICc."]
     if span >= 4:
         notes = [" ".join(notes)]
     for k, note in enumerate(notes):
@@ -305,7 +431,7 @@ def main():
     v2 = pd.read_csv(os.path.join(RESULTS_DIR, "analysis",
                                   "aicc_winners_v2.csv"))
     am = pd.read_csv(os.path.join(RESULTS_DIR, "metrics", "all_metrics.csv"),
-                     usecols=["dataset_id", "func_name", "r2"])
+                     usecols=["dataset_id", "func_name", "r2", "aicc"])
     with open(os.path.join(RESULTS_DIR, "archive",
                            "best_ever_params.json")) as fh:
         params_json = json.load(fh)
@@ -319,6 +445,11 @@ def main():
                    key=lambda kv: (-len(kv[1]), kv[0]))
     singles = [(f, ids[0]) for f, ids in sorted(fams.items()) if len(ids) == 1]
     rows = pack_rows(multi, singles)
+    RIVALS.update(close_fits(am, v2))
+    probe = Page(rows)               # only to measure the close-fit labels
+    for v1, rv in RIVALS.items():
+        RIV_LINES[v1] = wrap_rivals(probe, rv)
+    plt.close(probe.fig)
     P = Page(rows)
 
     n_panels = 0

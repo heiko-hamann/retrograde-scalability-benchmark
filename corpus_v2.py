@@ -43,11 +43,11 @@ SOURCE_KEYS = {
     1: "src01", 2: "src02", 4: "src04", 5: "src05", 6: "src06", 7: "src07",
     8: "lerman2002mathematical", 9: "src09", 10: "src10",
     11: "hamann2013towards",        # was src11: the same article (same DOI)
-    13: "haase1965equilibrium",     # merged with src13: one work, one key
+    13: "src13",                    # Haase, Sauermann & Duecker 1965 (Z. Phys. Chem.); haase1965equilibrium is the Angew. Chem. review
     14: "src14", 15: "src15", 16: "src16", 17: "src17",
     18: "src18", 19: "src19", 20: "src20", 22: "src22", 23: "src23",
     24: "src24", 25: "src25", 26: "src26", 27: "src27", 28: "src28",
-    29: "src29", 30: "src30", 31: "src31", 32: "src32", 33: "src33",
+    29: "src29", 30: "src30", 31: "src31", 32: "src32", 33: "src33,src33b",  # Prada 2012 Fig. 4 replots Smith & Wang 2006 Table 2
     40: "jiang2026lmapf",
     41: "ijspeert2001collaboration",   # system origin; data are our ARGoS runs
 }
@@ -61,7 +61,7 @@ SOURCE_KEYS = {
 MASTER_SYSTEM = {
     1:  "Urban road network traffic",
     2:  "Highway traffic",
-    4:  "Robot foraging (latency)",
+    4:  "Robot foraging (completion time)",
     5:  "Task allocation in a robot swarm",
     6:  "Robot swarm, Steiner trees",
     7:  "Bucket brigading in robot foraging",
@@ -70,7 +70,7 @@ MASTER_SYSTEM = {
     10: "Networked swarm, sensor range",
     11: "Swarm taxis success rate",
     13: r"HNO$_3$ electrolyte conductivity",
-    14: "Collective response, interacting neighbors",
+    14: "Consensus speed in a networked swarm",
     15: "Coverage by a robot swarm",
     16: "Swarm tracking of evasive targets",
     17: "Collective chase and escape",
@@ -85,7 +85,7 @@ MASTER_SYSTEM = {
     27: "Robot throughput at a common target area",
     28: "Collective decision accuracy under competition",
     29: "Ising dynamics on random graphs",
-    30: "Sailfish group hunting",
+    30: "Sailfish group hunting (model)",
     31: "Robot foraging with pheromone trails",
     32: "PDE solver scalability",
     33: "Li-ion electrolyte conductivity",
@@ -101,8 +101,11 @@ MASTER_SYSTEM = {
 #               on real computer hardware)
 #   simulation  output of a computer simulation of the system
 #   model       a curve computed from equations
-# NOT verified in a source: 11 (the author's own data file, source unresolved)
-# and 18 (thesis not available locally; "simulation" is a repository note).
+# NOT verified in a source: 11 (the author's own unpublished simulation output;
+# no published figure matches it, label check 16 Dec 2026).  18 was checked on
+# 16 Dec 2026 (Katz, MSc thesis 2023, Fig. 6.1a: simulation).  33 was checked
+# on 16 Dec 2026: Prada et al. replot the conductivity formula of Smith & Wang
+# 2006, Table 2; the 25 points match it within 0.015 mS/cm rms: "model".
 DATA_ORIGIN = {
     1: "simulation", 2: "experiment", 4: "simulation", 5: "simulation",
     6: "simulation", 7: "simulation", 8: "model", 9: "simulation",
@@ -118,28 +121,8 @@ DATA_ORIGIN = {
 # the jitter column, so "model" stays whole).
 ORIGIN_SHORT = {"simulation": "sim.", "experiment": "exp.", "model": "model"}
 
-# Axis labels of the SI axes table that differ from config.py.  The same
-# reading of the sources found that these config labels do not describe the
-# digitized figure.  They are corrected here, for the table only; config.py,
-# the figures and the fits are unchanged (15 Nov 2026).  (x label, y label);
-# None keeps the config label.
-AXES_OVERRIDE = {
-    1:  ("network vehicle density (veh/km)", None),
-    4:  (None, "1200 − latency (s)"),
-    6:  ("robot density", None),
-    14: ("interacting neighbors k", None),
-    16: ("number of neighbors k", None),
-    17: ("number of targets", None),
-    27: ("number of lanes K", None),
-    30: (None, "capture rate per predator"),
-    31: (None, "collection per robot (rescaled)"),
-    32: ("degrees of freedom per node (log)", None),
-    33: ("Li concentration (mol/dm$^3$)", "conductivity (mS/cm)"),
-}
-
-
 def tex(s):
-    return str(s).replace("_", "\\_")
+    return str(s).replace("_", "\\_").replace("\u00d7", r"$\times$")
 
 
 # Unicode in config axis labels -> LaTeX (tab_axes.tex)
@@ -221,7 +204,11 @@ def main():
         frag = dig.loc[ds, "lose_robust_at"] if ds in dig.index else None
         frag = "--" if frag is None or pd.isna(frag) else f"{float(frag)*100:.1f}\\%"
         loo_s = "--" if loo_missing else ("\\cmark" if loo else "\\xmark")
-        src = f"\\cite{{{SOURCE_KEYS[ds]}}}" if ds in SOURCE_KEYS else "--"
+        src = ("--" if ds not in SOURCE_KEYS else   # two sources: stacked
+               "\\begin{tabular}[t]{@{}r@{}}" + "\\\\".join(
+                   f"\\cite{{{k}}}" for k in SOURCE_KEYS[ds].split(","))
+               + "\\end{tabular}"
+               if "," in SOURCE_KEYS[ds] else f"\\cite{{{SOURCE_KEYS[ds]}}}")
         # review C2/C3: empirical shape letter and the y-transform flag
         shp = str(shape.loc[ds, "curve_shape"]) if ds in shape.index else "?"
         trn = DATASET_Y_TRANSFORM_TEX.get(ds, "--")
@@ -245,9 +232,8 @@ def main():
     missing = [d for d in CORPUS_V2_IDS if d not in DATA_ORIGIN]
     assert not missing, f"DATA_ORIGIN lacks v1 ids {missing}"
     for v1 in sorted(CORPUS_V2_IDS, key=lambda d: V2_FROM_V1[d]):
-        ox, oy = AXES_OVERRIDE.get(v1, (None, None))
-        xl = ox or DATASET_X_LABELS.get(v1, DEFAULT_X_LABEL)
-        yl = oy or DATASET_Y_LABELS.get(v1, '')
+        xl = DATASET_X_LABELS.get(v1, DEFAULT_X_LABEL)
+        yl = DATASET_Y_LABELS.get(v1, '')
         ax_rows.append(
             f"{V2_FROM_V1[v1]} & {axis_tex(xl)} & {axis_tex(yl)} & "
             f"{DATASET_Y_TRANSFORM_TEX.get(v1, '--')} \\\\")
@@ -832,16 +818,25 @@ def paper_nums():
         put("CovGapLoose", th["gap_loose"], ".2f")
         put("CovTopForm", tex(C["top_form"]))
         for fam, tag in (("double_power", "DP"), ("gen_hamann", "GH"),
-                         ("gamma_peak", "Ham"), ("gunther", "USL")):
+                         ("gamma_peak", "Ham"), ("gunther", "USL"),
+                         ("gen_lamb_oseen", "GLO"), ("gen_planck", "GPL"),
+                         ("hill_survival", "HS"), ("weibull_survival", "WS")):
+            if fam not in C["forms"]:
+                continue
             f = C["forms"][fam]
             put(f"Cov{tag}Near", f["near_best"])
             put(f"Cov{tag}Close", f["close"])
             put(f"Cov{tag}CSFour", f["cs4"])
+            put(f"Cov{tag}Wins", f["wins"])
             put(f"Cov{tag}Tail", f["median_tail_nrmse"], ".3f")
             put(f"Cov{tag}Class", f["modal_class"])
             put(f"Cov{tag}ClassN", f["modal_class_n"])
         put("CovPairNear", C["broad_pair_near_best"])
         put("CovMinCover", C["min_cover_size"])
+        put("CovMinCoverSets", len(C["min_cover_sets"]))
+        if C.get("survival_pair_near_best") is not None:
+            put("CovSurvPairNear", C["survival_pair_near_best"])
+        put("CovBestPairNear", C["best_pair_near_best"])
         put("CovMissClose", len(C["broadA_misses_close"]))
         put("CovMissCloseNonRetro", C["broadA_misses_close_nonretro"])
         put("CovOtherTail", C["best_other_tail_nrmse"], ".3f")
@@ -859,6 +854,13 @@ def paper_nums():
     if os.path.exists(wr):
         for k, (v, fmt) in json.load(open(wr))["macros"].items():
             if v is None or (isinstance(v, float) and v != v):
+                continue
+            if k.endswith("SignP") and 0 < v < 0.0005:
+                # a p value would round to "0.000" (the prose writes
+                # "$p = \X$"): one significant digit instead
+                m, e = f"{v:.0e}".split("e")
+                put(k, f"0.{'0' * (-int(e) - 1)}{m}" if int(e) >= -4
+                    else f"{m}\\times10^{{{int(e)}}}")
                 continue
             put(k, v, fmt)
 

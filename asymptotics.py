@@ -53,6 +53,8 @@ FAMILIES = {
     "rational + polynomial": ["planck", "electrolyte", "electrolyte2",
                               "quad_peak", "double_power"],
     "SR-discovered": ["sqrt_affine", "double_gompertz"],
+    "heterogeneous interference": ["gen_lamb_oseen", "gen_planck",
+                                   "hill_survival", "weibull_survival"],
 }
 
 
@@ -267,6 +269,40 @@ ASYMPTOTICS = {
         r"substantial post-peak data; fits with $|c|\sim10^{-20}$ are "
         r"formally class D but pure power-law growth over any reachable $N$ "
         r"(<<GENHAMANN_EFF_A>> of <<N_V2>> corpus fits)"),
+    "gen_lamb_oseen": Asymptotic(
+        r"a x^{b} (1 - e^{-(x/K)^{d}}) / (x/K)^{d}",
+        "heterogeneous interference",
+        "parallel tasks, uniform susceptibility (arithmetic mean)",
+        "C", r"a K^{d} N^{\,b-d}",
+        r"$a,K>0$, $b\in[0.01,15]$, $d\in[0.1,20]$ enforced; declines iff "
+        r"$d>b$, plateaus iff $d=b$ (Weibull saturation), grows iff $d<b$",
+        r"$b-d$",
+        r"same algebraic tail as double\_power; the crossover is an "
+        r"exponential, not a rational, switch"),
+    "gen_planck": Asymptotic(
+        r"a x^{b} (x/K)^{d} / (e^{(x/K)^{d}} - 1)",
+        "heterogeneous interference",
+        "serial tasks, uniform susceptibility (harmonic mean)",
+        "D", r"a K^{-d} N^{b+d} e^{-(N/K)^{d}} \to 0",
+        r"$a,K>0$, $b\in[0.01,15]$, $d\in[0.1,20]$ enforced (decline forced)",
+        r"$K$, $d$",
+        r"stretched- ($d<1$) or compressed- ($d>1$) exponential tail"),
+    "hill_survival": Asymptotic(
+        r"C (x/K)^{b} e^{-(x/L)^{d}} / (1 + (x/K)^{b})",
+        "heterogeneous interference",
+        "activation (Hill) x survival, five parameters",
+        "D", r"C e^{-(N/L)^{d}} \to 0",
+        r"$C,K,L>0$, $b\in[0.01,15]$, $d\in[0.1,20]$ enforced (decline forced)",
+        r"$L$, $d$",
+        r"tail set by the survival factor alone once activation saturates"),
+    "weibull_survival": Asymptotic(
+        r"C (1 - e^{-(x/K)^{b}}) e^{-(x/L)^{d}}",
+        "heterogeneous interference",
+        "activation (Weibull) x survival, five parameters",
+        "D", r"C e^{-(N/L)^{d}} \to 0",
+        r"$C,K,L>0$, $b\in[0.01,15]$, $d\in[0.1,20]$ enforced (decline forced)",
+        r"$L$, $d$",
+        r"tail set by the survival factor alone once activation saturates"),
     "double_gompertz": Asymptotic(
         r"a\, e^{b\, e^{e^{c x}}}", "SR-discovered",
         "SR collapse form (double-exponential clock)",
@@ -457,7 +493,8 @@ def class_of_fit_detail(func_name: str, params, x_max: float | None = None,
         return "B", ""
     if n in ("hamel",):
         return "C", ""
-    if n in ("f", "gamma_peak", "gumbel", "planck"):
+    if n in ("f", "gamma_peak", "gumbel", "planck", "gen_planck",
+             "hill_survival", "weibull_survival"):
         return "D", ""
     if n == "lognormal_peak":
         return "E", ""
@@ -518,7 +555,7 @@ def class_of_fit_detail(func_name: str, params, x_max: float | None = None,
             return "C", ("b6<0, a6<0: negative branch, |f| ~ 1/|b6| x"
                          + ("; " + note if note else ""))
         return "A", "b6=0 (linear)"
-    if n == "double_power":                         # a x^b / (1 + (x/K)^c)
+    if n in ("double_power", "gen_lamb_oseen"):     # tail a K^c x^(b-c)
         b, c = p[1], p[3]
         if c > b:
             return "C", ""
@@ -670,7 +707,8 @@ def horizon_behaviour(func_name: str, params, x_lo: float, x_hi: float,
 # ON the wall the exponential is absent and the limit is the power-law branch.
 FORCED_CLASS = {"mm", "neg_exp", "hill", "logistic", "gompertz", "weibull",
                 "hamel", "f", "gamma_peak", "gumbel", "planck",
-                "lognormal_peak", "gen_hamann", "double_gompertz"}
+                "lognormal_peak", "gen_hamann", "double_gompertz",
+                "gen_planck", "hill_survival", "weibull_survival"}
 
 
 # ===========================================================================

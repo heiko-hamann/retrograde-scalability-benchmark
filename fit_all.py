@@ -365,6 +365,30 @@ def scale_p0(p0: np.ndarray, func_name: str,
         p[1] = max(c_val * x_med, 1e-9)
         p[2] = c_val
         p[3] = 0.0
+    elif func_name in ("gen_lamb_oseen", "gen_planck"):
+        # p = [a, b, K, d].  Start from b=1 and the default d (2 for the
+        # Lamb-Oseen case, 1 for the Planck case).  The maximum sits at
+        # K·u*^(1/d) with u* ~ 1.26 (gen_lamb_oseen, b=1, d=2) or ~ 1.59
+        # (gen_planck, b=d=1); put it at the data's peak, and a so that
+        # f(K) = a K^b · frac(1) ~ y_max.
+        b_val = p[1]
+        if func_name == "gen_lamb_oseen":
+            k_val = x_peak / 1.12
+            frac1 = 1.0 - np.exp(-1.0)          # (1 - e^-1)/1
+        else:
+            k_val = x_peak / 1.59
+            frac1 = 1.0 / (np.e - 1.0)          # 1/(e - 1)
+        p[2] = max(k_val, 1e-9)
+        p[0] = max(y_max / (frac1 * max(p[2] ** b_val, 1e-300)), 1e-300)
+    elif func_name in ("hill_survival", "weibull_survival"):
+        # p = [C, b, K, d, L]: activation half-way at K = x_peak/2, survival
+        # e^{-0.3} at the peak (L = 1.5 x_peak), C so that f(x_peak) = y_max.
+        from functions import FUNCTION_MAP as _FM
+        p[2] = max(0.5 * x_peak, 1e-9)
+        p[4] = max(1.5 * x_peak, 1e-9)
+        p[0] = 1.0
+        shape = float(_FM[func_name].func(np.array([max(x_peak, 1e-9)]), *p)[0])
+        p[0] = max(y_max / shape, 1e-300) if np.isfinite(shape) and shape > 0 else y_max
     elif func_name == "double_gompertz":
         # p = [a, b, c]; plateau ≈ a for small |b|; collapse where
         # e^(c·x) ~ ln(1/|b|) → with b=-0.02, put it at ~2/3 of the range:

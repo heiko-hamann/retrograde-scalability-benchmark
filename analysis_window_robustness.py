@@ -58,13 +58,25 @@ plan, round 3: paper_from_video/review.md items 3.1 and 3.2.)
     standard (fixed-fraction) ladder is the one design whose windows do not
     use the measured optimum.
 
+(g) Peak-capable selection (21 Dec 2026, exploratory; chosen after all other
+    window results were known).  On the windows ending before the optimum the
+    selection is repeated without the forms of NEVER_PEAK, which have no
+    interior maximum for any parameters, so the lowest AICc among the forms
+    that CAN peak decides.  Selection rule, search limits and scoring are
+    those of the paper (select_winner, build_winners, regret_at).  Per design
+    x cap factor: median regret of both selections and of the window best,
+    and paired per-curve counts.  check_never_peak() tests the set on every
+    stored window fit.
+
 Inputs:  results/analysis/window_ladder_summary.csv   (window ladder)
+         results/analysis/window_ladder_per_dataset.csv, regret_cells.csv (g)
          results/analysis/regret_winners.csv          (ladders S and P, linear P_true)
          the stored curves (load_dataset / prepare_xy), for the window-ladder
          capped and observed-best scores.  No fitting.
 Outputs: results/analysis/window_robustness.csv   one row per design x stratum
          results/analysis/window_cap_sensitivity.csv  one row per design x
                                                   stratum x cap factor (f)
+         results/analysis/window_peak_capable.csv  one row per design x cap (g)
          results/analysis/window_robustness.json  numbers for corpus_v2 (Rob*)
 
 Run with:  python3.11 analysis_window_robustness.py
@@ -83,8 +95,9 @@ from scipy.stats import binomtest
 from config import RESULTS_DIR
 from fit_all import load_dataset, prepare_xy
 from functions import FUNCTION_MAP
-from analysis_regret import policy_regret, curve_for, LATENCY_OFFSET, RANKABLE
-from window_ladder import STRATA, observed_best, paired_summary
+from analysis_regret import (policy_regret, curve_for, build_winners,
+                             LATENCY_OFFSET, RANKABLE)
+from window_ladder import STRATA, observed_best, paired_summary, select_winner
 
 A = os.path.join(RESULTS_DIR, "analysis")
 N_BOOT = 10_000
@@ -96,6 +109,11 @@ CAP_TAG = {1.0: "One", 1.5: "OneHalf", 2.0: "Two", 3.0: "Three", 4.0: "Four",
            np.inf: "Full"}
 # factors whose full detail goes to the macros (the rest: medians and counts)
 CAP_DETAIL = (2.0, np.inf)
+# Forms without an interior maximum for any admissible parameters (section g).
+# "g" (mixed powers) is not here: a sqrt(x) + b x + c peaks for a > 0 > b.
+NEVER_PEAK = ("linear", "power_law", "log_linear", "amdahl", "mm", "neg_exp",
+              "hill", "logistic", "gompertz", "weibull", "richards",
+              "double_gompertz")
 
 
 @functools.lru_cache(maxsize=None)
@@ -289,8 +307,9 @@ def cap_rows(design: str, df: pd.DataFrame, curve_col: str, rng) -> list[dict]:
     return rows
 
 
-def ladder_frame(ladder: str) -> pd.DataFrame:
-    W = pd.read_csv(os.path.join(A, "regret_winners.csv"))
+def ladder_frame(ladder: str, W: pd.DataFrame | None = None) -> pd.DataFrame:
+    if W is None:
+        W = pd.read_csv(os.path.join(A, "regret_winners.csv"))
     W = W[(W.ladder == ladder) & (W.interp == "linear")]
     inside = (W.winner_x_hat_opt.to_numpy(float)
               <= W.largest_tested_x.to_numpy(float) + TIE_TOL)
@@ -314,6 +333,104 @@ def ladder_frame(ladder: str) -> pd.DataFrame:
         x_lt=W.largest_tested_x.to_numpy(float),
         x_end=[float(_xy(rf)[0].max()) for rf in refs],
         lat=[LATENCY_OFFSET.get(int(d)) for d in W.dataset_id]))
+
+
+def check_never_peak(PD: pd.DataFrame) -> int:
+    """Every stored window fit of a NEVER_PEAK form must be monotone over the
+    complete measured range, and every other form must reach an interior
+    maximum on at least one window.  Returns the number of fits checked."""
+    n = 0
+    seen = set()
+    for r in PD.itertuples():
+        x, _ = _curve(int(r.dataset_id), r.func_name)
+        g = np.linspace(x.min(), x.max(), 501)
+        with np.errstate(all="ignore"):
+            v = np.asarray(FUNCTION_MAP[r.func_name].func(
+                g, *np.asarray(eval(r.params), float)), float)  # noqa: S307
+        v = v[np.isfinite(v)]
+        if len(v) < 3:
+            continue
+        tol = 1e-9 * max(np.ptp(v), np.abs(v).max(), 1e-300)
+        top = float(v.max())
+        peaks = top - v[0] > tol and top - v[-1] > tol
+        if r.func_name in NEVER_PEAK:
+            if peaks:
+                raise SystemExit(f"{r.func_name} peaks on dataset {r.dataset_id}")
+            n += 1
+        elif peaks:
+            seen.add(r.func_name)
+    missing = set(FUNCTION_MAP) - set(NEVER_PEAK) - seen
+    if missing:
+        raise SystemExit(f"never seen to peak, check NEVER_PEAK: {missing}")
+    return n
+
+
+def peak_capable_frames(WL: pd.DataFrame, LP: pd.DataFrame):
+    """[(design, curve column, frame of all forms, frame of peak-capable
+    forms)] on the windows ending before the optimum, rows aligned."""
+    PD = pd.read_csv(os.path.join(A, "window_ladder_per_dataset.csv"))
+    n_checked = check_never_peak(PD)
+    a = WL[WL.stratum == "before"].reset_index(drop=True)
+    rows = []
+    for r in a.itertuples():
+        t = PD[(PD.dataset_id == r.dataset_id) & (PD.stratum == "before")
+               & np.isclose(PD.x_cut, r.x_cut)
+               & ~PD.func_name.isin(NEVER_PEAK)]
+        t = t.sort_values(["train_aicc", "func_name"], kind="mergesort")
+        w = select_winner(t)
+        rows.append(dict(x_hat=float(w.x_hat_opt), status=w.status,
+                         ref=("WL", int(r.dataset_id), w.func_name)))
+    b = a.assign(**{k: [q[k] for q in rows] for k in ("x_hat", "status", "ref")})
+
+    cells = pd.read_csv(os.path.join(A, "regret_cells.csv"))
+    cells = cells[(cells.ladder == "P") & (cells.interp == "linear")]
+    key = ["dataset_id", "cut"]
+    # the same reconstruction on all forms must return the stored winners
+    full = pd.read_csv(os.path.join(A, "regret_winners.csv"))
+    full = full[(full.ladder == "P") & (full.interp == "linear")]
+    redo = build_winners(cells).merge(full, on=key, suffixes=("", "_s"))
+    if len(redo) != len(full) or (redo.inwindow_winner != redo.inwindow_winner_s).any():
+        raise SystemExit("build_winners does not reproduce regret_winners.csv")
+    W = build_winners(cells[~cells.func_name.isin(NEVER_PEAK)])
+    W = full[key].merge(W, on=key, how="left", validate="one_to_one")
+    pc = ladder_frame("P", W)
+    keep = (LP.stratum == "before").to_numpy()
+    if not (pc.dataset_id.to_numpy() == LP.dataset_id.to_numpy()).all():
+        raise SystemExit("peak-relative windows are not aligned")
+    return n_checked, [
+        ("window_ladder", "v2_id", a, b),
+        ("peak_relative", "dataset_id", LP[keep].reset_index(drop=True),
+         pc[keep].reset_index(drop=True))]
+
+
+def peak_capable_rows(frames) -> list[dict]:
+    """Section (g): one row per design x cap factor."""
+    def counts(d):
+        lo, hi = int((d < -TIE_TOL).sum()), int((d > TIE_TOL).sum())
+        p = binomtest(lo, lo + hi, 0.5).pvalue if lo + hi else np.nan
+        return lo, hi, int(len(d) - lo - hi), float(p)
+
+    rows = []
+    for design, cc, a, b in frames:
+        cens = a.status == "censored_high"
+        mono = np.array([r[2] in NEVER_PEAK for r in a.ref])
+        for f in CAP_FACTORS:
+            ra, rb = (np.array([regret_at(r.ref, r.x_hat, r.x_lt, r.status, f, r.lat)
+                                for r in q.itertuples()], float) for q in (a, b))
+            per = (pd.DataFrame({cc: a[cc], "all": ra, "pc": rb, "obs": a.obs})
+                   .groupby(cc).median().dropna())
+            lo, hi, tie, p = counts(per["pc"] - per["all"])
+            olo, ohi, otie, op = counts(per["pc"] - per["obs"])
+            rows.append(dict(
+                design=design, cap=CAP_TAG[f], factor=f, n_windows=len(a),
+                n_curves=len(per), n_rising_all=int(cens.sum()),
+                n_rising_all_never_peak=int((cens & mono).sum()),
+                n_rising_pc=int((b.status == "censored_high").sum()),
+                median_all=_med(ra), median_pc=_med(rb), median_obs=_med(a.obs),
+                curves_pc_better=lo, curves_pc_worse=hi, curves_tie=tie, sign_p=p,
+                curves_pc_better_than_obs=olo, curves_pc_worse_than_obs=ohi,
+                curves_tie_obs=otie, sign_p_obs=op))
+    return rows
 
 
 def paired_contrast(S: pd.DataFrame, a: str, b: str, rng) -> dict:
@@ -374,6 +491,10 @@ def main():
            if v["n_nan_mismatch"] or v["max_abs_diff"] > 1e-3}
     if bad:
         raise SystemExit(f"cap score does not reproduce the stored scores: {bad}")
+
+    n_checked, pcf = peak_capable_frames(WL, LP)
+    G = pd.DataFrame(peak_capable_rows(pcf))
+    G.to_csv(os.path.join(A, "window_peak_capable.csv"), index=False)
 
     def row(design, s):
         r = T[(T.design == design) & (T.stratum == s)]
@@ -458,6 +579,22 @@ def main():
             M[f"{k}DiffLo"] = [r.median_diff_lo, ".3f"]
             M[f"{k}DiffHi"] = [r.median_diff_hi, ".3f"]
 
+    M["PkcNeverPeakN"] = [len(NEVER_PEAK), None]
+    for r in G.itertuples():
+        k = f"Pkc{tag[r.design]}"
+        if r.factor == CAP_FACTORS[0]:
+            M[f"{k}RisingNeverPeak"] = [r.n_rising_all_never_peak, None]
+            M[f"{k}Rising"] = [r.n_rising_pc, None]
+        k += f"Cap{r.cap}"
+        M[f"{k}Fit"] = [r.median_pc, ".3f"]
+        M[f"{k}Better"] = [r.curves_pc_better, None]
+        M[f"{k}Worse"] = [r.curves_pc_worse, None]
+        M[f"{k}Tie"] = [r.curves_tie, None]
+        M[f"{k}SignP"] = [r.sign_p, ".3f"]
+        M[f"{k}ObsBetter"] = [r.curves_pc_worse_than_obs, None]
+        M[f"{k}ObsN"] = [r.n_curves, None]
+        M[f"{k}ObsSignP"] = [r.sign_p_obs, ".3f"]
+
     out = dict(n_boot=N_BOOT, seed=BOOT_SEED, tie_tol=TIE_TOL,
                paired_before_just_past=jp, paired_before_well_past=wp,
                cap_factors=[float(f) for f in CAP_FACTORS],
@@ -483,12 +620,15 @@ def main():
             "curves_fit_better", "curves_obs_better", "curves_tie", "sign_p",
             "median_diff", "median_diff_lo", "median_diff_hi"]
     print(C[cols].round(3).to_string(index=False))
+    print(f"\n(g) peak-capable selection ({len(NEVER_PEAK)} forms removed; "
+          f"{n_checked} stored fits of them checked monotone)")
+    print(G.round(3).to_string(index=False))
     print("\ncheck, cap score vs stored score (max |diff|, n, nan mismatches):")
     for k, v in check.items():
         print(f"  {k:24s} {v['max_abs_diff']:.2e}  n={v['n_compared']}  "
               f"nan-mismatch={v['n_nan_mismatch']}")
     print("\nWrote results/analysis/window_robustness.{csv,json}, "
-          "window_cap_sensitivity.csv")
+          "window_cap_sensitivity.csv, window_peak_capable.csv")
 
 
 if __name__ == "__main__":

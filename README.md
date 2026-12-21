@@ -4,15 +4,16 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-3776ab.svg)](requirements.txt)
 
-Data and code for the paper **Can Scalability Laws Extrapolate? A Cross-Domain
-Benchmark of Retrograde Performance Curves** (Heiko Hamann, manuscript submitted
-for publication).
+Data and code for the paper **Descriptive Universality in Retrograde
+Scalability: A Few Laws Fit Curves from Ten Fields but Disagree Beyond the
+Measured Window** (Heiko Hamann, manuscript in preparation for submission).
 
 Many systems perform best at an intermediate size: robot swarms, road traffic,
 animal groups, electrolytes, databases. Adding members (robots, cars, threads) first helps, then hurts.
 Scalability laws are fitted to such curves to predict the best size, often from
-measurements that stop before the optimum. This benchmark asks how well that
-works.
+measurements that stop before the optimum. This benchmark asks how many laws are
+needed to describe such curves, and how well a fitted law predicts beyond the
+measured sizes.
 
 ![Twelve of the 32 curves, from road traffic, robot swarms, databases, electrolytes, fish schools and spin systems, each with the law that fits it best.](assets/readme_banner.png)
 
@@ -21,8 +22,10 @@ works.
 - **32 curves** of performance versus system size: 30 traced from published
   figures, one supplied by the authors of its study, one from our own
   simulation, each with its source (`datasets/SOURCES.csv`).
-- **28 candidate laws** in 26 families, from Amdahl and Gunther's universal
+- **32 candidate laws** in 30 families, from Amdahl and Gunther's universal
   scalability law to peaked and saturating forms, each fitted to every curve.
+  Four of them are derived from a model in which parallel tasks lose output to
+  interference.
 - **Three traffic cellular automata** (Nagel-Schreckenberg and two variants)
   with all raw runs, as controls whose mechanism is known.
 - **Window and extrapolation analyses**: laws fitted to the first part of a
@@ -32,14 +35,14 @@ works.
 
 ## The function library
 
-Each curve is fitted with 28 candidate laws. They differ most in what they
+Each curve is fitted with 32 candidate laws. They differ most in what they
 predict beyond the data, so the paper groups them into six classes by their
 behavior at large size: persistent growth, a nonzero ceiling, algebraic decline,
 exponential-family decline, lognormal decline, or a local polynomial that
 eventually turns or diverges. Supplementary Table S2 of the paper gives the
 formulas, parameters and origins; `functions.py` implements them.
 
-![The 28 laws in six classes, each drawn with typical parameters, with its formula.](assets/function_library.png)
+![The 32 laws in six classes, each drawn with typical parameters, with its formula.](assets/function_library.png)
 
 ## Quick start
 
@@ -51,11 +54,12 @@ python3.11 -m venv .venv
 .venv/bin/python reproduce.py
 ```
 
-`reproduce.py` takes about two minutes. It writes the paper's numbers, tables
+`reproduce.py` takes up to ten minutes, nearly all of it for the refits shown in
+Fig. 4. It writes the paper's numbers, tables
 and figures under `paper/` and ends with
 
 ```
-162 of 162 numbers of the paper reproduced
+205 of 205 numbers of the paper reproduced
 ```
 
 or lists every number that differs (exit status 1).
@@ -91,10 +95,11 @@ are not part of the repository.
 | Further numbers (Methods, automata) | `paper/nums_local.tex` | `paper/build_local_nums.py` |
 | Fig. 1, the corpus | `paper/figures/fig1_gallery.pdf` | `paper/fig1_gallery.py` |
 | Fig. 2, wins by family | `paper/figures/fig_wins_by_family.pdf` | `paper/fig_wins_by_family.py` |
-| Fig. 3, the window ladder | `paper/figures/fig_window_ladder.pdf` | `paper/fig_window_ladder.py` |
+| Fig. 3, interference laws and susceptibility; numbers in its text | `paper/figures/fig_susceptibility.pdf`, `paper/nums_susceptibility.tex` | `paper/fig_susceptibility.py` |
+| Fig. 4, the window ladder | `paper/figures/fig_window_ladder.pdf` | `paper/fig_window_ladder.py` |
 | Supplementary Table S1, the corpus, and the axis table | `paper/tables/tab_master.tex`, `tab_axes.tex` | `corpus_v2.py` |
 | Supplementary Table S2, the function library | `paper/tables/tab_formulas.tex` | `paper/build_catalogue.py` |
-| Supplementary Table S3, the automata | `paper/tab_chi2_automata.tex` | `paper/build_local_nums.py` |
+| Supplementary Table S3, the automata | `paper/tables/tab_chi2_automata.tex` | `paper/build_local_nums.py` |
 
 The figures in the paper were cropped to their content with `pdfcrop`.
 
@@ -163,6 +168,15 @@ The curves in `datasets/digitized/` are our measurements of figures in the
 publications listed in `datasets/SOURCES.csv`. When you use a curve, please
 cite its source as well as this benchmark.
 
+## Versions
+
+- **v1.0.0** (December 2026): 32 laws. Adds four laws of the interference model
+  (generalized Lamb-Oseen, generalized Planck, Hill and Weibull activation ×
+  survival), all analyses rerun with them, Fig. 3, and an exploratory selection
+  among the laws that can peak.
+- Commits of November 2026 (untagged): 28 laws, under the paper's earlier title
+  "Can Scalability Laws Extrapolate?".
+
 ## License
 
 - Code (`*.py`): [MIT](LICENSE).
@@ -177,10 +191,10 @@ If you use the benchmark, please cite the paper and this repository
 ```bibtex
 @unpublished{hamann2026scalability,
   author = {Hamann, Heiko},
-  title  = {Can Scalability Laws Extrapolate? A Cross-Domain Benchmark of
-            Retrograde Performance Curves},
+  title  = {Descriptive Universality in Retrograde Scalability: A Few Laws Fit
+            Curves from Ten Fields but Disagree Beyond the Measured Window},
   year   = {2026},
-  note   = {Manuscript submitted for publication. Data and code:
+  note   = {Manuscript in preparation. Data and code:
             https://github.com/heiko-hamann/retrograde-scalability-benchmark}
 }
 ```

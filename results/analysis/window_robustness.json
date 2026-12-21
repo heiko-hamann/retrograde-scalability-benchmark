@@ -3,47 +3,47 @@
  "seed": 0,
  "tie_tol": 1e-09,
  "paired_before_just_past": {
-  "n": 18,
-  "fell": 12,
+  "n": 17,
+  "fell": 11,
   "rose": 1,
   "tie": 5,
-  "sign_p": 0.00341796875,
-  "median_diff": 0.0066843038619679995,
+  "sign_p": 0.00634765625,
+  "median_diff": 0.006807046565564601,
   "median_diff_ci": [
    0.0,
-   0.6514922172121795
+   0.5966546090556522
   ],
-  "median_a": 0.49530155758235184,
+  "median_a": 0.4824038975341874,
   "median_a_ci": [
-   0.0454049604158885,
-   0.6568536280482768
+   0.0232659154397282,
+   0.6032920192642032
   ],
-  "median_b": 0.00853119465447945,
+  "median_b": 0.0093751328698596,
   "median_b_ci": [
-   0.00248901239133595,
-   0.0661507346494387
+   0.0010943193544756,
+   0.0866605865553536
   ]
  },
  "paired_before_well_past": {
-  "n": 18,
-  "fell": 14,
+  "n": 17,
+  "fell": 13,
   "rose": 2,
   "tie": 2,
-  "sign_p": 0.004180908203125,
-  "median_diff": 0.2582801196215233,
+  "sign_p": 0.00738525390625,
+  "median_diff": 0.028019839280617798,
   "median_diff_ci": [
-   0.0010163004432879,
-   0.6017828913304677
+   1.6064545057998397e-05,
+   0.6012247952237507
   ],
-  "median_a": 0.49530155758235184,
+  "median_a": 0.4824038975341874,
   "median_a_ci": [
-   0.04372244839687509,
-   0.6314271306112973
+   0.0232659154397282,
+   0.6032920192642032
   ],
-  "median_b": 0.010873369341937,
+  "median_b": 0.0105361671586234,
   "median_b_ci": [
-   0.0025882466715927,
-   0.02252477472966595
+   0.0020672240404525,
+   0.0232498508946702
   ]
  },
  "cap_factors": [
@@ -57,77 +57,77 @@
  "cap_reproduces_stored": {
   "window_ladder:One": {
    "max_abs_diff": 0.0,
-   "n_compared": 54,
+   "n_compared": 51,
    "n_nan_mismatch": 0
   },
   "window_ladder:Two": {
    "max_abs_diff": 0.0,
-   "n_compared": 54,
+   "n_compared": 51,
    "n_nan_mismatch": 0
   },
   "window_ladder:Full": {
    "max_abs_diff": 2.4702462297909733e-15,
-   "n_compared": 54,
+   "n_compared": 51,
    "n_nan_mismatch": 0
   },
   "peak_relative:One": {
    "max_abs_diff": 5.9881139001988215e-05,
-   "n_compared": 73,
+   "n_compared": 80,
    "n_nan_mismatch": 0
   },
   "peak_relative:Two": {
    "max_abs_diff": 0.0,
-   "n_compared": 73,
+   "n_compared": 80,
    "n_nan_mismatch": 0
   },
   "peak_relative:Full": {
    "max_abs_diff": 5.9881139001988215e-05,
-   "n_compared": 73,
+   "n_compared": 80,
    "n_nan_mismatch": 0
   },
   "standard:One": {
-   "max_abs_diff": 2.286497962611378e-05,
-   "n_compared": 78,
+   "max_abs_diff": 3.9100865003277585e-05,
+   "n_compared": 74,
    "n_nan_mismatch": 0
   },
   "standard:Two": {
    "max_abs_diff": 0.0,
-   "n_compared": 78,
+   "n_compared": 74,
    "n_nan_mismatch": 0
   },
   "standard:Full": {
-   "max_abs_diff": 2.286497962611378e-05,
-   "n_compared": 78,
+   "max_abs_diff": 3.9100865003277585e-05,
+   "n_compared": 74,
    "n_nan_mismatch": 0
   }
  },
  "macros": {
   "RobWinBeforeCapped": [
-   0.010784355382120414,
+   0.010199866292354587,
    ".3f"
   ],
   "RobWinBeforeObs": [
-   0.009120720300419605,
+   0.008843400315685868,
    ".3f"
   ],
   "RobWinBeforeCens": [
-   0.6032920192642032,
+   0.5900373223363107,
    ".3f"
   ],
   "RobWinBeforeUncens": [
-   0.0203585464102943,
+   0.0161821794354242,
    ".3f"
   ],
   "RobWinBeforeCensN": [
-   11,
+   10,
    null
   ],
   "RobWinBeforeN": [
-   18,
+   17,
    null
   ],
   "RobWinBeforeCurveMed": [
-   0.49530155758235184,
+   0.4824038975341874,
    ".3f"
   ],
   "RobWinBeforeInsideN": [
@@ -139,11 +139,11 @@
    ".3f"
   ],
   "RobWinBeforeBeyondN": [
-   15,
+   14,
    null
   ],
   "RobWinBeforeBeyond": [
-   0.5081992176305163,
+   0.49530155758235184,
    ".3f"
   ],
   "RobWinBeforeBUN": [
@@ -151,15 +151,15 @@
    null
   ],
   "RobWinBeforeBU": [
-   0.00189107225367435,
+   0.004854532527460651,
    ".3f"
   ],
   "RobWinBeforeBCN": [
-   11,
+   10,
    null
   ],
   "RobWinBeforeBC": [
-   0.6032920192642032,
+   0.5900373223363107,
    ".3f"
   ],
   "RobWinBeforeInsideFitBetter": [
@@ -175,19 +175,19 @@
    null
   ],
   "RobWinBeforeBUFitBetter": [
-   3,
+   2,
    null
   ],
   "RobWinBeforeBUObsBetter": [
-   1,
+   2,
    null
   ],
   "RobWinBeforeHorizon": [
-   0.09110097445919968,
+   0.035361625348528825,
    ".3f"
   ],
   "RobWinBeforeHorizonBC": [
-   0.3123983739837398,
+   0.29317010702788227,
    ".3f"
   ],
   "RobWinBeforeCapBelowObs": [
@@ -195,11 +195,11 @@
    null
   ],
   "RobWinBeforeObsBelowCap": [
-   6,
+   7,
    null
   ],
   "RobWinJustPastCapped": [
-   0.007235699892333802,
+   0.007833989576116585,
    ".3f"
   ],
   "RobWinJustPastObs": [
@@ -211,7 +211,7 @@
    ".3f"
   ],
   "RobWinJustPastUncens": [
-   0.0040854114636436,
+   0.00447306925780155,
    ".3f"
   ],
   "RobWinJustPastCensN": [
@@ -219,11 +219,11 @@
    null
   ],
   "RobWinJustPastN": [
-   18,
+   17,
    null
   ],
   "RobWinJustPastCurveMed": [
-   0.00853119465447945,
+   0.0093751328698596,
    ".3f"
   ],
   "RobWinJustPastInsideN": [
@@ -231,23 +231,23 @@
    null
   ],
   "RobWinJustPastInside": [
-   0.0053614108360972995,
+   0.00447306925780155,
    ".3f"
   ],
   "RobWinJustPastBeyondN": [
-   6,
+   5,
    null
   ],
   "RobWinJustPastBeyond": [
-   0.2845322420447705,
+   0.4824038975341874,
    ".3f"
   ],
   "RobWinJustPastBUN": [
-   1,
+   0,
    null
   ],
   "RobWinJustPastBU": [
-   0.0029312715610692,
+   NaN,
    ".3f"
   ],
   "RobWinJustPastBCN": [
@@ -275,11 +275,11 @@
    null
   ],
   "RobWinJustPastBUObsBetter": [
-   1,
+   0,
    null
   ],
   "RobWinJustPastHorizon": [
-   0.00853119465447949,
+   0.009375132869859693,
    ".3f"
   ],
   "RobWinJustPastHorizonBC": [
@@ -291,11 +291,11 @@
    null
   ],
   "RobWinJustPastObsBelowCap": [
-   18,
+   17,
    null
   ],
   "RobWinWellPastCapped": [
-   0.010873369341937056,
+   0.010536167158623488,
    ".3f"
   ],
   "RobWinWellPastObs": [
@@ -307,7 +307,7 @@
    ".3f"
   ],
   "RobWinWellPastUncens": [
-   0.0099226587714339,
+   0.0091662458575934,
    ".3f"
   ],
   "RobWinWellPastCensN": [
@@ -315,19 +315,19 @@
    null
   ],
   "RobWinWellPastN": [
-   18,
+   17,
    null
   ],
   "RobWinWellPastCurveMed": [
-   0.010873369341937,
+   0.0105361671586234,
    ".3f"
   ],
   "RobWinWellPastInsideN": [
-   16,
+   15,
    null
   ],
   "RobWinWellPastInside": [
-   0.0099226587714339,
+   0.0091662458575934,
    ".3f"
   ],
   "RobWinWellPastBeyondN": [
@@ -359,7 +359,7 @@
    null
   ],
   "RobWinWellPastInsideObsBetter": [
-   16,
+   15,
    null
   ],
   "RobWinWellPastInsideTie": [
@@ -375,7 +375,7 @@
    null
   ],
   "RobWinWellPastHorizon": [
-   0.010873369341937056,
+   0.010536167158623488,
    ".3f"
   ],
   "RobWinWellPastHorizonBC": [
@@ -387,23 +387,23 @@
    null
   ],
   "RobWinWellPastObsBelowCap": [
-   18,
+   17,
    null
   ],
   "RobPBeforeCapped": [
-   0.09044859999999999,
+   0.0863025,
    ".3f"
   ],
   "RobPBeforeObs": [
-   0.0732496,
+   0.0698818,
    ".3f"
   ],
   "RobPBeforeCens": [
-   0.552439,
+   0.524322,
    ".3f"
   ],
   "RobPBeforeUncens": [
-   0.0911373,
+   0.0649387,
    ".3f"
   ],
   "RobPBeforeCensN": [
@@ -411,35 +411,35 @@
    null
   ],
   "RobPBeforeN": [
-   38,
+   43,
    null
   ],
   "RobPBeforeCurveMed": [
-   0.398223,
+   0.134509,
    ".3f"
   ],
   "RobPBeforeInsideN": [
-   3,
+   4,
    null
   ],
   "RobPBeforeInside": [
-   0.0895305,
+   0.08791650000000001,
    ".3f"
   ],
   "RobPBeforeBeyondN": [
-   35,
+   39,
    null
   ],
   "RobPBeforeBeyond": [
-   0.482404,
+   0.142444,
    ".3f"
   ],
   "RobPBeforeBUN": [
-   10,
+   14,
    null
   ],
   "RobPBeforeBU": [
-   0.09976315,
+   0.04403725,
    ".3f"
   ],
   "RobPBeforeBCN": [
@@ -447,7 +447,7 @@
    null
   ],
   "RobPBeforeBC": [
-   0.552439,
+   0.524322,
    ".3f"
   ],
   "RobPBeforeInsideFitBetter": [
@@ -455,7 +455,7 @@
    null
   ],
   "RobPBeforeInsideObsBetter": [
-   3,
+   4,
    null
   ],
   "RobPBeforeInsideTie": [
@@ -463,19 +463,19 @@
    null
   ],
   "RobPBeforeBUFitBetter": [
-   6,
+   11,
    null
   ],
   "RobPBeforeBUObsBetter": [
-   4,
+   3,
    null
   ],
   "RobPBeforeHorizon": [
-   0.07856063649450301,
+   0.018696918223732206,
    ".3f"
   ],
   "RobPBeforeHorizonBC": [
-   0.026672313108091705,
+   0.012891641224150763,
    ".3f"
   ],
   "RobPBeforeCapBelowObs": [
@@ -483,7 +483,7 @@
    null
   ],
   "RobPBeforeObsBelowCap": [
-   10,
+   11,
    null
   ],
   "RobPAtCapped": [
@@ -495,11 +495,11 @@
    ".3f"
   ],
   "RobPAtCens": [
-   0.552439,
+   0.508199,
    ".3f"
   ],
   "RobPAtUncens": [
-   0.0139119,
+   0.0156476,
    ".3f"
   ],
   "RobPAtCensN": [
@@ -507,35 +507,35 @@
    null
   ],
   "RobPAtN": [
-   18,
+   20,
    null
   ],
   "RobPAtCurveMed": [
-   0.330451,
+   0.3114645,
    ".3f"
   ],
   "RobPAtInsideN": [
-   4,
-   null
-  ],
-  "RobPAtInside": [
-   0.02418372,
-   ".3f"
-  ],
-  "RobPAtBeyondN": [
-   14,
-   null
-  ],
-  "RobPAtBeyond": [
-   0.49530149999999995,
-   ".3f"
-  ],
-  "RobPAtBUN": [
    3,
    null
   ],
+  "RobPAtInside": [
+   0.0429743,
+   ".3f"
+  ],
+  "RobPAtBeyondN": [
+   17,
+   null
+  ],
+  "RobPAtBeyond": [
+   0.455161,
+   ".3f"
+  ],
+  "RobPAtBUN": [
+   6,
+   null
+  ],
   "RobPAtBU": [
-   0.0139119,
+   0.00196366,
    ".3f"
   ],
   "RobPAtBCN": [
@@ -543,7 +543,7 @@
    null
   ],
   "RobPAtBC": [
-   0.552439,
+   0.508199,
    ".3f"
   ],
   "RobPAtInsideFitBetter": [
@@ -551,7 +551,7 @@
    null
   ],
   "RobPAtInsideObsBetter": [
-   4,
+   3,
    null
   ],
   "RobPAtInsideTie": [
@@ -563,15 +563,15 @@
    null
   ],
   "RobPAtBUObsBetter": [
-   3,
+   6,
    null
   ],
   "RobPAtHorizon": [
-   0.1621441286501631,
+   0.07916486563124636,
    ".3f"
   ],
   "RobPAtHorizonBC": [
-   0.3389493542908186,
+   0.14881175242522449,
    ".3f"
   ],
   "RobPAtCapBelowObs": [
@@ -579,11 +579,11 @@
    null
   ],
   "RobPAtObsBelowCap": [
-   4,
+   3,
    null
   ],
   "RobPPastCapped": [
-   0.00408541,
+   0.00473679,
    ".3f"
   ],
   "RobPPastObs": [
@@ -591,11 +591,11 @@
    ".3f"
   ],
   "RobPPastCens": [
-   0.5174215,
+   0.515972,
    ".3f"
   ],
   "RobPPastUncens": [
-   0.0027104,
+   0.00251157,
    ".3f"
   ],
   "RobPPastCensN": [
@@ -607,7 +607,7 @@
    null
   ],
   "RobPPastCurveMed": [
-   0.00814967,
+   0.0251292,
    ".3f"
   ],
   "RobPPastInsideN": [
@@ -615,7 +615,7 @@
    null
   ],
   "RobPPastInside": [
-   0.0027104,
+   0.00251157,
    ".3f"
   ],
   "RobPPastBeyondN": [
@@ -623,7 +623,7 @@
    null
   ],
   "RobPPastBeyond": [
-   0.5174215,
+   0.515972,
    ".3f"
   ],
   "RobPPastBUN": [
@@ -639,7 +639,7 @@
    null
   ],
   "RobPPastBC": [
-   0.5174215,
+   0.515972,
    ".3f"
   ],
   "RobPPastInsideFitBetter": [
@@ -663,11 +663,11 @@
    null
   ],
   "RobPPastHorizon": [
-   0.008149623290961694,
+   0.01247081539580941,
    ".3f"
   ],
   "RobPPastHorizonBC": [
-   0.3974857109214786,
+   0.19895512492870077,
    ".3f"
   ],
   "RobPPastCapBelowObs": [
@@ -679,15 +679,15 @@
    null
   ],
   "RobSBeforeCapped": [
-   0.0808369,
+   0.0751719,
    ".3f"
   ],
   "RobSBeforeObs": [
-   0.0808369,
+   0.0751719,
    ".3f"
   ],
   "RobSBeforeCens": [
-   0.0256036,
+   0.0252313,
    ".3f"
   ],
   "RobSBeforeUncens": [
@@ -695,15 +695,15 @@
    ".3f"
   ],
   "RobSBeforeCensN": [
-   8,
+   5,
    null
   ],
   "RobSBeforeN": [
-   8,
+   5,
    null
   ],
   "RobSBeforeCurveMed": [
-   0.0256036,
+   0.01261565,
    ".3f"
   ],
   "RobSBeforeInsideN": [
@@ -715,11 +715,11 @@
    ".3f"
   ],
   "RobSBeforeBeyondN": [
-   8,
+   5,
    null
   ],
   "RobSBeforeBeyond": [
-   0.0256036,
+   0.0252313,
    ".3f"
   ],
   "RobSBeforeBUN": [
@@ -731,11 +731,11 @@
    ".3f"
   ],
   "RobSBeforeBCN": [
-   8,
+   5,
    null
   ],
   "RobSBeforeBC": [
-   0.0256036,
+   0.0252313,
    ".3f"
   ],
   "RobSBeforeInsideFitBetter": [
@@ -759,11 +759,11 @@
    null
   ],
   "RobSBeforeHorizon": [
-   0.02560357818647141,
+   0.025231323765357527,
    ".3f"
   ],
   "RobSBeforeHorizonBC": [
-   0.02560357818647141,
+   0.025231323765357527,
    ".3f"
   ],
   "RobSBeforeCapBelowObs": [
@@ -774,104 +774,8 @@
    0,
    null
   ],
-  "RobSAtCapped": [
-   0.0,
-   ".3f"
-  ],
-  "RobSAtObs": [
-   0.0,
-   ".3f"
-  ],
-  "RobSAtCens": [
-   0.710415,
-   ".3f"
-  ],
-  "RobSAtUncens": [
-   NaN,
-   ".3f"
-  ],
-  "RobSAtCensN": [
-   1,
-   null
-  ],
-  "RobSAtN": [
-   1,
-   null
-  ],
-  "RobSAtCurveMed": [
-   0.710415,
-   ".3f"
-  ],
-  "RobSAtInsideN": [
-   0,
-   null
-  ],
-  "RobSAtInside": [
-   NaN,
-   ".3f"
-  ],
-  "RobSAtBeyondN": [
-   1,
-   null
-  ],
-  "RobSAtBeyond": [
-   0.710415,
-   ".3f"
-  ],
-  "RobSAtBUN": [
-   0,
-   null
-  ],
-  "RobSAtBU": [
-   NaN,
-   ".3f"
-  ],
-  "RobSAtBCN": [
-   1,
-   null
-  ],
-  "RobSAtBC": [
-   0.710415,
-   ".3f"
-  ],
-  "RobSAtInsideFitBetter": [
-   0,
-   null
-  ],
-  "RobSAtInsideObsBetter": [
-   0,
-   null
-  ],
-  "RobSAtInsideTie": [
-   0,
-   null
-  ],
-  "RobSAtBUFitBetter": [
-   0,
-   null
-  ],
-  "RobSAtBUObsBetter": [
-   0,
-   null
-  ],
-  "RobSAtHorizon": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtHorizonBC": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapBelowObs": [
-   0,
-   null
-  ],
-  "RobSAtObsBelowCap": [
-   0,
-   null
-  ],
   "RobSPastCapped": [
-   0.00406088,
+   0.00345992,
    ".3f"
   ],
   "RobSPastObs": [
@@ -879,15 +783,15 @@
    ".3f"
   ],
   "RobSPastCens": [
-   0.06615075000000001,
+   0.0456409,
    ".3f"
   ],
   "RobSPastUncens": [
-   0.00328359,
+   0.003360925,
    ".3f"
   ],
   "RobSPastCensN": [
-   6,
+   5,
    null
   ],
   "RobSPastN": [
@@ -895,23 +799,23 @@
    null
   ],
   "RobSPastCurveMed": [
-   0.0042603,
+   0.005646745,
    ".3f"
   ],
   "RobSPastInsideN": [
-   63,
+   64,
    null
   ],
   "RobSPastInside": [
-   0.00328359,
+   0.003360925,
    ".3f"
   ],
   "RobSPastBeyondN": [
-   6,
+   5,
    null
   ],
   "RobSPastBeyond": [
-   0.06615075000000001,
+   0.0456409,
    ".3f"
   ],
   "RobSPastBUN": [
@@ -923,11 +827,11 @@
    ".3f"
   ],
   "RobSPastBCN": [
-   6,
+   5,
    null
   ],
   "RobSPastBC": [
-   0.06615075000000001,
+   0.0456409,
    ".3f"
   ],
   "RobSPastInsideFitBetter": [
@@ -935,7 +839,7 @@
    null
   ],
   "RobSPastInsideObsBetter": [
-   63,
+   64,
    null
   ],
   "RobSPastInsideTie": [
@@ -951,11 +855,11 @@
    null
   ],
   "RobSPastHorizon": [
-   0.0040608491549631864,
+   0.003459924139799453,
    ".3f"
   ],
   "RobSPastHorizonBC": [
-   0.06489682096592508,
+   0.04564088274352385,
    ".3f"
   ],
   "RobSPastCapBelowObs": [
@@ -967,11 +871,11 @@
    null
   ],
   "RobPairJPN": [
-   18,
+   17,
    null
   ],
   "RobPairJPFell": [
-   12,
+   11,
    null
   ],
   "RobPairJPRose": [
@@ -983,11 +887,11 @@
    null
   ],
   "RobPairJPSignP": [
-   0.00341796875,
+   0.00634765625,
    ".3f"
   ],
   "RobPairJPDiff": [
-   0.0066843038619679995,
+   0.006807046565564601,
    ".3f"
   ],
   "RobPairJPDiffLo": [
@@ -995,15 +899,15 @@
    ".3f"
   ],
   "RobPairJPDiffHi": [
-   0.6514922172121795,
+   0.5966546090556522,
    ".3f"
   ],
   "RobPairWPN": [
-   18,
+   17,
    null
   ],
   "RobPairWPFell": [
-   14,
+   13,
    null
   ],
   "RobPairWPRose": [
@@ -1015,43 +919,43 @@
    null
   ],
   "RobPairWPSignP": [
-   0.004180908203125,
+   0.00738525390625,
    ".3f"
   ],
   "RobPairWPDiff": [
-   0.2582801196215233,
+   0.028019839280617798,
    ".3f"
   ],
   "RobPairWPDiffLo": [
-   0.0010163004432879,
+   1.6064545057998397e-05,
    ".3f"
   ],
   "RobPairWPDiffHi": [
-   0.6017828913304677,
+   0.6012247952237507,
    ".3f"
   ],
   "RobWinBeforeCILo": [
-   0.0454049604158885,
+   0.0232659154397282,
    ".3f"
   ],
   "RobWinBeforeCIHi": [
-   0.6568536280482768,
+   0.6032920192642032,
    ".3f"
   ],
   "RobWinJustPastCILo": [
-   0.00248901239133595,
+   0.0010943193544756,
    ".3f"
   ],
   "RobWinJustPastCIHi": [
-   0.0661507346494387,
+   0.0866605865553536,
    ".3f"
   ],
   "RobWinWellPastCILo": [
-   0.0025882466715927,
+   0.0020672240404525,
    ".3f"
   ],
   "RobWinWellPastCIHi": [
-   0.02252477472966595,
+   0.0232498508946702,
    ".3f"
   ],
   "RobBootN": [
@@ -1063,11 +967,11 @@
    "g"
   ],
   "RobWinRuleN": [
-   54,
+   51,
    null
   ],
   "RobWinRuleAgree": [
-   54,
+   50,
    null
   ],
   "RobAllInsideN": [
@@ -1087,11 +991,11 @@
    null
   ],
   "RobWinBeforeCapOneFit": [
-   0.010784355382120414,
+   0.010199866292354587,
    ".3f"
   ],
   "RobWinBeforeCapOneBC": [
-   0.010199866292354587,
+   0.010090897967217627,
    ".3f"
   ],
   "RobWinBeforeCapOneCurvesFitBetter": [
@@ -1099,23 +1003,23 @@
    null
   ],
   "RobWinBeforeCapOneCurvesObsBetter": [
-   6,
+   7,
    null
   ],
   "RobWinBeforeCapOneCurvesTie": [
-   12,
+   10,
    null
   ],
   "RobWinBeforeCapOneHalfFit": [
-   0.028600427231444958,
+   0.023265915439728224,
    ".3f"
   ],
   "RobWinBeforeCapOneHalfBC": [
-   0.06915722201579566,
+   0.051546080519478676,
    ".3f"
   ],
   "RobWinBeforeCapOneHalfCurvesFitBetter": [
-   5,
+   4,
    null
   ],
   "RobWinBeforeCapOneHalfCurvesObsBetter": [
@@ -1127,15 +1031,15 @@
    null
   ],
   "RobWinBeforeCapTwoFit": [
-   0.09110097445919968,
+   0.035361625348528825,
    ".3f"
   ],
   "RobWinBeforeCapTwoBC": [
-   0.3123983739837398,
+   0.29317010702788227,
    ".3f"
   ],
   "RobWinBeforeCapTwoCurvesFitBetter": [
-   3,
+   2,
    null
   ],
   "RobWinBeforeCapTwoCurvesObsBetter": [
@@ -1147,7 +1051,7 @@
    null
   ],
   "RobWinBeforeCapTwoCurvesN": [
-   18,
+   17,
    null
   ],
   "RobWinBeforeCapTwoInside": [
@@ -1155,7 +1059,7 @@
    ".3f"
   ],
   "RobWinBeforeCapTwoBU": [
-   0.0018910722536744085,
+   0.004854532527460709,
    ".3f"
   ],
   "RobWinBeforeCapTwoSetByCap": [
@@ -1163,35 +1067,35 @@
    null
   ],
   "RobWinBeforeCapTwoEndBinds": [
-   4,
+   2,
    null
   ],
   "RobWinBeforeCapTwoSignP": [
-   0.007537841796875,
+   0.002349853515625,
    ".3f"
   ],
   "RobWinBeforeCapTwoDiff": [
-   0.0769906252515174,
+   0.015303468636205464,
    ".3f"
   ],
   "RobWinBeforeCapTwoDiffLo": [
-   0.011331601031778216,
+   0.00582132669055313,
    ".3f"
   ],
   "RobWinBeforeCapTwoDiffHi": [
-   0.3863864974684331,
+   0.35921800768266965,
    ".3f"
   ],
   "RobWinBeforeCapThreeFit": [
-   0.2553660218650557,
+   0.14881175242522449,
    ".3f"
   ],
   "RobWinBeforeCapThreeBC": [
-   0.548476759951911,
+   0.5154403287430492,
    ".3f"
   ],
   "RobWinBeforeCapThreeCurvesFitBetter": [
-   3,
+   2,
    null
   ],
   "RobWinBeforeCapThreeCurvesObsBetter": [
@@ -1203,15 +1107,15 @@
    null
   ],
   "RobWinBeforeCapFourFit": [
-   0.4026583173859506,
+   0.32291273723771374,
    ".3f"
   ],
   "RobWinBeforeCapFourBC": [
-   0.5922332039534339,
+   0.5845079146809261,
    ".3f"
   ],
   "RobWinBeforeCapFourCurvesFitBetter": [
-   3,
+   2,
    null
   ],
   "RobWinBeforeCapFourCurvesObsBetter": [
@@ -1223,15 +1127,15 @@
    null
   ],
   "RobWinBeforeCapFullFit": [
-   0.4953015575823519,
+   0.48240389753418744,
    ".3f"
   ],
   "RobWinBeforeCapFullBC": [
-   0.6032920192642032,
+   0.5900373223363107,
    ".3f"
   ],
   "RobWinBeforeCapFullCurvesFitBetter": [
-   3,
+   2,
    null
   ],
   "RobWinBeforeCapFullCurvesObsBetter": [
@@ -1243,7 +1147,7 @@
    null
   ],
   "RobWinBeforeCapFullCurvesN": [
-   18,
+   17,
    null
   ],
   "RobWinBeforeCapFullInside": [
@@ -1251,7 +1155,7 @@
    ".3f"
   ],
   "RobWinBeforeCapFullBU": [
-   0.0018910722536744085,
+   0.004854532527460709,
    ".3f"
   ],
   "RobWinBeforeCapFullSetByCap": [
@@ -1259,27 +1163,27 @@
    null
   ],
   "RobWinBeforeCapFullEndBinds": [
-   15,
+   14,
    null
   ],
   "RobWinBeforeCapFullSignP": [
-   0.007537841796875,
+   0.002349853515625,
    ".3f"
   ],
   "RobWinBeforeCapFullDiff": [
-   0.4523519124427869,
+   0.3730540073034788,
    ".3f"
   ],
   "RobWinBeforeCapFullDiffLo": [
-   0.031214148166819333,
+   0.011331601031778216,
    ".3f"
   ],
   "RobWinBeforeCapFullDiffHi": [
-   0.6452270134676751,
+   0.5933100896221225,
    ".3f"
   ],
   "RobWinJustPastCapOneFit": [
-   0.007235699892333802,
+   0.007833989576116585,
    ".3f"
   ],
   "RobWinJustPastCapOneBC": [
@@ -1291,7 +1195,7 @@
    null
   ],
   "RobWinJustPastCapOneCurvesObsBetter": [
-   18,
+   17,
    null
   ],
   "RobWinJustPastCapOneCurvesTie": [
@@ -1299,7 +1203,7 @@
    null
   ],
   "RobWinJustPastCapOneHalfFit": [
-   0.00853119465447949,
+   0.009375132869859693,
    ".3f"
   ],
   "RobWinJustPastCapOneHalfBC": [
@@ -1311,7 +1215,7 @@
    null
   ],
   "RobWinJustPastCapOneHalfCurvesObsBetter": [
-   18,
+   17,
    null
   ],
   "RobWinJustPastCapOneHalfCurvesTie": [
@@ -1319,7 +1223,7 @@
    null
   ],
   "RobWinJustPastCapTwoFit": [
-   0.00853119465447949,
+   0.009375132869859693,
    ".3f"
   ],
   "RobWinJustPastCapTwoBC": [
@@ -1331,7 +1235,7 @@
    null
   ],
   "RobWinJustPastCapTwoCurvesObsBetter": [
-   18,
+   17,
    null
   ],
   "RobWinJustPastCapTwoCurvesTie": [
@@ -1339,43 +1243,43 @@
    null
   ],
   "RobWinJustPastCapTwoCurvesN": [
-   18,
+   17,
    null
   ],
   "RobWinJustPastCapTwoInside": [
-   0.005361410836097313,
+   0.00447306925780161,
    ".3f"
   ],
   "RobWinJustPastCapTwoBU": [
-   0.002931271561069204,
+   NaN,
    ".3f"
   ],
   "RobWinJustPastCapTwoSetByCap": [
-   3,
+   4,
    null
   ],
   "RobWinJustPastCapTwoEndBinds": [
-   3,
+   1,
    null
   ],
   "RobWinJustPastCapTwoSignP": [
-   7.62939453125e-06,
+   1.52587890625e-05,
    ".3f"
   ],
   "RobWinJustPastCapTwoDiff": [
-   0.00853119465447949,
+   0.009375132869859693,
    ".3f"
   ],
   "RobWinJustPastCapTwoDiffLo": [
-   0.0024027928073590554,
+   0.0010943193544756813,
    ".3f"
   ],
   "RobWinJustPastCapTwoDiffHi": [
-   0.027225928389239984,
+   0.03288962463220568,
    ".3f"
   ],
   "RobWinJustPastCapThreeFit": [
-   0.00853119465447949,
+   0.009375132869859693,
    ".3f"
   ],
   "RobWinJustPastCapThreeBC": [
@@ -1387,7 +1291,7 @@
    null
   ],
   "RobWinJustPastCapThreeCurvesObsBetter": [
-   18,
+   17,
    null
   ],
   "RobWinJustPastCapThreeCurvesTie": [
@@ -1395,7 +1299,7 @@
    null
   ],
   "RobWinJustPastCapFourFit": [
-   0.00853119465447949,
+   0.009375132869859693,
    ".3f"
   ],
   "RobWinJustPastCapFourBC": [
@@ -1407,7 +1311,7 @@
    null
   ],
   "RobWinJustPastCapFourCurvesObsBetter": [
-   18,
+   17,
    null
   ],
   "RobWinJustPastCapFourCurvesTie": [
@@ -1415,7 +1319,7 @@
    null
   ],
   "RobWinJustPastCapFullFit": [
-   0.00853119465447949,
+   0.009375132869859693,
    ".3f"
   ],
   "RobWinJustPastCapFullBC": [
@@ -1427,7 +1331,7 @@
    null
   ],
   "RobWinJustPastCapFullCurvesObsBetter": [
-   18,
+   17,
    null
   ],
   "RobWinJustPastCapFullCurvesTie": [
@@ -1435,15 +1339,15 @@
    null
   ],
   "RobWinJustPastCapFullCurvesN": [
-   18,
+   17,
    null
   ],
   "RobWinJustPastCapFullInside": [
-   0.005361410836097313,
+   0.00447306925780161,
    ".3f"
   ],
   "RobWinJustPastCapFullBU": [
-   0.002931271561069204,
+   NaN,
    ".3f"
   ],
   "RobWinJustPastCapFullSetByCap": [
@@ -1451,27 +1355,27 @@
    null
   ],
   "RobWinJustPastCapFullEndBinds": [
-   6,
+   5,
    null
   ],
   "RobWinJustPastCapFullSignP": [
-   7.62939453125e-06,
+   1.52587890625e-05,
    ".3f"
   ],
   "RobWinJustPastCapFullDiff": [
-   0.00853119465447949,
+   0.009375132869859693,
    ".3f"
   ],
   "RobWinJustPastCapFullDiffLo": [
-   0.001911942440048775,
+   0.0010943193544756813,
    ".3f"
   ],
   "RobWinJustPastCapFullDiffHi": [
-   0.06615073464943877,
+   0.08666058655535369,
    ".3f"
   ],
   "RobWinWellPastCapOneFit": [
-   0.010873369341937056,
+   0.010536167158623488,
    ".3f"
   ],
   "RobWinWellPastCapOneBC": [
@@ -1483,7 +1387,7 @@
    null
   ],
   "RobWinWellPastCapOneCurvesObsBetter": [
-   18,
+   17,
    null
   ],
   "RobWinWellPastCapOneCurvesTie": [
@@ -1491,7 +1395,7 @@
    null
   ],
   "RobWinWellPastCapOneHalfFit": [
-   0.010873369341937056,
+   0.010536167158623488,
    ".3f"
   ],
   "RobWinWellPastCapOneHalfBC": [
@@ -1503,7 +1407,7 @@
    null
   ],
   "RobWinWellPastCapOneHalfCurvesObsBetter": [
-   18,
+   17,
    null
   ],
   "RobWinWellPastCapOneHalfCurvesTie": [
@@ -1511,7 +1415,7 @@
    null
   ],
   "RobWinWellPastCapTwoFit": [
-   0.010873369341937056,
+   0.010536167158623488,
    ".3f"
   ],
   "RobWinWellPastCapTwoBC": [
@@ -1523,7 +1427,7 @@
    null
   ],
   "RobWinWellPastCapTwoCurvesObsBetter": [
-   18,
+   17,
    null
   ],
   "RobWinWellPastCapTwoCurvesTie": [
@@ -1531,11 +1435,11 @@
    null
   ],
   "RobWinWellPastCapTwoCurvesN": [
-   18,
+   17,
    null
   ],
   "RobWinWellPastCapTwoInside": [
-   0.00992265877143389,
+   0.009166245857593291,
    ".3f"
   ],
   "RobWinWellPastCapTwoBU": [
@@ -1551,23 +1455,23 @@
    null
   ],
   "RobWinWellPastCapTwoSignP": [
-   7.62939453125e-06,
+   1.52587890625e-05,
    ".3f"
   ],
   "RobWinWellPastCapTwoDiff": [
-   0.010873369341937056,
+   0.010536167158623488,
    ".3f"
   ],
   "RobWinWellPastCapTwoDiffLo": [
-   0.002892504587221456,
+   0.0020672240404525644,
    ".3f"
   ],
   "RobWinWellPastCapTwoDiffHi": [
-   0.02252477472966602,
+   0.023249850894670243,
    ".3f"
   ],
   "RobWinWellPastCapThreeFit": [
-   0.010873369341937056,
+   0.010536167158623488,
    ".3f"
   ],
   "RobWinWellPastCapThreeBC": [
@@ -1579,7 +1483,7 @@
    null
   ],
   "RobWinWellPastCapThreeCurvesObsBetter": [
-   18,
+   17,
    null
   ],
   "RobWinWellPastCapThreeCurvesTie": [
@@ -1587,7 +1491,7 @@
    null
   ],
   "RobWinWellPastCapFourFit": [
-   0.010873369341937056,
+   0.010536167158623488,
    ".3f"
   ],
   "RobWinWellPastCapFourBC": [
@@ -1599,7 +1503,7 @@
    null
   ],
   "RobWinWellPastCapFourCurvesObsBetter": [
-   18,
+   17,
    null
   ],
   "RobWinWellPastCapFourCurvesTie": [
@@ -1607,7 +1511,7 @@
    null
   ],
   "RobWinWellPastCapFullFit": [
-   0.010873369341937056,
+   0.010536167158623488,
    ".3f"
   ],
   "RobWinWellPastCapFullBC": [
@@ -1619,7 +1523,7 @@
    null
   ],
   "RobWinWellPastCapFullCurvesObsBetter": [
-   18,
+   17,
    null
   ],
   "RobWinWellPastCapFullCurvesTie": [
@@ -1627,11 +1531,11 @@
    null
   ],
   "RobWinWellPastCapFullCurvesN": [
-   18,
+   17,
    null
   ],
   "RobWinWellPastCapFullInside": [
-   0.00992265877143389,
+   0.009166245857593291,
    ".3f"
   ],
   "RobWinWellPastCapFullBU": [
@@ -1647,27 +1551,27 @@
    null
   ],
   "RobWinWellPastCapFullSignP": [
-   7.62939453125e-06,
+   1.52587890625e-05,
    ".3f"
   ],
   "RobWinWellPastCapFullDiff": [
-   0.010873369341937056,
+   0.010536167158623488,
    ".3f"
   ],
   "RobWinWellPastCapFullDiffLo": [
-   0.002588246671592742,
+   0.0020672240404525644,
    ".3f"
   ],
   "RobWinWellPastCapFullDiffHi": [
-   0.021799698564661796,
+   0.023249850894670243,
    ".3f"
   ],
   "RobPBeforeCapOneFit": [
-   0.09044812039587319,
+   0.08630268592377732,
    ".3f"
   ],
   "RobPBeforeCapOneBC": [
-   0.07351904488335748,
+   0.06749548192718047,
    ".3f"
   ],
   "RobPBeforeCapOneCurvesFitBetter": [
@@ -1675,7 +1579,7 @@
    null
   ],
   "RobPBeforeCapOneCurvesObsBetter": [
-   12,
+   14,
    null
   ],
   "RobPBeforeCapOneCurvesTie": [
@@ -1683,15 +1587,15 @@
    null
   ],
   "RobPBeforeCapOneHalfFit": [
-   0.04534841723845395,
+   0.023401347941189532,
    ".3f"
   ],
   "RobPBeforeCapOneHalfBC": [
-   0.011661554117250561,
+   0.015576119623780027,
    ".3f"
   ],
   "RobPBeforeCapOneHalfCurvesFitBetter": [
-   12,
+   14,
    null
   ],
   "RobPBeforeCapOneHalfCurvesObsBetter": [
@@ -1703,19 +1607,19 @@
    null
   ],
   "RobPBeforeCapTwoFit": [
-   0.07856063649450301,
+   0.018696918223732206,
    ".3f"
   ],
   "RobPBeforeCapTwoBC": [
-   0.026672313108091705,
+   0.012891641224150763,
    ".3f"
   ],
   "RobPBeforeCapTwoCurvesFitBetter": [
-   9,
+   12,
    null
   ],
   "RobPBeforeCapTwoCurvesObsBetter": [
-   6,
+   5,
    null
   ],
   "RobPBeforeCapTwoCurvesTie": [
@@ -1723,19 +1627,19 @@
    null
   ],
   "RobPBeforeCapTwoCurvesN": [
-   15,
+   17,
    null
   ],
   "RobPBeforeCapTwoInside": [
-   0.08952950384734071,
+   0.08791609488555902,
    ".3f"
   ],
   "RobPBeforeCapTwoBU": [
-   0.09976237724049702,
+   0.02104913308246087,
    ".3f"
   ],
   "RobPBeforeCapTwoSetByCap": [
-   25,
+   27,
    null
   ],
   "RobPBeforeCapTwoEndBinds": [
@@ -1743,11 +1647,11 @@
    null
   ],
   "RobPBeforeCapTwoSignP": [
-   0.6072387695312499,
+   0.143463134765625,
    ".3f"
   ],
   "RobPBeforeCapTwoDiff": [
-   -0.008390047675755378,
+   -0.014916286832609205,
    ".3f"
   ],
   "RobPBeforeCapTwoDiffLo": [
@@ -1755,23 +1659,23 @@
    ".3f"
   ],
   "RobPBeforeCapTwoDiffHi": [
-   0.08357150079684778,
+   0.035339785923777324,
    ".3f"
   ],
   "RobPBeforeCapThreeFit": [
-   0.14166029950646447,
+   0.08952950384734071,
    ".3f"
   ],
   "RobPBeforeCapThreeBC": [
-   0.35948574611951445,
+   0.35383432635018264,
    ".3f"
   ],
   "RobPBeforeCapThreeCurvesFitBetter": [
-   4,
+   7,
    null
   ],
   "RobPBeforeCapThreeCurvesObsBetter": [
-   11,
+   10,
    null
   ],
   "RobPBeforeCapThreeCurvesTie": [
@@ -1779,19 +1683,19 @@
    null
   ],
   "RobPBeforeCapFourFit": [
-   0.21010145917387224,
+   0.09113647998926266,
    ".3f"
   ],
   "RobPBeforeCapFourBC": [
-   0.552439024390244,
+   0.48240389753418744,
    ".3f"
   ],
   "RobPBeforeCapFourCurvesFitBetter": [
-   4,
+   7,
    null
   ],
   "RobPBeforeCapFourCurvesObsBetter": [
-   11,
+   10,
    null
   ],
   "RobPBeforeCapFourCurvesTie": [
@@ -1799,19 +1703,19 @@
    null
   ],
   "RobPBeforeCapFullFit": [
-   0.3419607767322591,
+   0.10677417868976691,
    ".3f"
   ],
   "RobPBeforeCapFullBC": [
-   0.552439024390244,
+   0.5243220374732549,
    ".3f"
   ],
   "RobPBeforeCapFullCurvesFitBetter": [
-   3,
+   6,
    null
   ],
   "RobPBeforeCapFullCurvesObsBetter": [
-   12,
+   11,
    null
   ],
   "RobPBeforeCapFullCurvesTie": [
@@ -1819,15 +1723,15 @@
    null
   ],
   "RobPBeforeCapFullCurvesN": [
-   15,
+   17,
    null
   ],
   "RobPBeforeCapFullInside": [
-   0.08952950384734071,
+   0.08791609488555902,
    ".3f"
   ],
   "RobPBeforeCapFullBU": [
-   0.09976237724049702,
+   0.044037087483242754,
    ".3f"
   ],
   "RobPBeforeCapFullSetByCap": [
@@ -1835,23 +1739,23 @@
    null
   ],
   "RobPBeforeCapFullEndBinds": [
-   35,
+   39,
    null
   ],
   "RobPBeforeCapFullSignP": [
-   0.03515625,
+   0.332305908203125,
    ".3f"
   ],
   "RobPBeforeCapFullDiff": [
-   0.2421504817044782,
+   0.08354594658770445,
    ".3f"
   ],
   "RobPBeforeCapFullDiffLo": [
-   0.022603582743523847,
+   -0.008892693900036205,
    ".3f"
   ],
   "RobPBeforeCapFullDiffHi": [
-   0.46876706763051634,
+   0.41907585192367036,
    ".3f"
   ],
   "RobPAtCapOneFit": [
@@ -1867,19 +1771,19 @@
    null
   ],
   "RobPAtCapOneCurvesObsBetter": [
-   7,
+   5,
    null
   ],
   "RobPAtCapOneCurvesTie": [
-   11,
+   15,
    null
   ],
   "RobPAtCapOneHalfFit": [
-   0.05552327755748959,
+   0.0484069326125493,
    ".3f"
   ],
   "RobPAtCapOneHalfBC": [
-   0.0858525248202422,
+   0.05720717293737487,
    ".3f"
   ],
   "RobPAtCapOneHalfCurvesFitBetter": [
@@ -1887,7 +1791,7 @@
    null
   ],
   "RobPAtCapOneHalfCurvesObsBetter": [
-   18,
+   20,
    null
   ],
   "RobPAtCapOneHalfCurvesTie": [
@@ -1895,11 +1799,11 @@
    null
   ],
   "RobPAtCapTwoFit": [
-   0.1621441286501631,
+   0.07916486563124636,
    ".3f"
   ],
   "RobPAtCapTwoBC": [
-   0.3389493542908186,
+   0.14881175242522449,
    ".3f"
   ],
   "RobPAtCapTwoCurvesFitBetter": [
@@ -1907,7 +1811,7 @@
    null
   ],
   "RobPAtCapTwoCurvesObsBetter": [
-   18,
+   20,
    null
   ],
   "RobPAtCapTwoCurvesTie": [
@@ -1915,47 +1819,47 @@
    null
   ],
   "RobPAtCapTwoCurvesN": [
-   18,
+   20,
    null
   ],
   "RobPAtCapTwoInside": [
-   0.024183997435003157,
+   0.042974483047494294,
    ".3f"
   ],
   "RobPAtCapTwoBU": [
-   0.013910836345190525,
+   0.0019635691993228344,
    ".3f"
   ],
   "RobPAtCapTwoSetByCap": [
-   9,
+   10,
    null
   ],
   "RobPAtCapTwoEndBinds": [
-   3,
+   2,
    null
   ],
   "RobPAtCapTwoSignP": [
-   7.62939453125e-06,
+   1.9073486328125e-06,
    ".3f"
   ],
   "RobPAtCapTwoDiff": [
-   0.1621441286501631,
+   0.07916486563124636,
    ".3f"
   ],
   "RobPAtCapTwoDiffLo": [
-   0.014876088451349023,
+   0.015744417710464642,
    ".3f"
   ],
   "RobPAtCapTwoDiffHi": [
-   0.47583303765086166,
+   0.2636297365759083,
    ".3f"
   ],
   "RobPAtCapThreeFit": [
-   0.2787722380984562,
+   0.15607235202136216,
    ".3f"
   ],
   "RobPAtCapThreeBC": [
-   0.48240389753418744,
+   0.36923435733591436,
    ".3f"
   ],
   "RobPAtCapThreeCurvesFitBetter": [
@@ -1963,7 +1867,7 @@
    null
   ],
   "RobPAtCapThreeCurvesObsBetter": [
-   18,
+   20,
    null
   ],
   "RobPAtCapThreeCurvesTie": [
@@ -1971,11 +1875,11 @@
    null
   ],
   "RobPAtCapFourFit": [
-   0.3304211792261004,
+   0.2315162081706778,
    ".3f"
   ],
   "RobPAtCapFourBC": [
-   0.552439024390244,
+   0.48240389753418744,
    ".3f"
   ],
   "RobPAtCapFourCurvesFitBetter": [
@@ -1983,7 +1887,7 @@
    null
   ],
   "RobPAtCapFourCurvesObsBetter": [
-   18,
+   20,
    null
   ],
   "RobPAtCapFourCurvesTie": [
@@ -1991,11 +1895,11 @@
    null
   ],
   "RobPAtCapFullFit": [
-   0.3304211792261004,
+   0.3114396836857365,
    ".3f"
   ],
   "RobPAtCapFullBC": [
-   0.552439024390244,
+   0.5081992176305163,
    ".3f"
   ],
   "RobPAtCapFullCurvesFitBetter": [
@@ -2003,7 +1907,7 @@
    null
   ],
   "RobPAtCapFullCurvesObsBetter": [
-   18,
+   20,
    null
   ],
   "RobPAtCapFullCurvesTie": [
@@ -2011,15 +1915,15 @@
    null
   ],
   "RobPAtCapFullCurvesN": [
-   18,
+   20,
    null
   ],
   "RobPAtCapFullInside": [
-   0.024183997435003157,
+   0.042974483047494294,
    ".3f"
   ],
   "RobPAtCapFullBU": [
-   0.013910836345190525,
+   0.0019635691993228344,
    ".3f"
   ],
   "RobPAtCapFullSetByCap": [
@@ -2027,31 +1931,31 @@
    null
   ],
   "RobPAtCapFullEndBinds": [
-   14,
+   17,
    null
   ],
   "RobPAtCapFullSignP": [
-   7.62939453125e-06,
+   1.9073486328125e-06,
    ".3f"
   ],
   "RobPAtCapFullDiff": [
-   0.3304211792261004,
+   0.3114396836857365,
    ".3f"
   ],
   "RobPAtCapFullDiffLo": [
-   0.04564088274352385,
+   0.04430768289550907,
    ".3f"
   ],
   "RobPAtCapFullDiffHi": [
-   0.5778655218272235,
+   0.4953015575823519,
    ".3f"
   ],
   "RobPPastCapOneFit": [
-   0.004085474761965413,
+   0.004736774382357645,
    ".3f"
   ],
   "RobPPastCapOneBC": [
-   0.0365570749899054,
+   0.00842051716239689,
    ".3f"
   ],
   "RobPPastCapOneCurvesFitBetter": [
@@ -2067,11 +1971,11 @@
    null
   ],
   "RobPPastCapOneHalfFit": [
-   0.004886352631010893,
+   0.008289134671424225,
    ".3f"
   ],
   "RobPPastCapOneHalfBC": [
-   0.2378448355229052,
+   0.08678989084314143,
    ".3f"
   ],
   "RobPPastCapOneHalfCurvesFitBetter": [
@@ -2087,11 +1991,11 @@
    null
   ],
   "RobPPastCapTwoFit": [
-   0.008149623290961694,
+   0.01247081539580941,
    ".3f"
   ],
   "RobPPastCapTwoBC": [
-   0.3974857109214786,
+   0.19895512492870077,
    ".3f"
   ],
   "RobPPastCapTwoCurvesFitBetter": [
@@ -2111,7 +2015,7 @@
    null
   ],
   "RobPPastCapTwoInside": [
-   0.002710221647313049,
+   0.0025115068690022557,
    ".3f"
   ],
   "RobPPastCapTwoBU": [
@@ -2119,11 +2023,11 @@
    ".3f"
   ],
   "RobPPastCapTwoSetByCap": [
-   4,
+   5,
    null
   ],
   "RobPPastCapTwoEndBinds": [
-   2,
+   1,
    null
   ],
   "RobPPastCapTwoSignP": [
@@ -2131,7 +2035,7 @@
    ".3f"
   ],
   "RobPPastCapTwoDiff": [
-   0.008149623290961694,
+   0.01247081539580941,
    ".3f"
   ],
   "RobPPastCapTwoDiffLo": [
@@ -2139,15 +2043,15 @@
    ".3f"
   ],
   "RobPPastCapTwoDiffHi": [
-   0.1768200913974809,
+   0.08534272554863176,
    ".3f"
   ],
   "RobPPastCapThreeFit": [
-   0.008149623290961694,
+   0.02058139708488893,
    ".3f"
   ],
   "RobPPastCapThreeBC": [
-   0.5174214609622156,
+   0.39893046198624654,
    ".3f"
   ],
   "RobPPastCapThreeCurvesFitBetter": [
@@ -2163,11 +2067,11 @@
    null
   ],
   "RobPPastCapFourFit": [
-   0.008149623290961694,
+   0.025129243195676998,
    ".3f"
   ],
   "RobPPastCapFourBC": [
-   0.5174214609622156,
+   0.44851052159068977,
    ".3f"
   ],
   "RobPPastCapFourCurvesFitBetter": [
@@ -2183,11 +2087,11 @@
    null
   ],
   "RobPPastCapFullFit": [
-   0.008149623290961694,
+   0.025129243195676998,
    ".3f"
   ],
   "RobPPastCapFullBC": [
-   0.5174214609622156,
+   0.5159719141672272,
    ".3f"
   ],
   "RobPPastCapFullCurvesFitBetter": [
@@ -2207,7 +2111,7 @@
    null
   ],
   "RobPPastCapFullInside": [
-   0.002710221647313049,
+   0.0025115068690022557,
    ".3f"
   ],
   "RobPPastCapFullBU": [
@@ -2227,7 +2131,7 @@
    ".3f"
   ],
   "RobPPastCapFullDiff": [
-   0.008149623290961694,
+   0.025129243195676998,
    ".3f"
   ],
   "RobPPastCapFullDiffLo": [
@@ -2239,11 +2143,11 @@
    ".3f"
   ],
   "RobSBeforeCapOneFit": [
-   0.08083692377987367,
+   0.07517191081475305,
    ".3f"
   ],
   "RobSBeforeCapOneBC": [
-   0.08083692377987367,
+   0.07517191081475305,
    ".3f"
   ],
   "RobSBeforeCapOneCurvesFitBetter": [
@@ -2251,7 +2155,7 @@
    null
   ],
   "RobSBeforeCapOneCurvesObsBetter": [
-   2,
+   1,
    null
   ],
   "RobSBeforeCapOneCurvesTie": [
@@ -2259,15 +2163,15 @@
    null
   ],
   "RobSBeforeCapOneHalfFit": [
-   0.010579127423994028,
+   0.00220883975471986,
    ".3f"
   ],
   "RobSBeforeCapOneHalfBC": [
-   0.010579127423994028,
+   0.00220883975471986,
    ".3f"
   ],
   "RobSBeforeCapOneHalfCurvesFitBetter": [
-   3,
+   2,
    null
   ],
   "RobSBeforeCapOneHalfCurvesObsBetter": [
@@ -2279,15 +2183,15 @@
    null
   ],
   "RobSBeforeCapTwoFit": [
-   0.02560357818647141,
+   0.025231323765357527,
    ".3f"
   ],
   "RobSBeforeCapTwoBC": [
-   0.02560357818647141,
+   0.025231323765357527,
    ".3f"
   ],
   "RobSBeforeCapTwoCurvesFitBetter": [
-   3,
+   2,
    null
   ],
   "RobSBeforeCapTwoCurvesObsBetter": [
@@ -2299,7 +2203,7 @@
    null
   ],
   "RobSBeforeCapTwoCurvesN": [
-   3,
+   2,
    null
   ],
   "RobSBeforeCapTwoInside": [
@@ -2315,35 +2219,35 @@
    null
   ],
   "RobSBeforeCapTwoEndBinds": [
-   8,
+   5,
    null
   ],
   "RobSBeforeCapTwoSignP": [
-   0.25,
+   0.5,
    ".3f"
   ],
   "RobSBeforeCapTwoDiff": [
-   -0.0608983218135286,
+   -0.05436508811732124,
    ".3f"
   ],
   "RobSBeforeCapTwoDiffLo": [
-   -0.13834982031342247,
-   ".3f"
-  ],
-  "RobSBeforeCapTwoDiffHi": [
    -0.054751,
    ".3f"
   ],
+  "RobSBeforeCapTwoDiffHi": [
+   -0.053979176234642476,
+   ".3f"
+  ],
   "RobSBeforeCapThreeFit": [
-   0.02560357818647141,
+   0.025231323765357527,
    ".3f"
   ],
   "RobSBeforeCapThreeBC": [
-   0.02560357818647141,
+   0.025231323765357527,
    ".3f"
   ],
   "RobSBeforeCapThreeCurvesFitBetter": [
-   3,
+   2,
    null
   ],
   "RobSBeforeCapThreeCurvesObsBetter": [
@@ -2355,15 +2259,15 @@
    null
   ],
   "RobSBeforeCapFourFit": [
-   0.02560357818647141,
+   0.025231323765357527,
    ".3f"
   ],
   "RobSBeforeCapFourBC": [
-   0.02560357818647141,
+   0.025231323765357527,
    ".3f"
   ],
   "RobSBeforeCapFourCurvesFitBetter": [
-   3,
+   2,
    null
   ],
   "RobSBeforeCapFourCurvesObsBetter": [
@@ -2375,15 +2279,15 @@
    null
   ],
   "RobSBeforeCapFullFit": [
-   0.02560357818647141,
+   0.025231323765357527,
    ".3f"
   ],
   "RobSBeforeCapFullBC": [
-   0.02560357818647141,
+   0.025231323765357527,
    ".3f"
   ],
   "RobSBeforeCapFullCurvesFitBetter": [
-   3,
+   2,
    null
   ],
   "RobSBeforeCapFullCurvesObsBetter": [
@@ -2395,7 +2299,7 @@
    null
   ],
   "RobSBeforeCapFullCurvesN": [
-   3,
+   2,
    null
   ],
   "RobSBeforeCapFullInside": [
@@ -2411,223 +2315,31 @@
    null
   ],
   "RobSBeforeCapFullEndBinds": [
-   8,
+   5,
    null
   ],
   "RobSBeforeCapFullSignP": [
-   0.25,
+   0.5,
    ".3f"
   ],
   "RobSBeforeCapFullDiff": [
-   -0.0608983218135286,
+   -0.05436508811732124,
    ".3f"
   ],
   "RobSBeforeCapFullDiffLo": [
-   -0.13834982031342247,
-   ".3f"
-  ],
-  "RobSBeforeCapFullDiffHi": [
    -0.054751,
    ".3f"
   ],
-  "RobSAtCapOneFit": [
-   0.0,
-   ".3f"
-  ],
-  "RobSAtCapOneBC": [
-   0.0,
-   ".3f"
-  ],
-  "RobSAtCapOneCurvesFitBetter": [
-   0,
-   null
-  ],
-  "RobSAtCapOneCurvesObsBetter": [
-   0,
-   null
-  ],
-  "RobSAtCapOneCurvesTie": [
-   1,
-   null
-  ],
-  "RobSAtCapOneHalfFit": [
-   0.6149284418026244,
-   ".3f"
-  ],
-  "RobSAtCapOneHalfBC": [
-   0.6149284418026244,
-   ".3f"
-  ],
-  "RobSAtCapOneHalfCurvesFitBetter": [
-   0,
-   null
-  ],
-  "RobSAtCapOneHalfCurvesObsBetter": [
-   1,
-   null
-  ],
-  "RobSAtCapOneHalfCurvesTie": [
-   0,
-   null
-  ],
-  "RobSAtCapTwoFit": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapTwoBC": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapTwoCurvesFitBetter": [
-   0,
-   null
-  ],
-  "RobSAtCapTwoCurvesObsBetter": [
-   1,
-   null
-  ],
-  "RobSAtCapTwoCurvesTie": [
-   0,
-   null
-  ],
-  "RobSAtCapTwoCurvesN": [
-   1,
-   null
-  ],
-  "RobSAtCapTwoInside": [
-   NaN,
-   ".3f"
-  ],
-  "RobSAtCapTwoBU": [
-   NaN,
-   ".3f"
-  ],
-  "RobSAtCapTwoSetByCap": [
-   0,
-   null
-  ],
-  "RobSAtCapTwoEndBinds": [
-   1,
-   null
-  ],
-  "RobSAtCapTwoSignP": [
-   1.0,
-   ".3f"
-  ],
-  "RobSAtCapTwoDiff": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapTwoDiffLo": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapTwoDiffHi": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapThreeFit": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapThreeBC": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapThreeCurvesFitBetter": [
-   0,
-   null
-  ],
-  "RobSAtCapThreeCurvesObsBetter": [
-   1,
-   null
-  ],
-  "RobSAtCapThreeCurvesTie": [
-   0,
-   null
-  ],
-  "RobSAtCapFourFit": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapFourBC": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapFourCurvesFitBetter": [
-   0,
-   null
-  ],
-  "RobSAtCapFourCurvesObsBetter": [
-   1,
-   null
-  ],
-  "RobSAtCapFourCurvesTie": [
-   0,
-   null
-  ],
-  "RobSAtCapFullFit": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapFullBC": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapFullCurvesFitBetter": [
-   0,
-   null
-  ],
-  "RobSAtCapFullCurvesObsBetter": [
-   1,
-   null
-  ],
-  "RobSAtCapFullCurvesTie": [
-   0,
-   null
-  ],
-  "RobSAtCapFullCurvesN": [
-   1,
-   null
-  ],
-  "RobSAtCapFullInside": [
-   NaN,
-   ".3f"
-  ],
-  "RobSAtCapFullBU": [
-   NaN,
-   ".3f"
-  ],
-  "RobSAtCapFullSetByCap": [
-   0,
-   null
-  ],
-  "RobSAtCapFullEndBinds": [
-   1,
-   null
-  ],
-  "RobSAtCapFullSignP": [
-   1.0,
-   ".3f"
-  ],
-  "RobSAtCapFullDiff": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapFullDiffLo": [
-   0.7104152368323506,
-   ".3f"
-  ],
-  "RobSAtCapFullDiffHi": [
-   0.7104152368323506,
+  "RobSBeforeCapFullDiffHi": [
+   -0.053979176234642476,
    ".3f"
   ],
   "RobSPastCapOneFit": [
-   0.0040608491549631864,
+   0.003459924139799453,
    ".3f"
   ],
   "RobSPastCapOneBC": [
-   0.04308209767393867,
+   0.042407537109419136,
    ".3f"
   ],
   "RobSPastCapOneCurvesFitBetter": [
@@ -2643,11 +2355,11 @@
    null
   ],
   "RobSPastCapOneHalfFit": [
-   0.0040608491549631864,
+   0.003459924139799453,
    ".3f"
   ],
   "RobSPastCapOneHalfBC": [
-   0.05748543859360078,
+   0.04564088274352385,
    ".3f"
   ],
   "RobSPastCapOneHalfCurvesFitBetter": [
@@ -2663,11 +2375,11 @@
    null
   ],
   "RobSPastCapTwoFit": [
-   0.0040608491549631864,
+   0.003459924139799453,
    ".3f"
   ],
   "RobSPastCapTwoBC": [
-   0.06489682096592508,
+   0.04564088274352385,
    ".3f"
   ],
   "RobSPastCapTwoCurvesFitBetter": [
@@ -2687,7 +2399,7 @@
    null
   ],
   "RobSPastCapTwoInside": [
-   0.0032839388751505494,
+   0.0033611072701826283,
    ".3f"
   ],
   "RobSPastCapTwoBU": [
@@ -2699,7 +2411,7 @@
    null
   ],
   "RobSPastCapTwoEndBinds": [
-   5,
+   4,
    null
   ],
   "RobSPastCapTwoSignP": [
@@ -2707,23 +2419,23 @@
    ".3f"
   ],
   "RobSPastCapTwoDiff": [
-   0.004260435679352692,
+   0.005646440073514947,
    ".3f"
   ],
   "RobSPastCapTwoDiffLo": [
-   0.002577026691556683,
+   0.002101706033583617,
    ".3f"
   ],
   "RobSPastCapTwoDiffHi": [
-   0.01737766102521504,
+   0.018319611535161595,
    ".3f"
   ],
   "RobSPastCapThreeFit": [
-   0.0040608491549631864,
+   0.003459924139799453,
    ".3f"
   ],
   "RobSPastCapThreeBC": [
-   0.06615073335742855,
+   0.04564088274352385,
    ".3f"
   ],
   "RobSPastCapThreeCurvesFitBetter": [
@@ -2739,11 +2451,11 @@
    null
   ],
   "RobSPastCapFourFit": [
-   0.0040608491549631864,
+   0.003459924139799453,
    ".3f"
   ],
   "RobSPastCapFourBC": [
-   0.06615073335742855,
+   0.04564088274352385,
    ".3f"
   ],
   "RobSPastCapFourCurvesFitBetter": [
@@ -2759,11 +2471,11 @@
    null
   ],
   "RobSPastCapFullFit": [
-   0.0040608491549631864,
+   0.003459924139799453,
    ".3f"
   ],
   "RobSPastCapFullBC": [
-   0.06615073335742855,
+   0.04564088274352385,
    ".3f"
   ],
   "RobSPastCapFullCurvesFitBetter": [
@@ -2783,7 +2495,7 @@
    null
   ],
   "RobSPastCapFullInside": [
-   0.0032839388751505494,
+   0.0033611072701826283,
    ".3f"
   ],
   "RobSPastCapFullBU": [
@@ -2795,7 +2507,7 @@
    null
   ],
   "RobSPastCapFullEndBinds": [
-   6,
+   5,
    null
   ],
   "RobSPastCapFullSignP": [
@@ -2803,15 +2515,419 @@
    ".3f"
   ],
   "RobSPastCapFullDiff": [
-   0.004260435679352692,
+   0.005646440073514947,
    ".3f"
   ],
   "RobSPastCapFullDiffLo": [
-   0.002593167300768584,
+   0.002101706033583617,
    ".3f"
   ],
   "RobSPastCapFullDiffHi": [
-   0.017250449413879043,
+   0.018319611535161595,
+   ".3f"
+  ],
+  "PkcNeverPeakN": [
+   12,
+   null
+  ],
+  "PkcWinRisingNeverPeak": [
+   8,
+   null
+  ],
+  "PkcWinRising": [
+   3,
+   null
+  ],
+  "PkcWinCapOneFit": [
+   0.012891641224150763,
+   ".3f"
+  ],
+  "PkcWinCapOneBetter": [
+   0,
+   null
+  ],
+  "PkcWinCapOneWorse": [
+   3,
+   null
+  ],
+  "PkcWinCapOneTie": [
+   14,
+   null
+  ],
+  "PkcWinCapOneSignP": [
+   0.25,
+   ".3f"
+  ],
+  "PkcWinCapOneObsBetter": [
+   9,
+   null
+  ],
+  "PkcWinCapOneObsN": [
+   17,
+   null
+  ],
+  "PkcWinCapOneObsSignP": [
+   0.00390625,
+   ".3f"
+  ],
+  "PkcWinCapOneHalfFit": [
+   0.01937741672141191,
+   ".3f"
+  ],
+  "PkcWinCapOneHalfBetter": [
+   4,
+   null
+  ],
+  "PkcWinCapOneHalfWorse": [
+   0,
+   null
+  ],
+  "PkcWinCapOneHalfTie": [
+   13,
+   null
+  ],
+  "PkcWinCapOneHalfSignP": [
+   0.125,
+   ".3f"
+  ],
+  "PkcWinCapOneHalfObsBetter": [
+   13,
+   null
+  ],
+  "PkcWinCapOneHalfObsN": [
+   17,
+   null
+  ],
+  "PkcWinCapOneHalfObsSignP": [
+   0.049041748046875,
+   ".3f"
+  ],
+  "PkcWinCapTwoFit": [
+   0.023265915439728224,
+   ".3f"
+  ],
+  "PkcWinCapTwoBetter": [
+   6,
+   null
+  ],
+  "PkcWinCapTwoWorse": [
+   1,
+   null
+  ],
+  "PkcWinCapTwoTie": [
+   10,
+   null
+  ],
+  "PkcWinCapTwoSignP": [
+   0.125,
+   ".3f"
+  ],
+  "PkcWinCapTwoObsBetter": [
+   14,
+   null
+  ],
+  "PkcWinCapTwoObsN": [
+   17,
+   null
+  ],
+  "PkcWinCapTwoObsSignP": [
+   0.012725830078125,
+   ".3f"
+  ],
+  "PkcWinCapThreeFit": [
+   0.023265915439728224,
+   ".3f"
+  ],
+  "PkcWinCapThreeBetter": [
+   7,
+   null
+  ],
+  "PkcWinCapThreeWorse": [
+   0,
+   null
+  ],
+  "PkcWinCapThreeTie": [
+   10,
+   null
+  ],
+  "PkcWinCapThreeSignP": [
+   0.015625,
+   ".3f"
+  ],
+  "PkcWinCapThreeObsBetter": [
+   14,
+   null
+  ],
+  "PkcWinCapThreeObsN": [
+   17,
+   null
+  ],
+  "PkcWinCapThreeObsSignP": [
+   0.012725830078125,
+   ".3f"
+  ],
+  "PkcWinCapFourFit": [
+   0.023265915439728224,
+   ".3f"
+  ],
+  "PkcWinCapFourBetter": [
+   7,
+   null
+  ],
+  "PkcWinCapFourWorse": [
+   0,
+   null
+  ],
+  "PkcWinCapFourTie": [
+   10,
+   null
+  ],
+  "PkcWinCapFourSignP": [
+   0.015625,
+   ".3f"
+  ],
+  "PkcWinCapFourObsBetter": [
+   14,
+   null
+  ],
+  "PkcWinCapFourObsN": [
+   17,
+   null
+  ],
+  "PkcWinCapFourObsSignP": [
+   0.012725830078125,
+   ".3f"
+  ],
+  "PkcWinCapFullFit": [
+   0.023265915439728224,
+   ".3f"
+  ],
+  "PkcWinCapFullBetter": [
+   7,
+   null
+  ],
+  "PkcWinCapFullWorse": [
+   0,
+   null
+  ],
+  "PkcWinCapFullTie": [
+   10,
+   null
+  ],
+  "PkcWinCapFullSignP": [
+   0.015625,
+   ".3f"
+  ],
+  "PkcWinCapFullObsBetter": [
+   14,
+   null
+  ],
+  "PkcWinCapFullObsN": [
+   17,
+   null
+  ],
+  "PkcWinCapFullObsSignP": [
+   0.012725830078125,
+   ".3f"
+  ],
+  "PkcPRisingNeverPeak": [
+   14,
+   null
+  ],
+  "PkcPRising": [
+   15,
+   null
+  ],
+  "PkcPCapOneFit": [
+   0.08630268592377732,
+   ".3f"
+  ],
+  "PkcPCapOneBetter": [
+   2,
+   null
+  ],
+  "PkcPCapOneWorse": [
+   3,
+   null
+  ],
+  "PkcPCapOneTie": [
+   12,
+   null
+  ],
+  "PkcPCapOneSignP": [
+   1.0,
+   ".3f"
+  ],
+  "PkcPCapOneObsBetter": [
+   13,
+   null
+  ],
+  "PkcPCapOneObsN": [
+   17,
+   null
+  ],
+  "PkcPCapOneObsSignP": [
+   0.049041748046875,
+   ".3f"
+  ],
+  "PkcPCapOneHalfFit": [
+   0.026415362941127896,
+   ".3f"
+  ],
+  "PkcPCapOneHalfBetter": [
+   2,
+   null
+  ],
+  "PkcPCapOneHalfWorse": [
+   4,
+   null
+  ],
+  "PkcPCapOneHalfTie": [
+   11,
+   null
+  ],
+  "PkcPCapOneHalfSignP": [
+   0.6875,
+   ".3f"
+  ],
+  "PkcPCapOneHalfObsBetter": [
+   4,
+   null
+  ],
+  "PkcPCapOneHalfObsN": [
+   17,
+   null
+  ],
+  "PkcPCapOneHalfObsSignP": [
+   0.049041748046875,
+   ".3f"
+  ],
+  "PkcPCapTwoFit": [
+   0.023401347941189532,
+   ".3f"
+  ],
+  "PkcPCapTwoBetter": [
+   3,
+   null
+  ],
+  "PkcPCapTwoWorse": [
+   1,
+   null
+  ],
+  "PkcPCapTwoTie": [
+   13,
+   null
+  ],
+  "PkcPCapTwoSignP": [
+   0.625,
+   ".3f"
+  ],
+  "PkcPCapTwoObsBetter": [
+   6,
+   null
+  ],
+  "PkcPCapTwoObsN": [
+   17,
+   null
+  ],
+  "PkcPCapTwoObsSignP": [
+   0.332305908203125,
+   ".3f"
+  ],
+  "PkcPCapThreeFit": [
+   0.07291251858082792,
+   ".3f"
+  ],
+  "PkcPCapThreeBetter": [
+   6,
+   null
+  ],
+  "PkcPCapThreeWorse": [
+   1,
+   null
+  ],
+  "PkcPCapThreeTie": [
+   10,
+   null
+  ],
+  "PkcPCapThreeSignP": [
+   0.125,
+   ".3f"
+  ],
+  "PkcPCapThreeObsBetter": [
+   10,
+   null
+  ],
+  "PkcPCapThreeObsN": [
+   17,
+   null
+  ],
+  "PkcPCapThreeObsSignP": [
+   0.629058837890625,
+   ".3f"
+  ],
+  "PkcPCapFourFit": [
+   0.08162953677295792,
+   ".3f"
+  ],
+  "PkcPCapFourBetter": [
+   5,
+   null
+  ],
+  "PkcPCapFourWorse": [
+   1,
+   null
+  ],
+  "PkcPCapFourTie": [
+   11,
+   null
+  ],
+  "PkcPCapFourSignP": [
+   0.21875,
+   ".3f"
+  ],
+  "PkcPCapFourObsBetter": [
+   10,
+   null
+  ],
+  "PkcPCapFourObsN": [
+   17,
+   null
+  ],
+  "PkcPCapFourObsSignP": [
+   0.629058837890625,
+   ".3f"
+  ],
+  "PkcPCapFullFit": [
+   0.08666058397133325,
+   ".3f"
+  ],
+  "PkcPCapFullBetter": [
+   6,
+   null
+  ],
+  "PkcPCapFullWorse": [
+   0,
+   null
+  ],
+  "PkcPCapFullTie": [
+   11,
+   null
+  ],
+  "PkcPCapFullSignP": [
+   0.03125,
+   ".3f"
+  ],
+  "PkcPCapFullObsBetter": [
+   10,
+   null
+  ],
+  "PkcPCapFullObsN": [
+   17,
+   null
+  ],
+  "PkcPCapFullObsSignP": [
+   0.629058837890625,
    ".3f"
   ]
  }

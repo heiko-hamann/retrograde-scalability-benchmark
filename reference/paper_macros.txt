@@ -1,27 +1,35 @@
-# Number macros of paper/nums.tex and nums_local.tex that the manuscript uses.
-# Made on 15 Nov 2026 from the Overleaf main.tex and tables/*.tex (all \\name
-# tokens there that are defined in either macro file).  build_release.py
-# writes their current values to reference/paper_numbers.csv.
+# Number macros of paper/nums.tex, nums_local.tex and nums_susceptibility.tex
+# that the manuscript uses.  Made on 21 Dec 2026 from paper/main.tex and
+# paper/tables/*.tex (all \\name tokens outside comments that are defined in one
+# of the three files).  build_release.py writes their current values to
+# reference/paper_numbers.csv.
 AiccConvFlips
 AiccConvTotal
 BootConfident
+CSMaxRivals
+CSUnique
+CSUniqueFour
 ClassByFit
 CovBothN
 CovDPCSFour
 CovDPNear
-CovGapLoose
-CovGapTight
+CovDPWins
 CovGHCSFour
 CovGHNear
+CovGLOCSFour
+CovGLONear
+CovGapLoose
+CovGapTight
+CovHSCSFour
+CovHSNear
+CovHSWins
 CovHamCSFour
 CovHamNear
 CovMinCover
 CovPairNear
 CovUSLCSFour
 CovUSLNear
-CSMaxRivals
-CSUnique
-CSUniqueFour
+CovWSWins
 DigiMarkerHi
 DigiMarkerLo
 DigiPerTrace
@@ -37,6 +45,7 @@ IWNRanked
 IWRank
 IWRatio
 IWRawFail
+IWWinnerTail
 JitLevelPct
 JitRobust
 JitRuns
@@ -56,15 +65,26 @@ LocCapFactors
 LocCorpusDigitized
 LocCutsPct
 LocDETrigger
-LocDomainGroups
+LocFormsDerived
 LocFormsLit
+LocFormsMaxK
 LocFormsSR
 LocGrid
+LocIWBeforeBeats
+LocIWBeforeN
+LocIWPastBeats
+LocIWPastN
+LocLibCurvesBetter
+LocLibCurvesTie
+LocLibCurvesWorse
+LocLibSignP
 LocMildThreshold
 LocMinTest
 LocMinTrain
 LocNaschFullNmax
 LocNestedPairs
+LocOldLibTail
+LocPeakBeyondDouble
 LocPeakFactors
 LocPolishTol
 LocRestarts
@@ -81,9 +101,6 @@ LocStablePct
 LogspaceChangedFam
 LogspaceTotal
 LooAgree
-MavgCells
-MavgRatio
-MavgWins
 MedianRsq
 NBench
 NMild
@@ -91,6 +108,19 @@ NRetro
 NRetroDerived
 NSat
 NWinFamilies
+PkcNeverPeakN
+PkcPCapFullFit
+PkcPRisingNeverPeak
+PkcWinCapFullBetter
+PkcWinCapFullFit
+PkcWinCapFullObsBetter
+PkcWinCapFullObsN
+PkcWinCapFullSignP
+PkcWinCapFullTie
+PkcWinCapFullWorse
+PkcWinCapOneFit
+PkcWinRising
+PkcWinRisingNeverPeak
 RegAtPeakCells
 RegCells
 RegDatasets
@@ -126,6 +156,8 @@ RobPBeforeObs
 RobSBeforeCapTwoCurvesN
 RobWinBeforeBCN
 RobWinBeforeBUN
+RobWinBeforeCIHi
+RobWinBeforeCILo
 RobWinBeforeCapFourBC
 RobWinBeforeCapFourFit
 RobWinBeforeCapFullBC
@@ -142,8 +174,6 @@ RobWinBeforeCapTwoCurvesObsBetter
 RobWinBeforeCapTwoFit
 RobWinBeforeCapTwoInside
 RobWinBeforeCapTwoSignP
-RobWinBeforeCIHi
-RobWinBeforeCILo
 RobWinBeforeInsideN
 RobWinBeforeN
 RobWinBeforeObs
@@ -151,16 +181,30 @@ RobWinJustPastBCN
 RobWinJustPastCapTwoFit
 RobWinJustPastN
 RobWinRuleN
-SeedOverrides
-SeedsChangedFam
-SeedsTotal
-SemDomainBasePct
 SemDomainP
-SemDomainPct
 SemShapeP
 ShapeN
+ShapeOverCostlier
+SuscActWins
+SuscBenchWindows
+SuscEqAllNear
+SuscEqBeforeN
+SuscEqBeforeSplit
+SuscEqBehindMed
+SuscEqLaterN
+SuscEqLaterSplit
+SuscEqN
+SuscHalfMedRatio
+SuscHalfN
+SuscHalfSplit
+SuscLaterMedRatio
+SuscOneVarWins
+SuscOptHi
+SuscOptLo
+SuscRatioThree
+SuscWindowN
+SuscWindowPct
 TopFamilyWins
-WarmCells
 WinPairedN
 WinTailA
 WinTailB

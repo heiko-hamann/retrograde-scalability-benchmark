@@ -3,8 +3,8 @@ fig_readme_laws.py — the function library as a picture, for the public
 repository's README (a visual companion of Supplementary Table S2, not a
 figure of the paper).
 
-One panel per law, one row per large-N class (E and F share the last row), in
-the order of the table.  Each panel draws the law itself, with typical
+One panel per law, grouped by large-N class (D runs over two rows; its second
+row is shared with E and F), in the order of the table.  Each panel draws the law itself, with typical
 parameter values chosen by hand to show its characteristic shape (listed in
 SHAPE below); no data and no fits.  The formula is the table's.
 
@@ -36,10 +36,11 @@ ROWS = [
     [("A", ["linear", "power_law", "log_linear", "g", "sqrt_affine"])],
     [("B", ["amdahl", "mm", "neg_exp", "hill", "logistic", "gompertz",
             "weibull", "richards"])],
-    [("C", ["hamel", "hayes", "gunther", "double_power"])],
+    [("C", ["hamel", "hayes", "gunther", "double_power", "gen_lamb_oseen"])],
     [("D", ["f", "hamann", "gamma_peak", "gumbel", "planck", "gen_hamann",
-            "double_gompertz"])],
-    [("E", ["lognormal_peak"]), ("F", ["electrolyte", "electrolyte2", "quad_peak"])],
+            "double_gompertz", "gen_planck"])],
+    [("D", ["hill_survival", "weibull_survival"]),
+     ("E", ["lognormal_peak"]), ("F", ["electrolyte", "electrolyte2", "quad_peak"])],
 ]
 # typical parameters (by the names in functions.py), drawn on 0 < x <= X_MAX
 X_MAX = 12.0
@@ -61,6 +62,7 @@ SHAPE = {
     "hayes": dict(a6=4.0, b6=1.0),
     "gunther": dict(a1=0.1, b1=0.05, c1=1.0),
     "double_power": dict(a=1.0, b=1.5, K=3.0, c=3.0),
+    "gen_lamb_oseen": dict(a=1.0, b=1.2, K=3.5, d=2.4),
     "f": dict(a7=1.0, b7=0.5),
     "hamann": dict(a2=1.0, b2=1.5, c2=-0.6),
     "gamma_peak": dict(a=1.0, b=3.0, c=0.9),
@@ -68,6 +70,9 @@ SHAPE = {
     "planck": dict(a=1.0, b=3.0, c=1.0),
     "gen_hamann": dict(a=1.0, b=2.0, c=-0.3, d=1.5),
     "double_gompertz": dict(a=1.0, b=-0.05, c=0.3),
+    "gen_planck": dict(a=1.0, b=1.0, K=3.5, d=1.3),
+    "hill_survival": dict(C=1.0, b=2.5, K=2.0, d=3.0, L=8.0),
+    "weibull_survival": dict(C=1.0, b=1.5, K=1.5, d=1.5, L=6.0),
     "lognormal_peak": dict(a=1.0, mu=float(np.log(2.0)), sigma=0.7),
     "electrolyte": dict(a4=1.0, b4=0.4),
     "electrolyte2": dict(a5=1.0, b5=0.2, c5=0.05),
@@ -98,17 +103,20 @@ def main(out):
                           left=0.02, right=0.98, top=0.85, bottom=0.06)
     for ri, groups in enumerate(ROWS):
         col = 0
+        seen = {c for g in ROWS[:ri] for c, _ in g}
         for cls, names in groups:
             hue = figstyle.CLASS_HUE[cls]
             first = fig.add_subplot(gs[ri, col])
             pos = first.get_position()
             first.remove()
-            fig.text(pos.x0, pos.y1 + 0.036, f"{cls}  {AS.CLASS_NAMES[cls]}",
+            fig.text(pos.x0, pos.y1 + 0.036, f"{cls}  " + ("(continued)" if cls in seen else AS.CLASS_NAMES[cls]),
                      ha="left", va="bottom", fontsize=11, fontweight="bold", color=hue)
             for fn in names:
                 draw(fig.add_subplot(gs[ri, col]), fn, hue)
                 col += 1
-    fig.text(0.02, 0.975, "The 28 laws of the function library",
+            if cls == "D" and len(groups) > 1:
+                col += 1      # room for the long title before class E
+    fig.text(0.02, 0.975, f"The {len(FUNCTION_MAP)} laws of the function library",
              ha="left", va="top", fontsize=14, color=INK)
     fig.text(0.02, 0.945,
              "Grouped by what each law does at large size (its class). "

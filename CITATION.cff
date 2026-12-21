@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these data or this code, please cite the paper (preferred-citation) and this repository."
-title: "Retrograde scalability benchmark: data and code for 'Can Scalability Laws Extrapolate?'"
+title: "Retrograde scalability benchmark: data and code for 'Descriptive Universality in Retrograde Scalability'"
 type: dataset
 authors:
   - family-names: Hamann
@@ -19,15 +19,15 @@ keywords:
   - benchmark
 # Fill in when the archived copy exists (for example on Zenodo):
 # doi: "10.5281/zenodo.XXXXXXX"
-# version: "1.0.0"
-# date-released: "2026-MM-DD"
+version: "1.0.0"
+date-released: "2026-12-21"
 preferred-citation:
   type: article
-  title: "Can Scalability Laws Extrapolate? A Cross-Domain Benchmark of Retrograde Performance Curves"
+  title: "Descriptive Universality in Retrograde Scalability: A Few Laws Fit Curves from Ten Fields but Disagree Beyond the Measured Window"
   authors:
     - family-names: Hamann
       given-names: Heiko
       affiliation: "University of Konstanz"
-  notes: "Manuscript submitted for publication."
+  notes: "Manuscript in preparation."
   # doi: "10.xxxx/..."
   # year: 2026

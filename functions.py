@@ -333,6 +333,66 @@ def double_gompertz(x, a, b, c):
     return a * np.exp(b * inner)
 
 
+def gen_lamb_oseen(x, a, b, K, d):
+    """Generalized Lamb-Oseen: a·x^b·(1 − e^(−u))/u with u = (x/K)^d.
+
+    Arithmetic mean of the retained rates e^(−z·u) over a susceptibility z
+    uniform on [0, 1] (parallel tasks whose outputs add; note
+    susceptibility_approach/interference-and-scalability.pdf, candidate A).
+    Small x: a·x^b.  Large x: a·K^d·x^(b−d), so a unique maximum iff 0<b<d.
+    Nests hamel (b=1, d=2) and weibull (b=d).
+    """
+    with np.errstate(all="ignore"):
+        u = (x / K) ** d
+        frac = np.where(u < 1e-8, 1.0 - 0.5 * u, -np.expm1(-u) / u)
+        out = a * x ** b * frac
+    return np.where(np.isfinite(out), out, np.nan)
+
+
+def gen_planck(x, a, b, K, d):
+    """Generalized Planck: a·x^b·u/(e^u − 1) with u = (x/K)^d.
+
+    Harmonic mean of the retained rates e^(−z·u) over z uniform on [0, 1]
+    (equal amounts of work processed in sequence; candidate H of the note).
+    Small x: a·x^b.  Large x: a·x^(b+d)·K^(−d)·e^(−u): one peak for all
+    b, d > 0.  Nests planck (d=1, b = b_planck − 1, K = 1/c).
+    """
+    with np.errstate(all="ignore"):
+        u = (x / K) ** d
+        frac = np.where(u < 1e-8, 1.0 - 0.5 * u, u / np.expm1(np.minimum(u, 700.0)))
+        frac = np.where(u > 700.0, 0.0, frac)
+        out = a * x ** b * frac
+    return np.where(np.isfinite(out), out, np.nan)
+
+
+def hill_survival(x, C, b, K, d, L):
+    """Hill activation x survival: C·s/(1+s)·e^(−t), s=(x/K)^b, t=(x/L)^d.
+
+    Accessibility X ~ Exp(1) to useful partners (Hill factor) times a fixed
+    exposure to disruption (stretched exponential); note
+    susceptibility_approach/susceptibility-and-controller-design.pdf, sec. 2.
+    Small x: C·(x/K)^b.  Large x: C·e^(−(x/L)^d).  Five parameters.
+    """
+    with np.errstate(all="ignore"):
+        s_log = b * np.log(x / K)
+        act = 0.5 * (1.0 + np.tanh(0.5 * s_log))            # = s/(1+s), stable
+        out = C * act * np.exp(-(x / L) ** d)
+    return np.where(np.isfinite(out), out, np.nan)
+
+
+def weibull_survival(x, C, b, K, d, L):
+    """Weibull activation x survival: C·(1 − e^(−s))·e^(−t), s=(x/K)^b, t=(x/L)^d.
+
+    Fixed accessibility X = 1 in the controller-design note (sec. 2).
+    Nests nothing in the registry exactly (L -> inf gives weibull only as a
+    limit).  Five parameters.
+    """
+    with np.errstate(all="ignore"):
+        act = -np.expm1(-(x / K) ** b)
+        out = C * act * np.exp(-(x / L) ** d)
+    return np.where(np.isfinite(out), out, np.nan)
+
+
 def gamma_peak(x, a, b, c):
     """Gamma-shaped peak: a·x^b·exp(−c·x).
 
@@ -695,6 +755,60 @@ def _make_registry():
             formula="a·exp(b·e^(e^(c·x)))",
             primitives=["exponential", "double-exponential"],
         ),
+        # Heterogeneous-interference candidates (Dec 2026): power means of
+        # e^(-z u) over z ~ U[0,1].  Appended LAST so that the per-pair RNG
+        # streams (seeded with the registry index) of the 28 earlier forms
+        # do not change.
+        FitFunction(
+            name="gen_lamb_oseen",
+            display_name="Generalized Lamb-Oseen",
+            func=gen_lamb_oseen,
+            param_names=["a", "b", "K", "d"],
+            n_params=4,
+            default_p0_key="gen_lamb_oseen",
+            bounds=PARAM_BOUNDS["gen_lamb_oseen"],
+            formula="a·x^b·(1 − e^(−(x/K)^d))/(x/K)^d",
+            primitives=["power", "exponential", "rational"],
+            requires_positive_x=True,
+        ),
+        FitFunction(
+            name="gen_planck",
+            display_name="Generalized Planck",
+            func=gen_planck,
+            param_names=["a", "b", "K", "d"],
+            n_params=4,
+            default_p0_key="gen_planck",
+            bounds=PARAM_BOUNDS["gen_planck"],
+            formula="a·x^b·(x/K)^d/(e^((x/K)^d) − 1)",
+            primitives=["power", "exponential", "rational"],
+            requires_positive_x=True,
+        ),
+        # Activation x survival (controller-design note, Dec 2026): FIVE
+        # parameters, the only k=5 forms in the registry.
+        FitFunction(
+            name="hill_survival",
+            display_name="Hill activation × survival",
+            func=hill_survival,
+            param_names=["C", "b", "K", "d", "L"],
+            n_params=5,
+            default_p0_key="hill_survival",
+            bounds=PARAM_BOUNDS["hill_survival"],
+            formula="C·(x/K)^b/(1 + (x/K)^b)·e^(−(x/L)^d)",
+            primitives=["power", "rational", "exponential"],
+            requires_positive_x=True,
+        ),
+        FitFunction(
+            name="weibull_survival",
+            display_name="Weibull activation × survival",
+            func=weibull_survival,
+            param_names=["C", "b", "K", "d", "L"],
+            n_params=5,
+            default_p0_key="weibull_survival",
+            bounds=PARAM_BOUNDS["weibull_survival"],
+            formula="C·(1 − e^(−(x/K)^b))·e^(−(x/L)^d)",
+            primitives=["power", "exponential"],
+            requires_positive_x=True,
+        ),
     ]
 
 
@@ -735,6 +849,11 @@ FUNC_COLORS = [
     # SR-discovered (Phase 4.3)
     "#393b79",  # sqrt_affine      dark navy
     "#8ca252",  # double_gompertz  moss green
+    # heterogeneous interference (Dec 2026)
+    "#6b6ecf",  # gen_lamb_oseen   periwinkle
+    "#e7ba52",  # gen_planck       mustard
+    "#cedb9c",  # hill_survival    pale olive
+    "#de9ed6",  # weibull_survival orchid
 ]
 
 
