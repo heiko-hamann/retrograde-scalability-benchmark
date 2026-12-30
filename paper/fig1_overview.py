@@ -70,6 +70,7 @@ def formula_of(fam):
     tex = ASYMPTOTICS[fam].formula_tex.replace(r"\tfrac", r"\frac")
     for cmd in (r"\bigl", r"\bigr", r"\big"):
         tex = tex.replace(cmd, "")
+    tex = tex.replace(r"\ge ", r"\geq ")          # mathtext knows only \geq
     return f"$y = {tex}$"
 
 

@@ -1,6 +1,6 @@
 """
 reproduce.py — regenerate every number, table and figure of the paper
-"Descriptive Universality in Retrograde Scalability" from the stored results of this release.
+"Common Scalability Laws Across Ten Fields" from the stored results of this release.
 
     python reproduce.py              # paper outputs from the stored results
     python reproduce.py --analyses   # first rerun the analyses (needs the

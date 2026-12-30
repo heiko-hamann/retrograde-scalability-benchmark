@@ -68,8 +68,9 @@ OUT_JSON = os.path.join(DOCS, "function_catalogue.json")
 ORDER = {
     "A": ["linear", "power_law", "log_linear", "g", "sqrt_affine"],
     "B": ["amdahl", "mm", "neg_exp", "hill", "logistic", "gompertz",
-          "weibull", "richards"],
-    "C": ["hamel", "hayes", "gunther", "double_power", "gen_lamb_oseen"],
+          "weibull", "richards", "floor_double_power"],
+    "C": ["hamel", "hayes", "gunther", "double_power", "gen_lamb_oseen",
+          "broken_power"],
     "D": ["f", "hamann", "gamma_peak", "gumbel", "planck", "gen_hamann",
           "double_gompertz", "gen_planck", "hill_survival", "weibull_survival"],
     "E": ["lognormal_peak"],
@@ -114,6 +115,10 @@ ORIGIN = {
                      r"activation \cite{hill1910possible}",
     "weibull_survival": r"this project, activation $\times$ survival; Weibull "
                         r"activation \cite{weibull1951statistical}",
+    "broken_power": r"broken power law; suggested by a search with EqFind "
+                    r"\cite{eqfind2026}",
+    "floor_double_power": r"this project, search with EqFind \cite{eqfind2026}; "
+                          r"extends the double power law",
 }
 
 # ---------------------------------------------------------------------------
@@ -156,6 +161,15 @@ PARAMS = {
     "gunther": [("a1", "a_1", r"contention coefficient (Gunther's $\sigma$)"),
                 ("b1", "b_1", r"coherency coefficient (Gunther's $\kappa$)"),
                 ("c1", "c_1", r"single-unit throughput, $f(1)=c_1$")],
+    "broken_power": [("A", "A", "value at the break"),
+                     ("x0", "x_0", "break point"),
+                     ("p", "p", r"exponent before the break"),
+                     ("q", "q", r"exponent after the break; tail $x^{-q}$")],
+    "floor_double_power": [("y0", "y_0", r"value at $x\to0$; limit for $c>b$"),
+                           ("a", "a", "amplitude"),
+                           ("b", "b", r"rising exponent ($x\ll K$)"),
+                           ("K", "K", "crossover scale"),
+                           ("c", "c", r"crossover exponent; tail $y_0+O(x^{b-c})$")],
     "double_power": [("a", "a", "amplitude"),
                      ("b", "b", r"rising exponent ($x\ll K$)"),
                      ("K", "K", "crossover scale"),
@@ -269,6 +283,9 @@ POINTS = {
     "double_power": [("maximum", r"K(b/(c-b))^{1/c}",
                       r"a (N^{*})^{b} (c-b)/c", r"$c>b$",
                       {"a": 1.0, "b": 1.5, "K": 5.0, "c": 4.0})],
+    "floor_double_power": [("maximum", r"K(b/(c-b))^{1/c}",
+                            r"y_0 + a (N^{*})^{b} (c-b)/c", r"$c>b$",
+                            {"y0": 0.5, "a": 1.0, "b": 1.5, "K": 5.0, "c": 4.0})],
     "gen_lamb_oseen": [("maximum", r"K (u^{*})^{1/d}",
                         r"a (N^{*})^{b} (1 - e^{-u^{*}})/u^{*}", r"$0<b<d$",
                         {"a": 1.0, "b": 1.0, "K": 2.0, "d": 2.5},
@@ -310,6 +327,7 @@ NO_POINTS = {
     "linear": "none: straight line through the origin",
     "power_law": r"none: monotone on $x>0$",
     "gunther": None, "hamel": None,
+    "broken_power": r"maximum $A$ at $x_0$ for $p,q>0$ (a kink, no zero derivative)",
     "hill_survival": r"one maximum where $b/(1+s)=d\,t$; no closed form",
     "weibull_survival": r"one maximum where $b\,s/(e^{s}-1)=d\,t$; no closed form",
 }
@@ -320,6 +338,7 @@ KIND_LABEL = {"maximum": "maximum", "stationary": "stationary point",
 
 # Example parameters for the formula check of functions without points.
 EXAMPLE = {"linear": {"lam": 1.3}, "power_law": {"a": 2.0, "b": 0.7},
+           "broken_power": {"A": 2.0, "x0": 6.0, "p": 0.9, "q": 1.2},
            "hill_survival": {"C": 2.0, "b": 2.5, "K": 3.0, "d": 3.0, "L": 8.0},
            "weibull_survival": {"C": 2.0, "b": 2.5, "K": 3.0, "d": 3.0, "L": 8.0}}
 
@@ -340,6 +359,8 @@ NESTS = {
     ("double_power", "mm"): r"$b=c=1$, $K=b_{mm}$, $a=a_{mm}/b_{mm}$",
     ("double_power", "hayes"):
         r"$b=1$, $c=2$, $K=\sqrt{a_h/b_h}$, $a=1/a_h$",
+    ("broken_power", "power_law"): r"$q=-p$, $a=A\,x_0^{-p}$",
+    ("floor_double_power", "double_power"): r"$y_0=0$",
     ("richards", "logistic"): r"$\nu=1$",
     ("weibull", "neg_exp"): r"$c=1$, $b=1/b_{ne}$",
     ("electrolyte2", "electrolyte"): r"$c=0$",
@@ -372,6 +393,10 @@ NOTES = {
               r"maximum.",
     "double_power": r"The threshold form $c\to\infty$ is approached but not "
                     r"nested: $c$ is capped at 20 by the bounds.",
+    "broken_power": r"For $p=q=1$ it is $\min(ax,b/x)$ with $a=A/x_0$ and "
+                    r"$b=Ax_0$. Chosen after the corpus had been seen.",
+    "floor_double_power": r"The start and, for $c>b$, the limit are the same "
+                          r"constant $y_0$. Chosen after the corpus had been seen.",
     "double_gompertz": r"Monotone decreasing for $a>0$, $b<0$, $c>0$; the "
                        r"tail is faster than any exponential.",
     "lognormal_peak": r"No $1/x$ factor, so the peak sits at $e^{\mu}$, not at "
@@ -532,10 +557,27 @@ def _subs(params: dict) -> dict:
     return {sp.Symbol(k, real=True): v for k, v in params.items()}
 
 
+# Piecewise formulas: (break parameter, branch below it, branch from it on).
+# Both branches must occur in the typeset formula.
+PIECES = {"broken_power": ("x0", r"A (x/x_0)^{p}", r"A (x/x_0)^{-q}")}
+
+
+def formula_expr(name: str):
+    """The typeset formula as a sympy expression (Piecewise where needed)."""
+    tex = AS.ASYMPTOTICS[name].formula_tex
+    if name not in PIECES:
+        return tex_to_sympy(tex, symmap_of(name))
+    brk, lo, hi = PIECES[name]
+    assert lo in tex and hi in tex, f"{name}: branch missing in {tex}"
+    x, b = sp.Symbol("x", positive=True), sp.Symbol(brk, real=True)
+    sm = symmap_of(name)
+    return sp.Piecewise((tex_to_sympy(lo, sm), x < b), (tex_to_sympy(hi, sm), True))
+
+
 def check_formula(name: str, rng) -> list:
     """Typeset formula == Python callable at random admissible parameters."""
     fn = FUNCTION_MAP[name]
-    expr = tex_to_sympy(AS.ASYMPTOTICS[name].formula_tex, symmap_of(name))
+    expr = formula_expr(name)
     x = sp.Symbol("x", positive=True)
     ex = EXAMPLE.get(name) or POINTS[name][0][4]
     syms = [sp.Symbol(p, real=True) for p in fn.param_names]
@@ -567,7 +609,7 @@ def check_points(name: str) -> list:
     fn = FUNCTION_MAP[name]
     sm = symmap_of(name)
     x = sp.Symbol("x", positive=True)
-    expr = tex_to_sympy(AS.ASYMPTOTICS[name].formula_tex, sm)
+    expr = formula_expr(name)
     for pt in POINTS.get(name, []):
         kind, loc_tex, val_tex, _, ex = pt[:5]
         where = dict(pt[5]) if len(pt) > 5 else {}
@@ -981,7 +1023,7 @@ def render_json() -> str:
                 "class_forced_by_bounds": n in AS.FORCED_CLASS,
                 "family": canonical_func_name(n),
                 "formula_tex": a.formula_tex,
-                "formula_sympy": str(tex_to_sympy(a.formula_tex, sm)),
+                "formula_sympy": str(formula_expr(n)),
                 "formula_registry": fn.formula,
                 "linear_in_parameters": fn.linear_bases is not None,
                 "requires_positive_x": fn.requires_positive_x,

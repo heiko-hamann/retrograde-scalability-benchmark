@@ -357,6 +357,11 @@ DEFAULT_P0 = {
     # [C, b, K, d, L]; scale_p0 sets K, L from the peak and C from y_max
     "hill_survival":    np.array([1.0,       2.0,       5.0,    3.0,  15.0]),
     "weibull_survival": np.array([1.0,       2.0,       5.0,    3.0,  15.0]),
+    # --- symbolic regression with eqfind (29 Dec 2026) ---
+    # [A, x0, p, q]; scale_p0 places the break at the data's peak
+    "broken_power":     np.array([1.0,       10.0,      1.0,    1.0]),
+    # [y0, a, b, K, c]; scale_p0 sets y0 from the first point, K from the peak
+    "floor_double_power": np.array([0.1,     1.0,       1.5,    10.0,  2.5]),
 }
 
 # Dataset-specific p0 overrides (supersede defaults for that dataset only)
@@ -448,6 +453,9 @@ PARAM_BOUNDS = {
     "gen_planck":     ([1e-300, 0.01, 1e-300, 0.1], [INF, 15.0, INF, 20.0]),
     "hill_survival":    ([1e-300, 0.01, 1e-300, 0.1, 1e-300], [INF, 15.0, INF, 20.0, INF]),
     "weibull_survival": ([1e-300, 0.01, 1e-300, 0.1, 1e-300], [INF, 15.0, INF, 20.0, INF]),
+    # exponent boxes follow double_power; q may be negative (growth goes on)
+    "broken_power":     ([1e-300, 1e-300, -15.0, -15.0], [INF, INF, 15.0, 20.0]),
+    "floor_double_power": ([0.0, 1e-300, 0.01, 1e-300, 0.1], [INF, INF, 15.0, INF, 20.0]),
 }
 
 # ---------------------------------------------------------------------------
@@ -491,6 +499,8 @@ DE_BOUNDS = {
     "gen_planck":     [(1e-50, 1e9), (0.01, 15.0),  (1e-50, 1e9),   (0.1,  20.0)],
     "hill_survival":    [(1e-50, 1e9), (0.01, 15.0), (1e-50, 1e9), (0.1, 20.0), (1e-50, 1e9)],
     "weibull_survival": [(1e-50, 1e9), (0.01, 15.0), (1e-50, 1e9), (0.1, 20.0), (1e-50, 1e9)],
+    "broken_power":     [(1e-50, 1e9), (1e-50, 1e9), (-15.0, 15.0), (-15.0, 20.0)],
+    "floor_double_power": [(0.0, 1e9), (1e-50, 1e9), (0.01, 15.0), (1e-50, 1e9), (0.1, 20.0)],
 }
 
 # ---------------------------------------------------------------------------
@@ -551,6 +561,8 @@ DE_PARAM_ROLE = {
     "gen_planck":      {"K": "scale"},
     "hill_survival":   {"K": "scale", "L": "scale"},
     "weibull_survival": {"K": "scale", "L": "scale"},
+    "broken_power":    {"x0": "scale"},
+    "floor_double_power": {"K": "scale"},
 }
 
 

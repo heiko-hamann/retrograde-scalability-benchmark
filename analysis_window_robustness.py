@@ -109,6 +109,7 @@ CAP_TAG = {1.0: "One", 1.5: "OneHalf", 2.0: "Two", 3.0: "Three", 4.0: "Four",
            np.inf: "Full"}
 # factors whose full detail goes to the macros (the rest: medians and counts)
 CAP_DETAIL = (2.0, np.inf)
+LARGE_LOSS = 0.10    # share of peak performance, for the RobWin*LargeLossN counts
 # Forms without an interior maximum for any admissible parameters (section g).
 # "g" (mixed powers) is not here: a sqrt(x) + b x + c peaks for a > 0 > b.
 NEVER_PEAK = ("linear", "power_law", "log_linear", "amdahl", "mm", "neg_exp",
@@ -549,6 +550,12 @@ def main():
     M["RobWinJustPastCIHi"] = [jp["median_b_ci"][1], ".3f"]
     M["RobWinWellPastCILo"] = [wp["median_b_ci"][0], ".3f"]
     M["RobWinWellPastCIHi"] = [wp["median_b_ci"][1], ".3f"]
+    # counts of paired curves with a large loss: the medians of 17 curves hang
+    # on one curve, because the losses fall into two groups (29 Dec 2026)
+    M["RobLargeLossPct"] = [round(100 * LARGE_LOSS), None]
+    for s in STRATA_ORDER["window_ladder"]:
+        M[f"RobWin{stag[s]}LargeLossN"] = [
+            int((WL.regret[WL.stratum == s] > LARGE_LOSS).sum()), None]
     M["RobBootN"] = [N_BOOT, None]
     M["RobHorizonFactor"] = [HORIZON, "g"]
     ok = WL.rule_inside.notna()

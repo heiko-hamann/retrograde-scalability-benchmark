@@ -15,6 +15,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 1,gen_lamb_oseen,hamel,52230.9,79019,True,True,-0.339009
 1,gen_lamb_oseen,weibull,52230.9,842875,True,True,-0.938032
 1,gen_planck,planck,52245.2,56894.4,True,True,-0.0817165
+1,broken_power,power_law,77205.2,747682,True,True,-0.896741
+1,floor_double_power,double_power,51570.1,51570.1,True,True,-2.04578e-14
 1,richards,logistic,215554,842956,True,True,-0.744288
 1,weibull,neg_exp,842875,847598,True,True,-0.00557198
 1,electrolyte2,electrolyte,51032.6,375674,True,True,-0.864157
@@ -25,10 +27,10 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 2,hamann,gamma_peak,3.7976e+07,3.7976e+07,True,True,-8.04386e-15
 2,gamma_peak,f,3.7976e+07,3.92204e+07,True,True,-0.0317269
 2,gamma_peak,hamann,3.7976e+07,3.7976e+07,True,True,8.04386e-15
-2,gen_hamann,power_law,3.60211e+07,5.61465e+07,True,True,-0.358445
-2,gen_hamann,f,3.60211e+07,3.92204e+07,True,True,-0.0815715
-2,gen_hamann,gamma_peak,3.60211e+07,3.7976e+07,True,True,-0.0514779
-2,gen_hamann,hamann,3.60211e+07,3.7976e+07,True,True,-0.0514779
+2,gen_hamann,power_law,3.6021e+07,5.61465e+07,True,True,-0.358447
+2,gen_hamann,f,3.6021e+07,3.92204e+07,True,True,-0.0815751
+2,gen_hamann,gamma_peak,3.6021e+07,3.7976e+07,True,True,-0.0514816
+2,gen_hamann,hamann,3.6021e+07,3.7976e+07,True,True,-0.0514816
 2,gunther,amdahl,3.59563e+07,4.92201e+07,True,True,-0.269479
 2,hill,mm,4.36354e+07,4.92201e+07,True,True,-0.113463
 2,double_power,mm,3.51407e+07,4.92201e+07,True,True,-0.286049
@@ -36,7 +38,9 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 2,gen_lamb_oseen,hamel,3.48359e+07,4.05023e+07,True,True,-0.139902
 2,gen_lamb_oseen,weibull,3.48359e+07,4.26945e+07,True,True,-0.184065
 2,gen_planck,planck,3.60945e+07,3.86072e+07,True,True,-0.0650833
-2,richards,logistic,4.24265e+07,4.26042e+07,True,True,-0.00417147
+2,broken_power,power_law,3.45736e+07,5.61465e+07,True,True,-0.384225
+2,floor_double_power,double_power,3.48501e+07,3.51407e+07,True,True,-0.00827139
+2,richards,logistic,4.24265e+07,4.26042e+07,True,True,-0.00417146
 2,weibull,neg_exp,4.26945e+07,4.45845e+07,True,True,-0.042392
 2,electrolyte2,electrolyte,3.68649e+07,5.38816e+07,True,True,-0.315817
 2,quad_peak,linear,4.77913e+07,1.80822e+08,True,True,-0.7357
@@ -57,6 +61,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 4,gen_lamb_oseen,hamel,34778.1,91513.9,True,True,-0.61997
 4,gen_lamb_oseen,weibull,34778.1,152437,True,True,-0.771853
 4,gen_planck,planck,46593.2,92059.6,True,True,-0.49388
+4,broken_power,power_law,34896.6,382233,True,True,-0.908703
+4,floor_double_power,double_power,24072,24072,True,True,1.24508e-11
 4,richards,logistic,152437,152437,True,True,-1.18657e-11
 4,weibull,neg_exp,152437,275704,True,True,-0.4471
 4,electrolyte2,electrolyte,140267,156673,True,True,-0.104715
@@ -78,6 +84,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 5,gen_lamb_oseen,hamel,224.894,1027.97,True,True,-0.781227
 5,gen_lamb_oseen,weibull,224.894,796.725,True,True,-0.717727
 5,gen_planck,planck,198.496,442.002,True,True,-0.550916
+5,broken_power,power_law,1184.4,11457.1,True,True,-0.896623
+5,floor_double_power,double_power,246.913,246.913,True,True,2.04255e-11
 5,richards,logistic,680.765,1099.59,True,True,-0.380892
 5,weibull,neg_exp,796.725,4510.03,True,True,-0.823344
 5,electrolyte2,electrolyte,208.651,4801.95,True,True,-0.956549
@@ -99,6 +107,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 6,gen_lamb_oseen,hamel,0.153788,0.444126,True,True,-0.65373
 6,gen_lamb_oseen,weibull,0.153788,2.26232,True,True,-0.932022
 6,gen_planck,planck,0.0949895,0.0978704,True,True,-0.0294353
+6,broken_power,power_law,0.265591,2.74504,True,True,-0.903247
+6,floor_double_power,double_power,0.154543,0.154543,True,True,-1.07974e-12
 6,richards,logistic,1.41628,2.26098,True,True,-0.373598
 6,weibull,neg_exp,2.26232,2.33481,True,True,-0.0310442
 6,electrolyte2,electrolyte,0.143801,1.91798,True,True,-0.925025
@@ -120,6 +130,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 7,gen_lamb_oseen,hamel,41.3343,168.641,True,True,-0.754898
 7,gen_lamb_oseen,weibull,41.3343,787.658,True,True,-0.947523
 7,gen_planck,planck,40.6564,105.362,True,True,-0.614128
+7,broken_power,power_law,113.704,1669.98,True,True,-0.931913
+7,floor_double_power,double_power,41.0807,41.6936,True,True,-0.0147012
 7,richards,logistic,696.646,774.819,True,True,-0.100892
 7,weibull,neg_exp,787.658,965.471,True,True,-0.184172
 7,electrolyte2,electrolyte,46.409,121.977,True,True,-0.619525
@@ -141,6 +153,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 8,gen_lamb_oseen,hamel,1.54936e-07,2.62196e-06,True,True,-0.940908
 8,gen_lamb_oseen,weibull,1.54936e-07,3.53883e-05,False,True,-0.995622
 8,gen_planck,planck,1.04033e-08,2.39231e-08,True,True,-0.565137
+8,broken_power,power_law,1.5216e-06,2.27131e-05,True,True,-0.933008
+8,floor_double_power,double_power,1.51964e-07,1.51964e-07,True,True,1.33652e-12
 8,richards,logistic,2.70081e-06,3.53883e-05,True,True,-0.923681
 8,weibull,neg_exp,3.53883e-05,3.54032e-05,True,True,-0.000419348
 8,electrolyte2,electrolyte,1.1086e-06,2.48733e-05,True,True,-0.95543
@@ -162,6 +176,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 9,gen_lamb_oseen,hamel,10.1382,107.251,True,True,-0.905472
 9,gen_lamb_oseen,weibull,10.1382,978.68,True,True,-0.989641
 9,gen_planck,planck,14.1316,14.3301,True,True,-0.0138536
+9,broken_power,power_law,45.6811,1099.92,True,True,-0.958469
+9,floor_double_power,double_power,11.1616,11.1616,True,True,-2.6737e-14
 9,richards,logistic,424.894,978.58,True,True,-0.565806
 9,weibull,neg_exp,978.68,990.693,True,True,-0.0121256
 9,electrolyte2,electrolyte,16.6718,572.081,True,True,-0.970858
@@ -183,6 +199,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 10,gen_lamb_oseen,hamel,0.0149896,5.71234,True,True,-0.997376
 10,gen_lamb_oseen,weibull,0.0149896,0.022154,True,True,-0.323392
 10,gen_planck,planck,0.0155881,0.0267097,True,True,-0.416388
+10,broken_power,power_law,0.00626004,0.0572642,True,True,-0.890681
+10,floor_double_power,double_power,0.0003284,0.0150282,True,True,-0.978148
 10,richards,logistic,0.00505415,0.0075115,True,True,-0.327145
 10,weibull,neg_exp,0.022154,0.0845912,True,True,-0.738105
 10,electrolyte2,electrolyte,6.38287,10.7977,True,True,-0.408869
@@ -204,6 +222,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 11,gen_lamb_oseen,hamel,0.274951,1.87906,True,True,-0.853676
 11,gen_lamb_oseen,weibull,0.274951,5.96261,True,True,-0.953887
 11,gen_planck,planck,0.104575,0.104788,True,True,-0.00203781
+11,broken_power,power_law,0.57333,6.01186,True,True,-0.904633
+11,floor_double_power,double_power,0.234079,0.234079,True,True,1.08851e-13
 11,richards,logistic,2.36743,5.96829,True,True,-0.603332
 11,weibull,neg_exp,5.96261,6.20983,True,True,-0.0398114
 11,electrolyte2,electrolyte,1.64949,6.17543,True,True,-0.732894
@@ -225,6 +245,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 13,gen_lamb_oseen,hamel,0.0817047,0.572961,True,True,-0.857399
 13,gen_lamb_oseen,weibull,0.0817047,2.70229,True,True,-0.969765
 13,gen_planck,planck,0.0218825,0.0792144,True,True,-0.723756
+13,broken_power,power_law,0.245561,2.90635,True,True,-0.915509
+13,floor_double_power,double_power,0.0788396,0.0788396,True,True,-1.00511e-13
 13,richards,logistic,0.957149,2.70231,True,True,-0.645803
 13,weibull,neg_exp,2.70229,2.7466,True,True,-0.016131
 13,electrolyte2,electrolyte,0.0335132,0.350944,True,True,-0.904506
@@ -246,6 +268,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 14,gen_lamb_oseen,hamel,0.000574015,0.00851917,True,True,-0.932621
 14,gen_lamb_oseen,weibull,0.000574015,0.0525329,True,True,-0.989073
 14,gen_planck,planck,9.90522e-05,0.000504972,True,True,-0.803846
+14,broken_power,power_law,0.00287521,0.0430686,True,True,-0.933241
+14,floor_double_power,double_power,0.000585779,0.000585779,True,True,3.36257e-11
 14,richards,logistic,0.0075467,0.0525329,True,True,-0.856344
 14,weibull,neg_exp,0.0525329,0.0527967,True,True,-0.00499538
 14,electrolyte2,electrolyte,0.000222434,0.0178876,True,True,-0.987565
@@ -267,6 +291,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 15,gen_lamb_oseen,hamel,1290.02,1900.17,True,True,-0.321107
 15,gen_lamb_oseen,weibull,1290.02,57420.7,True,True,-0.977534
 15,gen_planck,planck,4732,12397.5,True,True,-0.61831
+15,broken_power,power_law,1973.01,48451,True,True,-0.959278
+15,floor_double_power,double_power,773.984,1921.3,True,True,-0.597156
 15,richards,logistic,22302.5,57420.7,True,True,-0.611595
 15,weibull,neg_exp,57420.7,58670.1,True,True,-0.0212955
 15,electrolyte2,electrolyte,4885.82,68620.8,True,True,-0.9288
@@ -277,10 +303,10 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 16,hamann,gamma_peak,0.00937479,0.00937479,True,True,3.88587e-15
 16,gamma_peak,f,0.00937479,0.098295,True,True,-0.904626
 16,gamma_peak,hamann,0.00937479,0.00937479,True,True,-3.88587e-15
-16,gen_hamann,power_law,0.000779239,0.123278,True,True,-0.993679
-16,gen_hamann,f,0.000779239,0.098295,True,True,-0.992072
-16,gen_hamann,gamma_peak,0.000779239,0.00937479,True,True,-0.916879
-16,gen_hamann,hamann,0.000779239,0.00937479,True,True,-0.916879
+16,gen_hamann,power_law,0.000779078,0.123278,True,True,-0.99368
+16,gen_hamann,f,0.000779078,0.098295,True,True,-0.992074
+16,gen_hamann,gamma_peak,0.000779078,0.00937479,True,True,-0.916897
+16,gen_hamann,hamann,0.000779078,0.00937479,True,True,-0.916897
 16,gunther,amdahl,0.000514095,0.129736,True,True,-0.996037
 16,hill,mm,0.112823,0.129736,True,True,-0.130364
 16,double_power,mm,0.000384187,0.129736,True,True,-0.997039
@@ -288,6 +314,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 16,gen_lamb_oseen,hamel,0.000552959,0.102768,True,True,-0.994619
 16,gen_lamb_oseen,weibull,0.000552959,0.111548,True,True,-0.995043
 16,gen_planck,planck,0.000819622,0.0122508,True,True,-0.933096
+16,broken_power,power_law,0.00579658,0.123278,True,True,-0.952979
+16,floor_double_power,double_power,0.000384009,0.000384187,True,True,-0.000463562
 16,richards,logistic,0.0570331,0.111522,True,True,-0.488592
 16,weibull,neg_exp,0.111548,0.113007,True,True,-0.012909
 16,electrolyte2,electrolyte,0.0376202,0.300126,True,True,-0.874652
@@ -309,6 +337,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 17,gen_lamb_oseen,hamel,181.232,5855.53,True,True,-0.969049
 17,gen_lamb_oseen,weibull,181.232,466.994,True,True,-0.611919
 17,gen_planck,planck,242.817,412.747,True,True,-0.411705
+17,broken_power,power_law,161.534,3433.59,True,True,-0.952955
+17,floor_double_power,double_power,1.46027,174.522,True,True,-0.991633
 17,richards,logistic,167.65,244.553,True,True,-0.314465
 17,weibull,neg_exp,466.994,672.355,True,True,-0.305435
 17,electrolyte2,electrolyte,1653.34,8071.9,True,True,-0.795174
@@ -330,6 +360,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 18,gen_lamb_oseen,hamel,22.0004,53.4342,True,True,-0.588272
 18,gen_lamb_oseen,weibull,22.0004,1349.05,True,True,-0.983692
 18,gen_planck,planck,5.75542,22.9041,True,True,-0.748716
+18,broken_power,power_law,95.3316,1518.38,True,True,-0.937215
+18,floor_double_power,double_power,16.7944,16.7944,True,True,5.61579e-12
 18,richards,logistic,676.29,1349.05,True,True,-0.49869
 18,weibull,neg_exp,1349.05,1453.88,True,True,-0.0721091
 18,electrolyte2,electrolyte,74.7142,319.986,True,True,-0.766508
@@ -351,6 +383,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 19,gen_lamb_oseen,hamel,0.167212,2.06666,True,True,-0.91909
 19,gen_lamb_oseen,weibull,0.167212,13.9951,True,True,-0.988052
 19,gen_planck,planck,0.0207606,0.471073,True,True,-0.955929
+19,broken_power,power_law,1.34028,19.623,True,True,-0.931699
+19,floor_double_power,double_power,0.202648,0.202648,True,True,3.58075e-11
 19,richards,logistic,12.7383,13.9746,True,True,-0.0884672
 19,weibull,neg_exp,13.9951,14.5724,True,True,-0.0396181
 19,electrolyte2,electrolyte,0.100083,0.64276,True,True,-0.844292
@@ -372,6 +406,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 20,gen_lamb_oseen,hamel,7.8358e-06,0.00115337,True,True,-0.993206
 20,gen_lamb_oseen,weibull,7.8358e-06,0.00024159,True,True,-0.967566
 20,gen_planck,planck,8.62904e-06,1.22218e-05,True,True,-0.293961
+20,broken_power,power_law,1.38022e-05,0.000402148,True,True,-0.965679
+20,floor_double_power,double_power,6.78714e-06,7.73331e-06,True,True,-0.12235
 20,richards,logistic,0.000241593,0.000241636,True,True,-0.000177811
 20,weibull,neg_exp,0.00024159,0.000249114,True,True,-0.0302046
 20,electrolyte2,electrolyte,0.000140809,0.00160381,True,True,-0.912203
@@ -393,6 +429,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 22,gen_lamb_oseen,hamel,1.93071e+07,6.47699e+07,True,True,-0.701913
 22,gen_lamb_oseen,weibull,1.93071e+07,1.65025e+08,True,True,-0.883005
 22,gen_planck,planck,7.56903e+06,2.02931e+07,True,True,-0.627015
+22,broken_power,power_law,3.82341e+07,3.27672e+08,True,True,-0.883316
+22,floor_double_power,double_power,1.57639e+07,1.57639e+07,True,True,9.26197e-12
 22,richards,logistic,1.64783e+08,1.64882e+08,True,True,-0.000598799
 22,weibull,neg_exp,1.65025e+08,1.70594e+08,True,True,-0.0326468
 22,electrolyte2,electrolyte,7.98493e+07,3.58313e+08,True,True,-0.777152
@@ -414,6 +452,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 23,gen_lamb_oseen,hamel,4.06122e-07,8.48528e-07,True,True,-0.521381
 23,gen_lamb_oseen,weibull,4.06122e-07,9.88443e-06,True,True,-0.958913
 23,gen_planck,planck,3.69617e-07,3.70561e-07,True,True,-0.00254583
+23,broken_power,power_law,1.46113e-06,1.76979e-05,True,True,-0.91744
+23,floor_double_power,double_power,4.35541e-07,4.35541e-07,True,True,9.01165e-13
 23,richards,logistic,9.8748e-06,9.89244e-06,True,True,-0.00178321
 23,weibull,neg_exp,9.88443e-06,1.08339e-05,True,True,-0.0876408
 23,electrolyte2,electrolyte,4.94446e-07,2.94552e-06,True,True,-0.832137
@@ -435,6 +475,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 24,gen_lamb_oseen,hamel,646.73,723.007,True,True,-0.1055
 24,gen_lamb_oseen,weibull,646.73,1052.58,True,True,-0.385577
 24,gen_planck,planck,659.997,696.408,True,True,-0.0522836
+24,broken_power,power_law,622.874,1160.39,True,True,-0.463218
+24,floor_double_power,double_power,615.329,642.671,True,True,-0.0425445
 24,richards,logistic,948.35,1041.25,True,True,-0.0892202
 24,weibull,neg_exp,1052.58,1052.77,True,True,-0.000180246
 24,electrolyte2,electrolyte,684.798,717.897,True,True,-0.0461064
@@ -456,6 +498,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 25,gen_lamb_oseen,hamel,2.68612,59.298,True,True,-0.954701
 25,gen_lamb_oseen,weibull,2.68612,112.545,True,True,-0.976133
 25,gen_planck,planck,2.61291,22.2972,True,True,-0.882814
+25,broken_power,power_law,6.8675,120.526,True,True,-0.943021
+25,floor_double_power,double_power,2.8866,2.8866,True,True,6.45365e-12
 25,richards,logistic,39.62,112.701,True,True,-0.648451
 25,weibull,neg_exp,112.545,116.073,True,True,-0.0303981
 25,electrolyte2,electrolyte,9.24777,21.4424,True,True,-0.568716
@@ -477,6 +521,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 26,gen_lamb_oseen,hamel,3.35613e-05,0.000817865,True,True,-0.958965
 26,gen_lamb_oseen,weibull,3.35613e-05,0.000156034,True,True,-0.784911
 26,gen_planck,planck,2.43297e-05,4.46508e-05,True,True,-0.45511
+26,broken_power,power_law,7.5126e-05,0.000411199,True,True,-0.8173
+26,floor_double_power,double_power,3.34042e-05,3.34042e-05,True,True,-7.1872e-13
 26,richards,logistic,0.000156234,0.000157547,True,True,-0.00833723
 26,weibull,neg_exp,0.000156034,0.000162366,True,True,-0.038994
 26,electrolyte2,electrolyte,0.000733633,0.00319284,True,True,-0.770225
@@ -498,6 +544,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 27,gen_lamb_oseen,hamel,34.4538,260.106,True,True,-0.86754
 27,gen_lamb_oseen,weibull,34.4538,596.743,True,True,-0.942264
 27,gen_planck,planck,70.5823,75.6202,True,True,-0.066621
+27,broken_power,power_law,13.662,647.155,True,True,-0.978889
+27,floor_double_power,double_power,7.94596,40.2799,True,True,-0.802731
 27,richards,logistic,333.838,597.462,True,True,-0.441239
 27,weibull,neg_exp,596.743,617.885,True,True,-0.0342173
 27,electrolyte2,electrolyte,200.11,204.45,True,True,-0.0212267
@@ -519,6 +567,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 28,gen_lamb_oseen,hamel,0.0614537,3.22329,True,True,-0.980934
 28,gen_lamb_oseen,weibull,0.0614537,0.0893661,True,True,-0.312338
 28,gen_planck,planck,0.0622739,0.0624169,True,True,-0.00229112
+28,broken_power,power_law,0.048957,0.132034,True,True,-0.629208
+28,floor_double_power,double_power,0.000951993,0.0607614,True,True,-0.984332
 28,richards,logistic,0.0260383,0.040549,True,True,-0.357854
 28,weibull,neg_exp,0.0893661,0.239755,True,True,-0.627261
 28,electrolyte2,electrolyte,2.53245,6.10651,True,True,-0.585286
@@ -540,6 +590,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 29,gen_lamb_oseen,hamel,3405.63,622437,True,True,-0.994529
 29,gen_lamb_oseen,weibull,3405.63,1.63919e+06,False,True,-0.997922
 29,gen_planck,planck,17877,21424.8,True,True,-0.165592
+29,broken_power,power_law,8243.99,575975,True,True,-0.985687
+29,floor_double_power,double_power,898.201,6014.62,True,True,-0.850664
 29,richards,logistic,43316.7,1.63919e+06,True,True,-0.973574
 29,weibull,neg_exp,1.63919e+06,1.63919e+06,True,True,1.4204e-16
 29,electrolyte2,electrolyte,164653,884108,True,True,-0.813763
@@ -561,6 +613,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 30,gen_lamb_oseen,hamel,1.80287,6.3743,True,True,-0.717166
 30,gen_lamb_oseen,weibull,1.80287,178.201,True,True,-0.989883
 30,gen_planck,planck,12.8684,31.6402,True,True,-0.59329
+30,broken_power,power_law,0.0638346,107.459,True,True,-0.999406
+30,floor_double_power,double_power,1.75318,3.50221,True,True,-0.499409
 30,richards,logistic,38.4524,178.201,True,True,-0.784219
 30,weibull,neg_exp,178.201,178.593,True,True,-0.00219608
 30,electrolyte2,electrolyte,45.4255,207.273,True,True,-0.780842
@@ -582,6 +636,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 31,gen_lamb_oseen,hamel,0.0596459,26.4837,True,True,-0.997748
 31,gen_lamb_oseen,weibull,0.0596459,1.65877,True,True,-0.964042
 31,gen_planck,planck,0.343035,1.90053,True,True,-0.819505
+31,broken_power,power_law,0.358826,11.0599,True,True,-0.967556
+31,floor_double_power,double_power,0.0127208,0.0127208,True,True,9.60036e-14
 31,richards,logistic,1.63739,1.65897,True,True,-0.0130105
 31,weibull,neg_exp,1.65877,1.98475,True,True,-0.164239
 31,electrolyte2,electrolyte,3.79879,33.1628,True,True,-0.88545
@@ -603,6 +659,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 32,gen_lamb_oseen,hamel,3.20618e+12,2.46719e+15,True,True,-0.9987
 32,gen_lamb_oseen,weibull,3.20618e+12,3.63602e+12,True,True,-0.118216
 32,gen_planck,planck,2.91881e+13,1.89245e+14,True,True,-0.845765
+32,broken_power,power_law,1.99313e+13,5.08559e+14,True,True,-0.960808
+32,floor_double_power,double_power,3.57415e+11,3.57415e+11,True,True,-6.31843e-15
 32,richards,logistic,5.51456e+13,7.96615e+13,True,True,-0.30775
 32,weibull,neg_exp,3.63602e+12,4.69608e+13,True,True,-0.922573
 32,electrolyte2,electrolyte,1.2811e+15,3.06842e+15,True,True,-0.582488
@@ -624,6 +682,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 33,gen_lamb_oseen,hamel,0.391784,4.18433,True,True,-0.906369
 33,gen_lamb_oseen,weibull,0.391784,51.8025,True,True,-0.992437
 33,gen_planck,planck,0.00516699,0.0478331,True,True,-0.891979
+33,broken_power,power_law,4.25016,78.0666,True,True,-0.945557
+33,floor_double_power,double_power,0.381215,0.381215,True,True,1.15037e-14
 33,richards,logistic,51.837,51.841,True,True,-7.61851e-05
 33,weibull,neg_exp,51.8025,53.9256,True,True,-0.0393697
 33,electrolyte2,electrolyte,1.27189,9.19071,True,True,-0.861611
@@ -634,10 +694,10 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 40,hamann,gamma_peak,0.0165074,0.0165074,True,True,4.62387e-15
 40,gamma_peak,f,0.0165074,0.081451,True,True,-0.797334
 40,gamma_peak,hamann,0.0165074,0.0165074,True,True,-4.62387e-15
-40,gen_hamann,power_law,0.0121492,0.0274482,True,True,-0.557377
-40,gen_hamann,f,0.0121492,0.081451,True,True,-0.85084
-40,gen_hamann,gamma_peak,0.0121492,0.0165074,True,True,-0.264013
-40,gen_hamann,hamann,0.0121492,0.0165074,True,True,-0.264013
+40,gen_hamann,power_law,0.0121366,0.0274482,True,True,-0.557838
+40,gen_hamann,f,0.0121366,0.081451,True,True,-0.850995
+40,gen_hamann,gamma_peak,0.0121366,0.0165074,True,True,-0.264778
+40,gen_hamann,hamann,0.0121366,0.0165074,True,True,-0.264778
 40,gunther,amdahl,0.00988259,0.0102304,True,True,-0.0339982
 40,hill,mm,0.00994764,0.0102304,True,True,-0.0276399
 40,double_power,mm,0.00230235,0.0102304,True,True,-0.77495
@@ -645,6 +705,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 40,gen_lamb_oseen,hamel,0.00227867,0.172974,True,True,-0.986827
 40,gen_lamb_oseen,weibull,0.00227867,0.012763,True,True,-0.821464
 40,gen_planck,planck,0.0124482,0.0168507,True,True,-0.261262
+40,broken_power,power_law,0.00227706,0.0274482,True,True,-0.917042
+40,floor_double_power,double_power,0.00178643,0.00230235,True,True,-0.224086
 40,richards,logistic,0.0211318,0.0251908,True,True,-0.161131
 40,weibull,neg_exp,0.012763,0.0200022,True,True,-0.361919
 40,electrolyte2,electrolyte,0.0096751,0.11175,True,True,-0.913422
@@ -666,6 +728,8 @@ dataset_id,complex,simple,sse_complex,sse_simple,embeddable,nested_ok,excess_rel
 41,gen_lamb_oseen,hamel,0.171562,0.76407,True,True,-0.775463
 41,gen_lamb_oseen,weibull,0.171562,1.15942,True,True,-0.852027
 41,gen_planck,planck,0.0908829,0.0916056,True,True,-0.00788971
+41,broken_power,power_law,0.508205,3.69622,True,True,-0.862507
+41,floor_double_power,double_power,0.169736,0.169736,True,True,6.67922e-11
 41,richards,logistic,1.17106,1.17166,True,True,-0.000508588
 41,weibull,neg_exp,1.15942,2.2348,True,True,-0.4812
 41,electrolyte2,electrolyte,0.255867,0.876366,True,True,-0.708037

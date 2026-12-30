@@ -1,8 +1,8 @@
 {
  "source_md5": {
-  "aicc_full_table.csv": "c403bb05645076e33ab6ff76c071050e",
-  "fit_classes.csv": "570df8c61aab35bd41b01378676ab93c",
-  "best_ever_params.json": "cb7023734d4905a74533bf2de04ddefa"
+  "aicc_full_table.csv": "9202aaec71f0df177999e2a5d96a0dc9",
+  "fit_classes.csv": "b489f5381a5c17bb4ebb712b0750260b",
+  "best_ever_params.json": "2ea4c03e06d947752df1b14a46b8c28b"
  },
  "thresholds": {
   "gap_tight": 0.02,
@@ -11,16 +11,16 @@
   "daicc_weak": 10.0
  },
  "n_curves": 32,
- "n_families": 30,
- "top_form": "hill_survival",
- "top_form_near_best": 29,
+ "n_families": 32,
+ "top_form": "weibull_survival",
+ "top_form_near_best": 27,
  "forms": {
   "double_power": {
    "k": 4,
-   "near_best": 24,
+   "near_best": 22,
    "close": 29,
-   "cs4": 9,
-   "daicc10": 14,
+   "cs4": 7,
+   "daicc10": 11,
    "wins": 2,
    "median_tail_nrmse": 0.111489,
    "realised_classes": {
@@ -32,10 +32,10 @@
   },
   "gen_hamann": {
    "k": 4,
-   "near_best": 24,
+   "near_best": 22,
    "close": 26,
-   "cs4": 4,
-   "daicc10": 13,
+   "cs4": 3,
+   "daicc10": 11,
    "wins": 1,
    "median_tail_nrmse": 0.102046,
    "realised_classes": {
@@ -49,7 +49,7 @@
    "near_best": 13,
    "close": 19,
    "cs4": 4,
-   "daicc10": 8,
+   "daicc10": 7,
    "wins": 2,
    "median_tail_nrmse": 0.113137,
    "realised_classes": {
@@ -60,10 +60,10 @@
   },
   "gunther": {
    "k": 3,
-   "near_best": 9,
+   "near_best": 6,
    "close": 18,
-   "cs4": 2,
-   "daicc10": 6,
+   "cs4": 1,
+   "daicc10": 5,
    "wins": 0,
    "median_tail_nrmse": 0.146751,
    "realised_classes": {
@@ -75,11 +75,11 @@
   },
   "gen_lamb_oseen": {
    "k": 4,
-   "near_best": 23,
+   "near_best": 21,
    "close": 29,
-   "cs4": 10,
-   "daicc10": 14,
-   "wins": 7,
+   "cs4": 5,
+   "daicc10": 10,
+   "wins": 1,
    "median_tail_nrmse": 0.115565,
    "realised_classes": {
     "A": 2,
@@ -90,10 +90,10 @@
   },
   "gen_planck": {
    "k": 4,
-   "near_best": 22,
+   "near_best": 21,
    "close": 26,
    "cs4": 5,
-   "daicc10": 14,
+   "daicc10": 12,
    "wins": 0,
    "median_tail_nrmse": 0.0968998,
    "realised_classes": {
@@ -104,8 +104,8 @@
   },
   "hill_survival": {
    "k": 5,
-   "near_best": 29,
-   "close": 30,
+   "near_best": 25,
+   "close": 29,
    "cs4": 9,
    "daicc10": 16,
    "wins": 6,
@@ -118,10 +118,10 @@
   },
   "weibull_survival": {
    "k": 5,
-   "near_best": 29,
-   "close": 30,
-   "cs4": 9,
-   "daicc10": 20,
+   "near_best": 27,
+   "close": 29,
+   "cs4": 8,
+   "daicc10": 17,
    "wins": 5,
    "median_tail_nrmse": 0.102522,
    "realised_classes": {
@@ -129,39 +129,57 @@
    },
    "modal_class": "D",
    "modal_class_n": 32
+  },
+  "broken_power": {
+   "k": 4,
+   "near_best": 11,
+   "close": 20,
+   "cs4": 4,
+   "daicc10": 5,
+   "wins": 4,
+   "median_tail_nrmse": 0.150621,
+   "realised_classes": {
+    "A": 3,
+    "C": 29
+   },
+   "modal_class": "C",
+   "modal_class_n": 29
+  },
+  "floor_double_power": {
+   "k": 5,
+   "near_best": 26,
+   "close": 31,
+   "cs4": 8,
+   "daicc10": 12,
+   "wins": 6,
+   "median_tail_nrmse": 0.0943772,
+   "realised_classes": {
+    "A": 1,
+    "B": 31
+   },
+   "modal_class": "B",
+   "modal_class_n": 31
   }
  },
- "survival_pair_near_best": 29,
+ "survival_pair_near_best": 27,
  "broad_pair": [
   "double_power",
   "gen_hamann"
  ],
- "broad_pair_near_best": 29,
+ "broad_pair_near_best": 27,
  "best_pair": [
-  "richards",
+  "floor_double_power",
   "weibull_survival"
  ],
- "best_pair_near_best": 31,
- "min_cover_size": 3,
+ "best_pair_near_best": 32,
+ "min_cover_size": 2,
  "min_cover_sets": [
   [
-   "double_power",
-   "hill_survival",
-   "richards"
+   "floor_double_power",
+   "hill_survival"
   ],
   [
-   "double_power",
-   "richards",
-   "weibull_survival"
-  ],
-  [
-   "gen_lamb_oseen",
-   "hill_survival",
-   "richards"
-  ],
-  [
-   "gen_lamb_oseen",
-   "richards",
+   "floor_double_power",
    "weibull_survival"
   ]
  ],
@@ -171,12 +189,12 @@
   25
  ],
  "broadA_misses_close_nonretro": 2,
- "best_other_tail_family": "gen_planck",
- "best_other_tail_nrmse": 0.0968998,
+ "best_other_tail_family": "floor_double_power",
+ "best_other_tail_nrmse": 0.0943772,
  "disagreement": {
-  "n_both": 19,
+  "n_both": 17,
   "median_1.5x": 0.07239203245756762,
-  "median_2x": 0.062397677488222815,
+  "median_2x": 0.06218752223540041,
   "median_5x": 0.013191490674708786,
   "max_1.5x": 0.15335833800474005,
   "max_2x": 0.2974966021720676,

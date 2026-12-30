@@ -1,5 +1,5 @@
 # Number macros of paper/nums.tex, nums_local.tex and nums_susceptibility.tex
-# that the manuscript uses.  Made on 21 Dec 2026 from paper/main.tex and
+# that the manuscript uses.  Made on 30 Dec 2026 from paper/main.tex and
 # paper/tables/*.tex (all \\name tokens outside comments that are defined in one
 # of the three files).  build_release.py writes their current values to
 # reference/paper_numbers.csv.
@@ -10,10 +10,14 @@ CSMaxRivals
 CSUnique
 CSUniqueFour
 ClassByFit
+CovBPWins
 CovBothN
 CovDPCSFour
 CovDPNear
 CovDPWins
+CovFDPCSFour
+CovFDPNear
+CovFDPWins
 CovGHCSFour
 CovGHNear
 CovGLOCSFour
@@ -29,6 +33,8 @@ CovMinCover
 CovPairNear
 CovUSLCSFour
 CovUSLNear
+CovWSCSFour
+CovWSNear
 CovWSWins
 DigiMarkerHi
 DigiMarkerLo
@@ -65,7 +71,9 @@ LocCapFactors
 LocCorpusDigitized
 LocCutsPct
 LocDETrigger
+LocEqWinChanged
 LocFormsDerived
+LocFormsEq
 LocFormsLit
 LocFormsMaxK
 LocFormsSR
@@ -74,6 +82,7 @@ LocIWBeforeBeats
 LocIWBeforeN
 LocIWPastBeats
 LocIWPastN
+LocLargeLossMin
 LocLibCurvesBetter
 LocLibCurvesTie
 LocLibCurvesWorse
@@ -83,6 +92,8 @@ LocMinTest
 LocMinTrain
 LocNaschFullNmax
 LocNestedPairs
+LocNewPreChanged
+LocNewWinChanged
 LocOldLibTail
 LocPeakBeyondDouble
 LocPeakFactors
@@ -97,6 +108,8 @@ LocSRMaxK
 LocSRSeeds
 LocSRSim
 LocSRSize
+LocSmallLossMax
+LocSmallLossN
 LocStablePct
 LogspaceChangedFam
 LogspaceTotal
@@ -135,6 +148,7 @@ RepPreFittedBetter
 RepPreN
 RepPreObs
 RepPreObsBetter
+RobLargeLossPct
 RobPBeforeBCN
 RobPBeforeCapFourBC
 RobPBeforeCapFourFit
@@ -175,12 +189,13 @@ RobWinBeforeCapTwoFit
 RobWinBeforeCapTwoInside
 RobWinBeforeCapTwoSignP
 RobWinBeforeInsideN
+RobWinBeforeLargeLossN
 RobWinBeforeN
 RobWinBeforeObs
 RobWinJustPastBCN
 RobWinJustPastCapTwoFit
+RobWinJustPastLargeLossN
 RobWinJustPastN
-RobWinRuleN
 SemDomainP
 SemShapeP
 ShapeN
@@ -198,6 +213,7 @@ SuscHalfMedRatio
 SuscHalfN
 SuscHalfSplit
 SuscLaterMedRatio
+SuscModelWins
 SuscOneVarWins
 SuscOptHi
 SuscOptLo

@@ -72,6 +72,8 @@ USL = "gunther"              # Gunther's Universal Scalability Law
 # the four forms from heterogeneous interference (revision 2026-12)
 GLO, GPL = "gen_lamb_oseen", "gen_planck"
 HSURV, WSURV = "hill_survival", "weibull_survival"
+# the two forms suggested by EqFind (29 Dec 2026)
+BROKEN, FLOORDP = "broken_power", "floor_double_power"
 
 
 def md5(path):
@@ -227,7 +229,8 @@ def main():
         n_families=int(g.family.nunique()),
         top_form=str(top.family), top_form_near_best=int(top.n_near_best),
         forms={f: form(f) for f in (BROAD_A, BROAD_B, HAMANN2013, USL,
-                                    GLO, GPL, HSURV, WSURV) if f in F.index},
+                                    GLO, GPL, HSURV, WSURV,
+                                    BROKEN, FLOORDP) if f in F.index},
         survival_pair_near_best=(int(((G[HSURV] <= GAP_TIGHT)
                                       | (G[WSURV] <= GAP_TIGHT)).sum())
                                  if HSURV in G and WSURV in G else None),

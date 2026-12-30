@@ -1,10 +1,12 @@
 dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,horizon_10x_rel_change,in_corpus_v2
 1,amdahl,True,109.092,B,B,,,flat,4.36235e-05,True
+1,broken_power,True,109.092,C,C,,,falling,-0.383026,True
 1,double_gompertz,True,109.092,D,D,,,falling,-0.22729,True
 1,double_power,True,109.092,C,C,,,falling,-0.358671,True
 1,electrolyte,True,109.092,F,F-,,,negative,-153.156,True
 1,electrolyte2,True,109.092,F,F+,c5<0: diverges upward,,explosive,732.07,True
 1,f,True,109.092,D,D,,,falling,-0.323408,True
+1,floor_double_power,True,109.092,B,B,,,falling,-0.358671,True
 1,g,True,109.092,A,F-,b8<0,,negative,-29.3838,True
 1,gamma_peak,True,109.092,D,D,,,falling,-0.321902,True
 1,gen_hamann,True,109.092,D,D,,,falling,-0.332256,True
@@ -28,18 +30,20 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 1,power_law,True,109.092,A,C,b<0,,falling,-0.203347,True
 1,quad_peak,True,109.092,F,F-,,,negative,-181.952,True
 1,richards,True,109.092,B,D,k<0 (decays to 0),,falling,-0.33616,True
-1,sqrt_affine,True,109.092,A,X,c<0: undefined beyond N=5.142e+04,,negative,-182.799,True
+1,sqrt_affine,True,109.092,A,X,c<0: undefined beyond N=5.318e+04,,negative,-182.774,True
 1,weibull,True,109.092,B,B,,,flat,0,True
 1,weibull_survival,True,109.092,D,D,,,falling,-0.338749,True
-2,amdahl,True,85.3511,B,B,,,rising,0.0177255,True
+2,amdahl,True,85.3511,B,B,,,rising,0.0177256,True
+2,broken_power,True,85.3511,C,C,,,falling,-0.270464,True
 2,double_gompertz,True,85.3511,D,D,,,falling,-0.410531,True
 2,double_power,True,85.3511,C,C,,,falling,-0.334461,True
 2,electrolyte,True,85.3511,F,F-,,,negative,-104.411,True
 2,electrolyte2,True,85.3511,F,F+,c5<0: diverges upward,,explosive,492.412,True
 2,f,True,85.3511,D,D,,,falling,-0.320887,True
+2,floor_double_power,True,85.3511,B,B,,,falling,-0.262614,True
 2,g,True,85.3511,A,F-,b8<0,,negative,-16.3526,True
 2,gamma_peak,True,85.3511,D,D,,,falling,-0.374175,True
-2,gen_hamann,True,85.3511,D,D,,,falling,-0.423059,True
+2,gen_hamann,True,85.3511,D,D,,,falling,-0.423061,True
 2,gen_lamb_oseen,True,85.3511,C,C,,,falling,-0.282631,True
 2,gen_planck,True,85.3511,D,D,,,falling,-0.421872,True
 2,gompertz,True,85.3511,B,B,,,flat,1.42186e-12,True
@@ -60,18 +64,20 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 2,power_law,True,85.3511,A,A,,,rising,0.165437,True
 2,quad_peak,True,85.3511,F,F-,,,negative,-143.588,True
 2,richards,True,85.3511,B,B,,,flat,0,True
-2,sqrt_affine,True,85.3511,A,X,c<0: undefined beyond N=3.347e+04,,negative,-144.428,True
+2,sqrt_affine,True,85.3511,A,X,c<0: undefined beyond N=3.4e+04,,negative,-144.413,True
 2,weibull,True,85.3511,B,B,,,flat,0,True
 2,weibull_survival,True,85.3511,D,D,,,falling,-0.314692,True
 3,amdahl,True,5,B,B,,,rising,1.23139,False
+3,broken_power,True,5,C,C,,,falling,-0.428057,False
 3,double_gompertz,True,5,D,D,,,flat,-1.80453e-15,False
 3,double_power,True,5,C,C,,,falling,-0.538798,False
 3,electrolyte,True,5,F,F-,,,negative,-15.1665,False
 3,electrolyte2,True,5,F,F-,,,negative,-715.847,False
 3,f,True,5,D,D,,,nonmono,-0.937596,False
+3,floor_double_power,False,5,B,B,non-finite params,,,,False
 3,g,True,5,A,F-,b8<0,,negative,-26.2537,False
 3,gamma_peak,True,5,D,D,,,falling,-0.829626,False
-3,gen_hamann,True,5,D,D,,,falling,-0.839455,False
+3,gen_hamann,True,5,D,D,,,falling,-0.839522,False
 3,gen_lamb_oseen,True,5,C,C,,,falling,-0.440387,False
 3,gen_planck,True,5,D,D,,,falling,-0.838889,False
 3,gompertz,True,5,B,B,,,flat,0,False
@@ -92,15 +98,17 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 3,power_law,True,5,A,A,,,rising,5.69187,False
 3,quad_peak,True,5,F,F-,,,negative,-259.628,False
 3,richards,True,5,B,B,,,flat,0,False
-3,sqrt_affine,True,5,A,X,c<0: undefined beyond N=211.1,,negative,-276.888,False
+3,sqrt_affine,True,5,A,X,c<0: undefined beyond N=211.4,,negative,-276.855,False
 3,weibull,True,5,B,B,,,flat,0,False
 3,weibull_survival,False,5,D,D,non-finite params,,,,False
 4,amdahl,True,10,B,B,,,rising,0.0481972,True
+4,broken_power,True,10,C,C,,,falling,-0.406255,True
 4,double_gompertz,True,10,D,D,,,falling,-0.492466,True
 4,double_power,True,10,C,C,,,falling,-0.443337,True
 4,electrolyte,True,10,F,F-,,,negative,-107.133,True
 4,electrolyte2,True,10,F,F+,c5<0: diverges upward,,negative,118.691,True
 4,f,True,10,D,D,,,falling,-0.524387,True
+4,floor_double_power,True,10,B,B,,,falling,-0.443337,True
 4,g,True,10,A,F-,b8<0,,negative,-34.6807,True
 4,gamma_peak,True,10,D,D,,,falling,-0.410626,True
 4,gen_hamann,True,10,D,D,,,falling,-0.451262,True
@@ -124,15 +132,17 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 4,power_law,True,10,A,A,,,rising,0.211871,True
 4,quad_peak,True,10,F,F-,,,negative,-245.904,True
 4,richards,True,10,B,B,,,flat,0,True
-4,sqrt_affine,True,10,A,X,c<0: undefined beyond N=5733,,negative,-246.888,True
+4,sqrt_affine,True,10,A,X,c<0: undefined beyond N=5734,,negative,-246.883,True
 4,weibull,True,10,B,B,,,flat,0,True
 4,weibull_survival,True,10,D,D,,,falling,-0.508439,True
 5,amdahl,True,30,B,B,,,rising,1.2799,True
+5,broken_power,True,30,C,A,q<0: grows as N^0.272,,rising,1.06449,True
 5,double_gompertz,True,30,D,D,dormant: |b| < 1e-9 (near-constant over the window; the limit is still 0),,flat,0,True
 5,double_power,True,30,C,C,,,falling,-1.17991,True
 5,electrolyte,True,30,F,F-,,,negative,-17.9928,True
 5,electrolyte2,True,30,F,F-,,,negative,-175.107,True
 5,f,True,30,D,D,,,nonmono,-1.18538,True
+5,floor_double_power,True,30,B,B,,,falling,-1.17991,True
 5,g,True,30,A,F-,b8<0,,negative,-2.20643,True
 5,gamma_peak,True,30,D,D,,,nonmono,-1.22449,True
 5,gen_hamann,True,30,D,D,,,falling,-1.20294,True
@@ -160,11 +170,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 5,weibull,True,30,B,B,,,rising,0.088504,True
 5,weibull_survival,True,30,D,D,,,falling,-1.19023,True
 6,amdahl,True,0.049034,B,B,,,flat,0.00274927,True
+6,broken_power,True,0.049034,C,C,,,falling,-0.121265,True
 6,double_gompertz,True,0.049034,D,D,,,flat,-2.01643e-19,True
 6,double_power,True,0.049034,C,C,,,falling,-0.104902,True
 6,electrolyte,True,0.049034,F,F-,,,negative,-167.071,True
 6,electrolyte2,True,0.049034,F,F+,c5<0: diverges upward,,explosive,1027.77,True
 6,f,True,0.049034,D,D,,,falling,-0.0883044,True
+6,floor_double_power,True,0.049034,B,B,,,falling,-0.104902,True
 6,g,True,0.049034,A,F-,b8<0,,negative,-30.3591,True
 6,gamma_peak,True,0.049034,D,D,,,falling,-0.0967183,True
 6,gen_hamann,True,0.049034,D,D,,,falling,-0.0646551,True
@@ -188,15 +200,17 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 6,power_law,True,0.049034,A,C,b<0,,flat,-0.00710762,True
 6,quad_peak,True,0.049034,F,F-,,,negative,-231.716,True
 6,richards,True,0.049034,B,D,k<0 (decays to 0),,falling,-0.0681117,True
-6,sqrt_affine,True,0.049034,A,X,c<0: undefined beyond N=31.96,,negative,-232.508,True
+6,sqrt_affine,True,0.049034,A,X,c<0: undefined beyond N=31.96,,negative,-232.502,True
 6,weibull,True,0.049034,B,B,,,flat,0,True
-6,weibull_survival,True,0.049034,D,D,,,falling,-0.0242322,True
+6,weibull_survival,True,0.049034,D,D,,,falling,-0.0242321,True
 7,amdahl,True,8,B,B,,,rising,0.176668,True
+7,broken_power,True,8,C,C,,,falling,-0.935255,True
 7,double_gompertz,True,8,D,D,dormant: |b| < 1e-9 (near-constant over the window; the limit is still 0),,falling,-1.02017,True
 7,double_power,True,8,C,C,,,falling,-1.04758,True
 7,electrolyte,True,8,F,F-,,,negative,-131.762,True
 7,electrolyte2,True,8,F,F-,,,negative,-353.046,True
 7,f,True,8,D,D,,,falling,-1.22266,True
+7,floor_double_power,True,8,B,B,,,falling,-0.924307,True
 7,g,True,8,A,F-,b8<0,,negative,-37.5268,True
 7,gamma_peak,True,8,D,D,,,falling,-1.11872,True
 7,gen_hamann,True,8,D,D,,,falling,-1.0314,True
@@ -220,15 +234,17 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 7,power_law,True,8,A,A,,,rising,1.05339,True
 7,quad_peak,True,8,F,F-,,,negative,-356.053,True
 7,richards,True,8,B,B,,,flat,8.27294e-12,True
-7,sqrt_affine,True,8,A,X,c<0: undefined beyond N=625.1,,negative,-367.766,True
+7,sqrt_affine,True,8,A,X,c<0: undefined beyond N=626.7,,negative,-367.735,True
 7,weibull,True,8,B,B,,,flat,3.88989e-06,True
 7,weibull_survival,True,8,D,D,,,falling,-1.0314,True
 8,amdahl,True,19.75,B,B,,,flat,1.51613e-16,True
+8,broken_power,True,19.75,C,C,,,falling,-0.343445,True
 8,double_gompertz,True,19.75,D,D,,,falling,-0.165398,True
 8,double_power,True,19.75,C,C,,,falling,-0.302516,True
 8,electrolyte,True,19.75,F,F-,,,negative,-180.553,True
 8,electrolyte2,True,19.75,F,F+,c5<0: diverges upward,,explosive,1010.31,True
 8,f,True,19.75,D,D,,,falling,-0.23704,True
+8,floor_double_power,True,19.75,B,B,,,falling,-0.302516,True
 8,g,True,19.75,A,F-,b8<0,,negative,-26.7675,True
 8,gamma_peak,True,19.75,D,D,,,falling,-0.281119,True
 8,gen_hamann,True,19.75,D,D,,,falling,-0.271224,True
@@ -256,11 +272,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 8,weibull,True,19.75,B,B,,,flat,0,True
 8,weibull_survival,True,19.75,D,D,,,falling,-0.264793,True
 9,amdahl,True,29,B,B,,,flat,0.00912587,True
+9,broken_power,True,29,C,C,,,falling,-0.615123,True
 9,double_gompertz,True,29,D,D,,,falling,-0.473097,True
 9,double_power,True,29,C,C,,,falling,-0.600766,True
 9,electrolyte,True,29,F,F-,,,negative,-210.985,True
 9,electrolyte2,True,29,F,F+,c5<0: diverges upward,,explosive,787.583,True
 9,f,True,29,D,D,,,falling,-0.57065,True
+9,floor_double_power,True,29,B,B,,,falling,-0.600766,True
 9,g,True,29,A,F-,b8<0,,negative,-37.5642,True
 9,gamma_peak,True,29,D,D,,,falling,-0.60898,True
 9,gen_hamann,True,29,D,D,,,falling,-0.574198,True
@@ -278,32 +296,34 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 9,log_linear,True,29,A,F-,a<0,,falling,-0.167822,True
 9,logistic,True,29,B,B,,,flat,0,True
 9,lognormal_peak,True,29,E,E,,,falling,-0.719127,True
-9,mm,True,29,B,B,,,flat,0.00912573,True
+9,mm,True,29,B,B,,,flat,0.00912592,True
 9,neg_exp,True,29,B,B,,,flat,2.78574e-11,True
 9,planck,True,29,D,D,,,falling,-0.581161,True
 9,power_law,True,29,A,C,b<0,,falling,-0.113779,True
 9,quad_peak,True,29,F,F-,,,negative,-286.084,True
-9,richards,True,29,B,D,k<0 (decays to 0),,falling,-0.579799,True
-9,sqrt_affine,True,29,A,X,c<0: undefined beyond N=1.871e+04,,negative,-287.09,True
+9,richards,True,29,B,D,k<0 (decays to 0),,falling,-0.579801,True
+9,sqrt_affine,True,29,A,X,c<0: undefined beyond N=2.043e+04,,negative,-287.001,True
 9,weibull,True,29,B,B,,,flat,0,True
-9,weibull_survival,True,29,D,D,,,falling,-0.574198,True
+9,weibull_survival,True,29,D,D,,,falling,-0.574199,True
 10,amdahl,True,1,B,B,,,flat,0.00189608,True
+10,broken_power,True,1,C,C,,,falling,-0.149757,True
 10,double_gompertz,True,1,D,D,dormant: |b| < 1e-9 (near-constant over the window; the limit is still 0),,flat,0,True
 10,double_power,True,1,C,C,,,falling,-0.912564,True
 10,electrolyte,True,1,F,F-,,,negative,-1006.27,True
 10,electrolyte2,True,1,F,F+,c5<0: diverges upward,,explosive,10254.6,True
-10,f,True,1,D,D,,,flat,-1.25255e-05,True
+10,f,True,1,D,D,,,flat,-1.25251e-05,True
+10,floor_double_power,True,1,B,B,,,falling,-0.142849,True
 10,g,True,1,A,F-,b8<0,,negative,-19.1741,True
 10,gamma_peak,True,1,D,D,,,falling,-3.80763,True
 10,gen_hamann,True,1,D,D,,,falling,-1.11316,True
 10,gen_lamb_oseen,True,1,C,C,,,falling,-0.705883,True
-10,gen_planck,True,1,D,D,,,falling,-1.09059,True
+10,gen_planck,True,1,D,D,,,falling,-1.09068,True
 10,gompertz,True,1,B,B,,,flat,0,True
 10,gumbel,True,1,D,D,,,falling,-4.3258,True
 10,gunther,True,1,C,C,,,falling,-0.440681,True
 10,hamann,True,1,D,D,,,falling,-3.80763,True
 10,hamel,True,1,C,C,,,falling,-0.420821,True
-10,hayes,True,1,C,C,,,falling,-0.588802,True
+10,hayes,True,1,C,C,,,falling,-0.588805,True
 10,hill,True,1,B,B,,,rising,0.0196301,True
 10,hill_survival,True,1,D,D,,,falling,-0.974025,True
 10,linear,True,1,A,A,,,explosive,70.1339,True
@@ -317,14 +337,16 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 10,quad_peak,True,1,F,F-,,,negative,-148.202,True
 10,richards,True,1,B,B,,,flat,0,True
 10,sqrt_affine,True,1,A,X,c<0: undefined beyond N=1.002,,undefined,,True
-10,weibull,True,1,B,B,,,flat,0.000138333,True
+10,weibull,True,1,B,B,,,flat,0.000138337,True
 10,weibull_survival,True,1,D,D,,,falling,-0.758117,True
 11,amdahl,True,100,B,B,,,flat,0.00102998,True
+11,broken_power,True,100,C,C,,,falling,-0.0219621,True
 11,double_gompertz,True,100,D,D,,,flat,0,True
 11,double_power,True,100,C,C,,,flat,-0.00794532,True
 11,electrolyte,True,100,F,F-,,,negative,-122.59,True
 11,electrolyte2,True,100,F,F+,c5<0: diverges upward,,explosive,1414.22,True
 11,f,True,100,D,D,,,flat,-0.00895361,True
+11,floor_double_power,True,100,B,B,,,flat,-0.00794533,True
 11,g,True,100,A,F-,b8<0,,negative,-20.9895,True
 11,gamma_peak,True,100,D,D,,,flat,-1.19072e-05,True
 11,gen_hamann,True,100,D,D,,,flat,-1.23804e-06,True
@@ -352,11 +374,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 11,weibull,True,100,B,B,,,flat,0,True
 11,weibull_survival,True,100,D,D,,,flat,-1.25771e-87,True
 12,amdahl,True,109.092,B,B,,,flat,4.36145e-05,False
+12,broken_power,True,109.092,C,C,,,falling,-0.383026,False
 12,double_gompertz,True,109.092,D,D,,,falling,-0.22729,False
 12,double_power,True,109.092,C,C,,,falling,-0.358671,False
 12,electrolyte,True,109.092,F,F-,,,negative,-153.156,False
 12,electrolyte2,True,109.092,F,F+,c5<0: diverges upward,,explosive,732.07,False
 12,f,True,109.092,D,D,,,falling,-0.323408,False
+12,floor_double_power,True,109.092,B,B,,,falling,-0.358671,False
 12,g,True,109.092,A,F-,b8<0,,negative,-29.3838,False
 12,gamma_peak,True,109.092,D,D,,,falling,-0.321902,False
 12,gen_hamann,True,109.092,D,D,,,falling,-0.332256,False
@@ -380,15 +404,17 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 12,power_law,True,109.092,A,C,b<0,,falling,-0.203347,False
 12,quad_peak,True,109.092,F,F-,,,negative,-181.952,False
 12,richards,True,109.092,B,D,k<0 (decays to 0),,falling,-0.33616,False
-12,sqrt_affine,True,109.092,A,X,c<0: undefined beyond N=7.03e+04,,negative,-182.569,False
+12,sqrt_affine,True,109.092,A,X,c<0: undefined beyond N=7.258e+04,,negative,-182.55,False
 12,weibull,True,109.092,B,B,,,flat,0,False
-12,weibull_survival,True,109.092,D,D,,,falling,-0.354792,False
+12,weibull_survival,True,109.092,D,D,,,falling,-0.354789,False
 13,amdahl,True,99.52,B,B,,,flat,0.00611501,True
+13,broken_power,True,99.52,C,C,,,falling,-0.162195,True
 13,double_gompertz,True,99.52,D,D,,,flat,-4.89519e-25,True
 13,double_power,True,99.52,C,C,,,falling,-0.123886,True
 13,electrolyte,True,99.52,F,F-,,,negative,-164.544,True
 13,electrolyte2,True,99.52,F,F+,c5<0: diverges upward,,negative,358.154,True
 13,f,True,99.52,D,D,,,falling,-0.225318,True
+13,floor_double_power,True,99.52,B,B,,,falling,-0.123886,True
 13,g,True,99.52,A,F-,b8<0,,negative,-37.3169,True
 13,gamma_peak,True,99.52,D,D,,,falling,-0.156777,True
 13,gen_hamann,True,99.52,D,D,,,falling,-0.07736,True
@@ -416,11 +442,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 13,weibull,True,99.52,B,B,,,flat,0,True
 13,weibull_survival,True,99.52,D,D,,,falling,-0.0471469,True
 14,amdahl,True,40,B,B,,,flat,-9.57643e-17,True
-14,double_gompertz,True,40,D,D,,,flat,-8.04491e-06,True
+14,broken_power,True,40,C,C,,,falling,-0.169074,True
+14,double_gompertz,True,40,D,D,,,flat,-8.04455e-06,True
 14,double_power,True,40,C,C,,,falling,-0.12896,True
 14,electrolyte,True,40,F,F-,,,negative,-163.652,True
 14,electrolyte2,True,40,F,F+,c5<0: diverges upward,,explosive,712.863,True
 14,f,True,40,D,D,,,falling,-0.180435,True
+14,floor_double_power,True,40,B,B,,,falling,-0.12896,True
 14,g,True,40,A,F-,b8<0,,negative,-33.5349,True
 14,gamma_peak,True,40,D,D,,,falling,-0.141115,True
 14,gen_hamann,True,40,D,D,,,falling,-0.0839106,True
@@ -448,11 +476,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 14,weibull,True,40,B,B,,,flat,0,True
 14,weibull_survival,True,40,D,D,,,falling,-0.0722648,True
 15,amdahl,True,100,B,B,,,flat,-1.8407e-16,True
+15,broken_power,True,100,C,C,,,falling,-0.394253,True
 15,double_gompertz,True,100,D,D,,,falling,-0.387421,True
 15,double_power,True,100,C,C,,,falling,-0.388712,True
 15,electrolyte,True,100,F,F-,,,negative,-162.823,True
 15,electrolyte2,True,100,F,F+,c5<0: diverges upward,,explosive,1399.74,True
 15,f,True,100,D,D,,,falling,-0.241979,True
+15,floor_double_power,True,100,B,B,,,falling,-0.125192,True
 15,g,True,100,A,F-,b8<0,,negative,-22.9308,True
 15,gamma_peak,True,100,D,D,,,falling,-0.282839,True
 15,gen_hamann,True,100,D,D,,,falling,-0.354875,True
@@ -476,18 +506,20 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 15,power_law,True,100,A,C,b<0,,falling,-0.249896,True
 15,quad_peak,True,100,F,F-,,,negative,-59.1288,True
 15,richards,True,100,B,D,k<0 (decays to 0),,falling,-0.374793,True
-15,sqrt_affine,True,100,A,X,c<0: undefined beyond N=4.741e+04,,negative,-59.3218,True
+15,sqrt_affine,True,100,A,X,c<0: undefined beyond N=4.743e+04,,negative,-59.3201,True
 15,weibull,True,100,B,B,,,flat,0,True
 15,weibull_survival,True,100,D,D,,,falling,-0.402435,True
 16,amdahl,True,44,B,B,,,flat,0.00492912,True
+16,broken_power,True,44,C,C,,,falling,-0.588821,True
 16,double_gompertz,True,44,D,D,,,falling,-0.849718,True
 16,double_power,True,44,C,C,,,falling,-0.750867,True
 16,electrolyte,True,44,F,F-,,,negative,-205.375,True
 16,electrolyte2,True,44,F,F+,c5<0: diverges upward,,explosive,1345.34,True
 16,f,True,44,D,D,,,falling,-0.641539,True
+16,floor_double_power,True,44,B,B,,,falling,-0.744673,True
 16,g,True,44,A,F-,b8<0,,negative,-23.5404,True
 16,gamma_peak,True,44,D,D,,,falling,-0.852345,True
-16,gen_hamann,True,44,D,D,,,falling,-0.879836,True
+16,gen_hamann,True,44,D,D,,,falling,-0.879705,True
 16,gen_lamb_oseen,True,44,C,C,,,falling,-0.661015,True
 16,gen_planck,True,44,D,D,,,falling,-0.885117,True
 16,gompertz,True,44,B,B,,,flat,0,True
@@ -502,7 +534,7 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 16,log_linear,True,44,A,F-,a<0,,falling,-0.202468,True
 16,logistic,True,44,B,B,,,flat,0,True
 16,lognormal_peak,True,44,E,E,,,falling,-0.873659,True
-16,mm,True,44,B,B,,,flat,0.00492922,True
+16,mm,True,44,B,B,,,flat,0.00492913,True
 16,neg_exp,True,44,B,B,,,flat,0,True
 16,planck,True,44,D,D,,,falling,-0.840952,True
 16,power_law,True,44,A,C,b<0,,falling,-0.142986,True
@@ -512,11 +544,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 16,weibull,True,44,B,B,,,flat,0,True
 16,weibull_survival,True,44,D,D,,,falling,-0.872498,True
 17,amdahl,True,5000,B,B,,,rising,0.0195777,True
+17,broken_power,True,5000,C,C,,,falling,-0.16127,True
 17,double_gompertz,True,5000,D,D,dormant: |b| < 1e-9 (near-constant over the window; the limit is still 0),,flat,-8.17721e-17,True
 17,double_power,True,5000,C,C,,,falling,-0.600737,True
 17,electrolyte,True,5000,F,F-,,,negative,-184.52,True
 17,electrolyte2,True,5000,F,F+,c5<0: diverges upward,,explosive,1575.73,True
 17,f,True,5000,D,D,,,falling,-0.648485,True
+17,floor_double_power,True,5000,B,B,,,falling,-0.331564,True
 17,g,True,5000,A,F-,b8<0,,negative,-17.8232,True
 17,gamma_peak,True,5000,D,D,,,falling,-0.928711,True
 17,gen_hamann,True,5000,D,D,,,falling,-0.909573,True
@@ -544,11 +578,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 17,weibull,True,5000,B,B,,,flat,2.93192e-06,True
 17,weibull_survival,True,5000,D,D,,,falling,-0.490049,True
 18,amdahl,True,50,B,B,,,flat,0.00550986,True
+18,broken_power,True,50,C,C,,,falling,-0.730582,True
 18,double_gompertz,True,50,D,D,,,falling,-0.63419,True
 18,double_power,True,50,C,C,,,falling,-0.746243,True
 18,electrolyte,True,50,F,F-,,,negative,-202.825,True
 18,electrolyte2,True,50,F,F+,c5<0: diverges upward,,negative,343.424,True
 18,f,True,50,D,D,,,falling,-0.782818,True
+18,floor_double_power,True,50,B,B,,,falling,-0.746243,True
 18,g,True,50,A,F-,b8<0,,negative,-49.5649,True
 18,gamma_peak,True,50,D,D,,,falling,-0.702093,True
 18,gen_hamann,True,50,D,D,,,falling,-0.732516,True
@@ -572,15 +608,17 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 18,power_law,True,50,A,C,b<0,,falling,-0.188014,True
 18,quad_peak,True,50,F,F-,,,negative,-335.965,True
 18,richards,True,50,B,D,k<0 (decays to 0),,falling,-0.70815,True
-18,sqrt_affine,True,50,A,X,c<0: undefined beyond N=2.4e+04,,negative,-337.562,True
+18,sqrt_affine,True,50,A,X,c<0: undefined beyond N=2.601e+04,,negative,-337.444,True
 18,weibull,True,50,B,B,,,flat,0,True
 18,weibull_survival,True,50,D,D,,,falling,-0.699512,True
 19,amdahl,True,0.140726,B,B,,,rising,0.0367091,True
+19,broken_power,True,0.140726,C,C,,,falling,-0.594844,True
 19,double_gompertz,True,0.140726,D,D,,,falling,-0.39837,True
 19,double_power,True,0.140726,C,C,,,falling,-0.519582,True
 19,electrolyte,True,0.140726,F,F-,,,negative,-179.667,True
 19,electrolyte2,True,0.140726,F,F+,c5<0: diverges upward,,negative,50.3526,True
 19,f,True,0.140726,D,D,,,falling,-0.666061,True
+19,floor_double_power,True,0.140726,B,B,,,falling,-0.519581,True
 19,g,True,0.140726,A,F-,b8<0,,negative,-42.3962,True
 19,gamma_peak,True,0.140726,D,D,,,falling,-0.591511,True
 19,gen_hamann,True,0.140726,D,D,,,falling,-0.482433,True
@@ -596,23 +634,25 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 19,hill_survival,True,0.140726,D,D,,,falling,-0.468543,True
 19,linear,True,0.140726,A,A,,,explosive,12.2102,True
 19,log_linear,True,0.140726,A,A,,,rising,0.192704,True
-19,logistic,True,0.140726,B,B,,,flat,6.90511e-11,True
+19,logistic,True,0.140726,B,B,,,flat,6.90859e-11,True
 19,lognormal_peak,True,0.140726,E,E,,,falling,-0.687859,True
 19,mm,True,0.140726,B,B,,,rising,0.0367093,True
-19,neg_exp,True,0.140726,B,B,,,flat,5.04921e-06,True
+19,neg_exp,True,0.140726,B,B,,,flat,5.04898e-06,True
 19,planck,True,0.140726,D,D,,,falling,-0.567162,True
 19,power_law,True,0.140726,A,A,,,rising,0.17494,True
 19,quad_peak,True,0.140726,F,F-,,,negative,-379.212,True
 19,richards,True,0.140726,B,D,k<0 (decays to 0),,falling,-0.471433,True
-19,sqrt_affine,True,0.140726,A,X,c<0: undefined beyond N=79.31,,negative,-380.791,True
+19,sqrt_affine,True,0.140726,A,X,c<0: undefined beyond N=80.47,,negative,-380.766,True
 19,weibull,True,0.140726,B,B,,,flat,0,True
 19,weibull_survival,True,0.140726,D,D,,,falling,-0.466609,True
 20,amdahl,True,10,B,B,,,rising,0.0460795,True
+20,broken_power,True,10,C,C,,,falling,-1.61159,True
 20,double_gompertz,True,10,D,D,,,falling,-3.15124,True
 20,double_power,True,10,C,C,,,falling,-2.74178,True
 20,electrolyte,True,10,F,F-,,,negative,-422.493,True
 20,electrolyte2,True,10,F,F+,c5<0: diverges upward,,explosive,1953.04,True
 20,f,True,10,D,D,,,falling,-2.72654,True
+20,floor_double_power,True,10,B,B,,,falling,-1.36693,True
 20,g,True,10,A,F-,b8<0,,negative,-43.7206,True
 20,gamma_peak,True,10,D,D,,,falling,-3.14474,True
 20,gen_hamann,True,10,D,D,,,falling,-3.14375,True
@@ -625,7 +665,7 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 20,hamel,True,10,C,C,,,falling,-2.35852,True
 20,hayes,True,10,C,C,,,falling,-2.50623,True
 20,hill,True,10,B,B,,,flat,1.79071e-08,True
-20,hill_survival,True,10,D,D,,,falling,-3.14344,True
+20,hill_survival,True,10,D,D,,,falling,-3.14345,True
 20,linear,True,10,A,A,,,explosive,45.4855,True
 20,log_linear,True,10,A,A,,,rising,0.145396,True
 20,logistic,True,10,B,B,,,flat,0,True
@@ -640,11 +680,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 20,weibull,True,10,B,B,,,flat,0,True
 20,weibull_survival,True,10,D,D,,,falling,-3.14178,True
 21,amdahl,True,13,B,B,,,flat,-1.61524e-16,False
-21,double_gompertz,True,13,D,D,,,falling,-0.27006,False
+21,broken_power,True,13,C,A,q<0: grows as N^0.873,,rising,4.36275,False
+21,double_gompertz,True,13,D,D,,,falling,-0.270163,False
 21,double_power,True,13,C,C,,,falling,-0.318311,False
 21,electrolyte,True,13,F,F-,,,negative,-116.55,False
 21,electrolyte2,True,13,F,F+,c5<0: diverges upward,,explosive,1675.41,False
 21,f,True,13,D,D,,,falling,-0.0772278,False
+21,floor_double_power,True,13,B,B,,,flat,-0.00737303,False
 21,g,True,13,A,A,,,explosive,26.6292,False
 21,gamma_peak,True,13,D,D,,,falling,-0.270812,False
 21,gen_hamann,True,13,D,D,dormant: |c| x_max^d < 1e-9 (exponential term inert over the window; the limit is still 0),,falling,-0.339505,False
@@ -661,22 +703,24 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 21,linear,True,13,A,A,,,explosive,10.4791,False
 21,log_linear,True,13,A,F-,a<0,,negative,-1.24087,False
 21,logistic,True,13,B,B,,,flat,0,False
-21,lognormal_peak,True,13,E,E,,,falling,-0.340237,False
+21,lognormal_peak,True,13,E,E,,,falling,-0.340231,False
 21,mm,True,13,B,B,,,flat,0,False
 21,neg_exp,True,13,B,B,,,flat,0,False
 21,planck,True,13,D,D,,,falling,-0.339519,False
 21,power_law,True,13,A,C,b<0,,falling,-0.339505,False
 21,quad_peak,True,13,F,F+,c>0: diverges upward,,explosive,281.243,False
 21,richards,True,13,B,D,k<0 (decays to 0),,falling,-0.270812,False
-21,sqrt_affine,True,13,A,A,,,nonmono,3.57887,False
+21,sqrt_affine,True,13,A,A,,,nonmono,3.57885,False
 21,weibull,True,13,B,B,,,flat,0,False
 21,weibull_survival,True,13,D,D,,,falling,-0.329581,False
 22,amdahl,True,1200,B,B,,,flat,0.00575365,True
+22,broken_power,True,1200,C,C,,,falling,-0.273341,True
 22,double_gompertz,True,1200,D,D,,,falling,-0.132739,True
 22,double_power,True,1200,C,C,,,falling,-0.28538,True
 22,electrolyte,True,1200,F,F-,,,negative,-182.679,True
 22,electrolyte2,True,1200,F,F+,c5<0: diverges upward,,explosive,1256.76,True
 22,f,True,1200,D,D,,,falling,-0.0674327,True
+22,floor_double_power,True,1200,B,B,,,falling,-0.28538,True
 22,g,True,1200,A,F-,b8<0,,negative,-29.061,True
 22,gamma_peak,True,1200,D,D,,,falling,-0.175855,True
 22,gen_hamann,True,1200,D,D,,,falling,-0.257713,True
@@ -694,27 +738,29 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 22,log_linear,True,1200,A,A,,,rising,0.187797,True
 22,logistic,True,1200,B,B,,,flat,0,True
 22,lognormal_peak,True,1200,E,E,,,falling,-0.312267,True
-22,mm,True,1200,B,B,,,flat,0.00575364,True
+22,mm,True,1200,B,B,,,flat,0.00575365,True
 22,neg_exp,True,1200,B,B,,,flat,0,True
 22,planck,True,1200,D,D,,,falling,-0.150909,True
 22,power_law,True,1200,A,A,,,rising,0.201457,True
 22,quad_peak,True,1200,F,F-,,,negative,-278.27,True
 22,richards,True,1200,B,B,,,flat,0,True
-22,sqrt_affine,True,1200,A,X,c<0: undefined beyond N=7.77e+05,,negative,-279.248,True
+22,sqrt_affine,True,1200,A,X,c<0: undefined beyond N=7.778e+05,,negative,-279.247,True
 22,weibull,True,1200,B,B,,,flat,0,True
 22,weibull_survival,True,1200,D,D,,,falling,-0.164433,True
 23,amdahl,True,80,B,B,,,rising,0.0474443,True
+23,broken_power,True,80,C,C,,,falling,-0.744254,True
 23,double_gompertz,True,80,D,D,,,falling,-0.765152,True
 23,double_power,True,80,C,C,,,falling,-0.810887,True
 23,electrolyte,True,80,F,F-,,,negative,-169.047,True
 23,electrolyte2,True,80,F,F+,c5<0: diverges upward,,explosive,251.213,True
 23,f,True,80,D,D,,,falling,-0.839746,True
+23,floor_double_power,True,80,B,B,,,falling,-0.810887,True
 23,g,True,80,A,F-,b8<0,,negative,-35.921,True
 23,gamma_peak,True,80,D,D,,,falling,-0.817806,True
 23,gen_hamann,True,80,D,D,,,falling,-0.801568,True
 23,gen_lamb_oseen,True,80,C,C,,,falling,-0.789229,True
 23,gen_planck,True,80,D,D,,,falling,-0.800764,True
-23,gompertz,True,80,B,B,,,flat,4.98739e-09,True
+23,gompertz,True,80,B,B,,,flat,4.98778e-09,True
 23,gumbel,True,80,D,D,,,falling,-0.747991,True
 23,gunther,True,80,C,C,,,falling,-0.812199,True
 23,hamann,True,80,D,D,,,falling,-0.817806,True
@@ -726,7 +772,7 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 23,log_linear,True,80,A,A,,,rising,0.260776,True
 23,logistic,True,80,B,B,,,flat,1.56829e-10,True
 23,lognormal_peak,True,80,E,E,,,falling,-0.894548,True
-23,mm,True,80,B,B,,,rising,0.0474443,True
+23,mm,True,80,B,B,,,rising,0.0474441,True
 23,neg_exp,True,80,B,B,,,flat,1.21849e-05,True
 23,planck,True,80,D,D,,,falling,-0.797501,True
 23,power_law,True,80,A,A,,,rising,0.255115,True
@@ -736,11 +782,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 23,weibull,True,80,B,B,,,flat,0,True
 23,weibull_survival,True,80,D,D,,,falling,-0.798162,True
 24,amdahl,True,34,B,B,,,rising,0.0204579,True
+24,broken_power,True,34,C,C,,,falling,-0.383301,True
 24,double_gompertz,True,34,D,D,,,falling,-0.210836,True
 24,double_power,True,34,C,C,,,falling,-0.305561,True
 24,electrolyte,True,34,F,F-,,,negative,-116.084,True
 24,electrolyte2,True,34,F,F+,c5<0: diverges upward,,negative,75.6642,True
 24,f,True,34,D,D,,,falling,-0.441335,True
+24,floor_double_power,True,34,B,B,,,falling,-0.0467511,True
 24,g,True,34,A,F-,b8<0,,negative,-22.8205,True
 24,gamma_peak,True,34,D,D,,,falling,-0.40527,True
 24,gen_hamann,True,34,D,D,,,falling,-0.268278,True
@@ -753,7 +801,7 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 24,hamel,True,34,C,C,,,falling,-0.426156,True
 24,hayes,True,34,C,C,,,falling,-0.477206,True
 24,hill,True,34,B,B,,,flat,0.00234865,True
-24,hill_survival,True,34,D,D,,,falling,-0.268289,True
+24,hill_survival,True,34,D,D,,,falling,-0.26827,True
 24,linear,True,34,A,A,,,explosive,10.9499,True
 24,log_linear,True,34,A,A,,,rising,0.0961406,True
 24,logistic,True,34,B,B,,,flat,1.22399e-06,True
@@ -768,11 +816,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 24,weibull,True,34,B,B,,,flat,1.89516e-06,True
 24,weibull_survival,True,34,D,D,,,falling,-0.268286,True
 25,amdahl,True,88,B,B,,,flat,0.00983021,True
+25,broken_power,True,88,C,C,,,falling,-0.119804,True
 25,double_gompertz,True,88,D,D,,,flat,-8.12071e-47,True
 25,double_power,True,88,C,C,,,falling,-0.0641373,True
 25,electrolyte,True,88,F,F-,,,negative,-137.604,True
 25,electrolyte2,True,88,F,F-,,,negative,-616.624,True
 25,f,True,88,D,D,,,falling,-0.432421,True
+25,floor_double_power,True,88,B,B,,,falling,-0.0641374,True
 25,g,True,88,A,F-,b8<0,,negative,-55.313,True
 25,gamma_peak,True,88,D,D,,,falling,-0.241743,True
 25,gen_hamann,True,88,D,D,,,falling,-0.047547,True
@@ -790,21 +840,23 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 25,log_linear,True,88,A,F-,a<0,,falling,-0.170057,True
 25,logistic,True,88,B,B,,,flat,1.82253e-09,True
 25,lognormal_peak,True,88,E,E,,,falling,-0.302255,True
-25,mm,True,88,B,B,,,flat,0.00982981,True
+25,mm,True,88,B,B,,,flat,0.00983012,True
 25,neg_exp,True,88,B,B,,,flat,3.12783e-05,True
 25,planck,True,88,D,D,,,falling,-0.23731,True
 25,power_law,True,88,A,C,b<0,,falling,-0.103704,True
 25,quad_peak,True,88,F,F-,,,negative,-439.266,True
 25,richards,True,88,B,D,k<0 (decays to 0),,falling,-0.0481631,True
-25,sqrt_affine,True,88,A,X,c<0: undefined beyond N=1.353e+04,,negative,-446.184,True
+25,sqrt_affine,True,88,A,X,c<0: undefined beyond N=1.633e+04,,negative,-444.963,True
 25,weibull,True,88,B,B,,,flat,0,True
 25,weibull_survival,True,88,D,D,,,falling,-0.0114315,True
 26,amdahl,True,300,B,B,,,rising,0.0101745,True
+26,broken_power,True,300,C,C,,,falling,-0.560739,True
 26,double_gompertz,True,300,D,D,,,falling,-0.750673,True
 26,double_power,True,300,C,C,,,falling,-0.684304,True
 26,electrolyte,True,300,F,F-,,,negative,-346.18,True
 26,electrolyte2,True,300,F,F+,c5<0: diverges upward,,explosive,2489.25,True
 26,f,True,300,D,D,,,falling,-0.0825993,True
+26,floor_double_power,True,300,B,B,,,falling,-0.684304,True
 26,g,True,300,A,F-,b8<0,,negative,-28.7783,True
 26,gamma_peak,True,300,D,D,,,falling,-0.681716,True
 26,gen_hamann,True,300,D,D,,,falling,-0.79545,True
@@ -832,11 +884,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 26,weibull,True,300,B,B,,,flat,0,True
 26,weibull_survival,True,300,D,D,,,falling,-0.720071,True
 27,amdahl,True,37,B,B,,,flat,0.0088504,True
+27,broken_power,True,37,C,C,,,falling,-0.164589,True
 27,double_gompertz,True,37,D,D,,,falling,-0.0497268,True
 27,double_power,True,37,C,C,,,falling,-0.121956,True
 27,electrolyte,True,37,F,F-,,,negative,-136.651,True
 27,electrolyte2,True,37,F,F+,c5<0: diverges upward,,negative,-15.2199,True
 27,f,True,37,D,D,,,falling,-0.339808,True
+27,floor_double_power,True,37,B,B,,,flat,-0.00394005,True
 27,g,True,37,A,F-,b8<0,,negative,-44.4936,True
 27,gamma_peak,True,37,D,D,,,falling,-0.137145,True
 27,gen_hamann,True,37,D,D,,,falling,-0.0846289,True
@@ -860,15 +914,17 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 27,power_law,True,37,A,C,b<0,,falling,-0.100299,True
 27,quad_peak,True,37,F,F-,,,negative,-324.501,True
 27,richards,True,37,B,D,k<0 (decays to 0),,falling,-0.153048,True
-27,sqrt_affine,True,37,A,X,c<0: undefined beyond N=2.351e+04,,negative,-325.666,True
+27,sqrt_affine,True,37,A,X,c<0: undefined beyond N=2.352e+04,,negative,-325.664,True
 27,weibull,True,37,B,B,,,flat,0,True
 27,weibull_survival,True,37,D,D,,,falling,-0.146662,True
 28,amdahl,True,19.5444,B,B,,,flat,0.00480079,True
+28,broken_power,True,19.5444,C,C,,,falling,-0.291771,True
 28,double_gompertz,True,19.5444,D,D,dormant: |b| < 1e-9 (near-constant over the window; the limit is still 0),,flat,0,True
 28,double_power,True,19.5444,C,C,,,falling,-2.10598,True
 28,electrolyte,True,19.5444,F,F-,,,negative,-703.724,True
 28,electrolyte2,True,19.5444,F,F+,c5<0: diverges upward,,explosive,5570.94,True
-28,f,True,19.5444,D,D,,,falling,-0.321282,True
+28,f,True,19.5444,D,D,,,falling,-0.321287,True
+28,floor_double_power,True,19.5444,B,B,,,falling,-0.211413,True
 28,g,True,19.5444,A,F-,b8<0,,negative,-25.9911,True
 28,gamma_peak,True,19.5444,D,D,,,falling,-2.78476,True
 28,gen_hamann,True,19.5444,D,D,,,falling,-2.75432,True
@@ -881,7 +937,7 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 28,hamel,True,19.5444,C,C,,,falling,-0.730213,True
 28,hayes,True,19.5444,C,C,,,falling,-0.940534,True
 28,hill,True,19.5444,B,B,,,rising,0.108635,True
-28,hill_survival,True,19.5444,D,D,,,falling,-2.75422,True
+28,hill_survival,True,19.5444,D,D,,,falling,-2.75424,True
 28,linear,True,19.5444,A,A,,,explosive,54.7013,True
 28,log_linear,True,19.5444,A,A,,,rising,0.473196,True
 28,logistic,True,19.5444,B,B,,,flat,1.86003e-14,True
@@ -893,14 +949,16 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 28,quad_peak,True,19.5444,F,F-,,,negative,-295.429,True
 28,richards,True,19.5444,B,B,,,flat,0,True
 28,sqrt_affine,True,19.5444,A,X,c<0: undefined beyond N=1.092e+05,,negative,-295.549,True
-28,weibull,True,19.5444,B,B,,,rising,0.0152947,True
-28,weibull_survival,True,19.5444,D,D,,,falling,-2.75433,True
+28,weibull,True,19.5444,B,B,,,rising,0.0152944,True
+28,weibull_survival,True,19.5444,D,D,,,falling,-2.75431,True
 29,amdahl,True,10.0073,B,B,,,flat,0,True
+29,broken_power,True,10.0073,C,C,,,falling,-0.0171793,True
 29,double_gompertz,True,10.0073,D,D,,,flat,0,True
 29,double_power,True,10.0073,C,C,,,flat,-0.00442745,True
 29,electrolyte,True,10.0073,F,F-,,,negative,-111.942,True
 29,electrolyte2,True,10.0073,F,F+,c5<0: diverges upward,,explosive,1135.13,True
 29,f,True,10.0073,D,D,,,falling,-0.0382229,True
+29,floor_double_power,True,10.0073,B,B,,,flat,-0.00138403,True
 29,g,True,10.0073,A,A,,,negative,5.05219,True
 29,gamma_peak,True,10.0073,D,D,,,flat,-0.00039121,True
 29,gen_hamann,True,10.0073,D,D,,,flat,-3.71165e-06,True
@@ -911,7 +969,7 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 29,gunther,True,10.0073,C,C,,,falling,-0.0752571,True
 29,hamann,True,10.0073,D,D,,,flat,-0.000391209,True
 29,hamel,True,10.0073,C,C,,,falling,-0.190688,True
-29,hayes,True,10.0073,C,C,pole at x=0.5089 below the window (far-side branch fitted),0.508865,falling,-0.176667,True
+29,hayes,True,10.0073,C,C,pole at x=0.5089 below the window (far-side branch fitted),0.508853,falling,-0.176668,True
 29,hill,True,10.0073,B,B,,,flat,5.32215e-17,True
 29,hill_survival,True,10.0073,D,D,,,flat,-0.00336624,True
 29,linear,True,10.0073,A,A,,,rising,2.92651,True
@@ -924,15 +982,17 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 29,power_law,True,10.0073,A,C,b<0,,falling,-0.135925,True
 29,quad_peak,True,10.0073,F,F+,c>0: diverges upward,,explosive,155.861,True
 29,richards,True,10.0073,B,D,k<0 (decays to 0),,flat,-0.00237926,True
-29,sqrt_affine,True,10.0073,A,A,,,explosive,154.783,True
+29,sqrt_affine,True,10.0073,A,A,,,explosive,154.801,True
 29,weibull,True,10.0073,B,B,,,flat,0,True
 29,weibull_survival,True,10.0073,D,D,,,flat,-0.00698539,True
 30,amdahl,True,60,B,B,,,flat,0,True
+30,broken_power,True,60,C,C,,,falling,-0.156932,True
 30,double_gompertz,True,60,D,D,,,falling,-0.105184,True
 30,double_power,True,60,C,C,,,falling,-0.145293,True
 30,electrolyte,True,60,F,F-,,,negative,-95.788,True
 30,electrolyte2,True,60,F,F+,c5<0: diverges upward,,explosive,1025.02,True
 30,f,True,60,D,D,,,falling,-0.0365256,True
+30,floor_double_power,True,60,B,B,,,falling,-0.0574857,True
 30,g,True,60,A,F-,b8<0,,negative,-6.97107,True
 30,gamma_peak,True,60,D,D,,,falling,-0.0652882,True
 30,gen_hamann,True,60,D,D,,,falling,-0.104047,True
@@ -960,11 +1020,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 30,weibull,True,60,B,B,,,flat,0,True
 30,weibull_survival,True,60,D,D,,,falling,-0.15343,True
 31,amdahl,True,250,B,B,,,rising,0.0438577,True
+31,broken_power,True,250,C,C,,,falling,-0.300631,True
 31,double_gompertz,True,250,D,D,,,falling,-1.64459,True
 31,double_power,True,250,C,C,,,falling,-0.667257,True
 31,electrolyte,True,250,F,F-,,,negative,-208.047,True
 31,electrolyte2,True,250,F,F+,c5<0: diverges upward,,explosive,1203,True
 31,f,True,250,D,D,,,falling,-1.33201,True
+31,floor_double_power,True,250,B,B,,,falling,-0.667257,True
 31,g,True,250,A,F-,b8<0,,negative,-22.9065,True
 31,gamma_peak,True,250,D,D,,,falling,-1.56954,True
 31,gen_hamann,True,250,D,D,,,falling,-1.2972,True
@@ -992,11 +1054,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 31,weibull,True,250,B,B,,,flat,0,True
 31,weibull_survival,True,250,D,D,,,falling,-1.6471,True
 32,amdahl,True,1.76922e+06,B,B,,,flat,0.00662664,True
+32,broken_power,True,1.76922e+06,C,A,q<0: grows as N^0.0397,,rising,0.106546,True
 32,double_gompertz,True,1.76922e+06,D,D,dormant: |b| < 1e-9 (near-constant over the window; the limit is still 0),,flat,-3.31452e-14,True
 32,double_power,True,1.76922e+06,C,C,,,falling,-0.0749862,True
 32,electrolyte,True,1.76922e+06,F,F-,,,negative,-159.578,True
 32,electrolyte2,True,1.76922e+06,F,F+,c5<0: diverges upward,,explosive,1717.87,True
 32,f,True,1.76922e+06,D,D,,,falling,-0.566879,True
+32,floor_double_power,True,1.76922e+06,B,B,,,falling,-0.0749862,True
 32,g,True,1.76922e+06,A,F-,b8<0,,negative,-16.0623,True
 32,gamma_peak,True,1.76922e+06,D,D,,,falling,-0.976155,True
 32,gen_hamann,True,1.76922e+06,D,D,,,falling,-0.51046,True
@@ -1007,7 +1071,7 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 32,gunther,True,1.76922e+06,C,C,,,falling,-0.289895,True
 32,hamann,True,1.76922e+06,D,D,,,falling,-0.976155,True
 32,hamel,True,1.76922e+06,C,C,,,falling,-0.34365,True
-32,hayes,True,1.76922e+06,C,C,,,falling,-0.414016,True
+32,hayes,True,1.76922e+06,C,C,,,falling,-0.41402,True
 32,hill,True,1.76922e+06,B,B,,,flat,0.00724044,True
 32,hill_survival,True,1.76922e+06,D,D,,,falling,-0.222093,True
 32,linear,True,1.76922e+06,A,A,,,explosive,14.3717,True
@@ -1020,15 +1084,17 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 32,power_law,True,1.76922e+06,A,A,,,rising,0.672224,True
 32,quad_peak,True,1.76922e+06,F,F-,,,negative,-212.741,True
 32,richards,True,1.76922e+06,B,B,,,flat,0,True
-32,sqrt_affine,True,1.76922e+06,A,X,c<0: undefined beyond N=9.178e+08,,negative,-213.728,True
+32,sqrt_affine,True,1.76922e+06,A,X,c<0: undefined beyond N=9.192e+08,,negative,-213.723,True
 32,weibull,True,1.76922e+06,B,B,,,flat,1.52712e-10,True
 32,weibull_survival,True,1.76922e+06,D,D,,,falling,-1.06638,True
 33,amdahl,True,2.41041,B,B,,,rising,0.0153233,True
+33,broken_power,True,2.41041,C,C,,,falling,-0.376137,True
 33,double_gompertz,True,2.41041,D,D,,,falling,-0.207631,True
 33,double_power,True,2.41041,C,C,,,falling,-0.342403,True
 33,electrolyte,True,2.41041,F,F-,,,negative,-136.096,True
 33,electrolyte2,True,2.41041,F,F+,c5<0: diverges upward,,negative,233.903,True
 33,f,True,2.41041,D,D,,,falling,-0.389757,True
+33,floor_double_power,True,2.41041,B,B,,,falling,-0.342403,True
 33,g,True,2.41041,A,F-,b8<0,,negative,-25.5431,True
 33,gamma_peak,True,2.41041,D,D,,,falling,-0.336766,True
 33,gen_hamann,True,2.41041,D,D,,,falling,-0.309276,True
@@ -1052,15 +1118,17 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 33,power_law,True,2.41041,A,A,,,rising,0.173324,True
 33,quad_peak,True,2.41041,F,F-,,,negative,-282.741,True
 33,richards,True,2.41041,B,B,,,flat,2.6587e-16,True
-33,sqrt_affine,True,2.41041,A,X,c<0: undefined beyond N=1358,,negative,-283.908,True
+33,sqrt_affine,True,2.41041,A,X,c<0: undefined beyond N=1856,,negative,-283.593,True
 33,weibull,True,2.41041,B,B,,,flat,0,True
 33,weibull_survival,True,2.41041,D,D,,,falling,-0.308726,True
 34,amdahl,True,6,B,B,,,rising,9.04693,False
+34,broken_power,True,6,C,A,q<0: grows as N^1.43,,explosive,30.0658,False
 34,double_gompertz,True,6,D,D,dormant: |b| < 1e-9 (near-constant over the window; the limit is still 0),,flat,-1.02033e-16,False
 34,double_power,True,6,C,C,,,nonmono,-1.16766,False
 34,electrolyte,True,6,F,F+,b4<0: diverges upward,,explosive,46.2515,False
 34,electrolyte2,True,6,F,F+,c5<0: diverges upward,,explosive,82.746,False
 34,f,True,6,D,D,,,rising,9.04693,False
+34,floor_double_power,False,6,B,B,non-finite params,,,,False
 34,g,True,6,A,A,,,explosive,26.686,False
 34,gamma_peak,True,6,D,D,,,explosive,45.7485,False
 34,gen_hamann,True,6,D,D,,,nonmono,-1.1768,False
@@ -1088,14 +1156,16 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 34,weibull,True,6,B,B,,,rising,9.89692,False
 34,weibull_survival,False,6,D,D,non-finite params,,,,False
 40,amdahl,True,320,B,B,,,rising,0.221454,True
+40,broken_power,True,320,C,A,q<0: grows as N^0.215,,rising,1.12335,True
 40,double_gompertz,True,320,D,D,dormant: |b| < 1e-9 (near-constant over the window; the limit is still 0),,flat,0,True
 40,double_power,True,320,C,A,b>c: grows as N^0.217,,rising,1.13783,True
 40,electrolyte,True,320,F,F-,,,negative,-106.828,True
 40,electrolyte2,True,320,F,F+,c5<0: diverges upward,,explosive,506.009,True
 40,f,True,320,D,D,,,falling,-1.58941,True
+40,floor_double_power,True,320,B,A,b>c: grows as N^0.42,,rising,1.64683,True
 40,g,True,320,A,F-,b8<0,,negative,-7.68552,True
 40,gamma_peak,True,320,D,D,,,nonmono,-1.5988,True
-40,gen_hamann,True,320,D,D,,,nonmono,-0.476764,True
+40,gen_hamann,True,320,D,D,,,nonmono,-0.473674,True
 40,gen_lamb_oseen,True,320,C,A,b>c: grows as N^0.216,,rising,1.12495,True
 40,gen_planck,True,320,D,D,,,nonmono,-0.559355,True
 40,gompertz,True,320,B,B,,,flat,0.00988135,True
@@ -1120,11 +1190,13 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 40,weibull,True,320,B,B,,,rising,0.0698592,True
 40,weibull_survival,True,320,D,D,,,rising,0.0698595,True
 41,amdahl,True,32,B,B,,,rising,0.161802,True
+41,broken_power,True,32,C,C,,,falling,-0.566689,True
 41,double_gompertz,True,32,D,D,,,falling,-0.489102,True
 41,double_power,True,32,C,C,,,falling,-0.58832,True
 41,electrolyte,True,32,F,F-,,,negative,-85.097,True
 41,electrolyte2,True,32,F,F-,,,negative,-476.097,True
 41,f,True,32,D,D,,,falling,-0.740861,True
+41,floor_double_power,True,32,B,B,,,falling,-0.58832,True
 41,g,True,32,A,F-,b8<0,,negative,-29.2165,True
 41,gamma_peak,True,32,D,D,,,falling,-0.571536,True
 41,gen_hamann,True,32,D,D,,,falling,-0.567694,True
@@ -1136,18 +1208,18 @@ dataset_id,func_name,converged,x_max,nominal,realised,note,pole_x,horizon_10x,ho
 41,hamann,True,32,D,D,,,falling,-0.571536,True
 41,hamel,True,32,C,C,,,falling,-0.633356,True
 41,hayes,True,32,C,C,,,falling,-0.664103,True
-41,hill,True,32,B,B,,,flat,0.000276138,True
+41,hill,True,32,B,B,,,flat,0.000276146,True
 41,hill_survival,True,32,D,D,,,falling,-0.498344,True
 41,linear,True,32,A,A,,,explosive,10.5694,True
 41,log_linear,True,32,A,A,,,rising,0.658579,True
 41,logistic,True,32,B,B,,,flat,1.72285e-08,True
 41,lognormal_peak,True,32,E,E,,,falling,-0.624073,True
-41,mm,True,32,B,B,,,rising,0.161804,True
+41,mm,True,32,B,B,,,rising,0.161803,True
 41,neg_exp,True,32,B,B,,,flat,0.00639167,True
 41,planck,True,32,D,D,,,falling,-0.559415,True
 41,power_law,True,32,A,A,,,rising,1.10965,True
 41,quad_peak,True,32,F,F-,,,negative,-312.984,True
-41,richards,True,32,B,B,,,flat,4.56836e-08,True
-41,sqrt_affine,True,32,A,X,c<0: undefined beyond N=7.499e+04,,negative,-313.303,True
+41,richards,True,32,B,B,,,flat,4.57006e-08,True
+41,sqrt_affine,True,32,A,X,c<0: undefined beyond N=7.5e+04,,negative,-313.304,True
 41,weibull,True,32,B,B,,,flat,0,True
 41,weibull_survival,True,32,D,D,,,falling,-0.501603,True

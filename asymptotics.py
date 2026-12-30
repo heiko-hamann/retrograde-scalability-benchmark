@@ -52,7 +52,8 @@ FAMILIES = {
                           "gumbel", "lognormal_peak", "gen_hamann"],
     "rational + polynomial": ["planck", "electrolyte", "electrolyte2",
                               "quad_peak", "double_power"],
-    "SR-discovered": ["sqrt_affine", "double_gompertz"],
+    "SR-discovered": ["sqrt_affine", "double_gompertz",
+                      "broken_power", "floor_double_power"],
     "heterogeneous interference": ["gen_lamb_oseen", "gen_planck",
                                    "hill_survival", "weibull_survival"],
 }
@@ -287,6 +288,26 @@ ASYMPTOTICS = {
         r"$a,K>0$, $b\in[0.01,15]$, $d\in[0.1,20]$ enforced (decline forced)",
         r"$K$, $d$",
         r"stretched- ($d<1$) or compressed- ($d>1$) exponential tail"),
+    "broken_power": Asymptotic(
+        r"A (x/x_0)^{p} \;(x<x_0),\; A (x/x_0)^{-q} \;(x\ge x_0)",
+        "SR-discovered",
+        "sharp switch between two power laws",
+        "C", r"A x_0^{q} N^{-q}",
+        r"$A,x_0>0$, $p\in[-15,15]$, $q\in[-15,20]$ enforced; declines iff "
+        r"$q>0$, plateaus iff $q=0$, grows iff $q<0$",
+        r"$q$",
+        r"$x_0$ and $q$ are unidentified while the window ends before the break"),
+    "floor_double_power": Asymptotic(
+        r"y_0 + a x^{b} / (1 + (x/K)^{c})",
+        "SR-discovered",
+        "constant plus double power, five parameters",
+        "B", r"y_0 \;(c>b)",
+        r"$y_0\ge 0$, $a,K>0$, $b\in[0.01,15]$, $c\in[0.1,20]$ enforced; "
+        r"tends to $y_0$ iff $c>b$ (to 0 if also $y_0=0$), plateaus iff "
+        r"$c=b$, grows iff $c<b$",
+        r"$y_0$, $b-c$",
+        r"the limit $y_0$ equals the value at $x\to 0$; the approach is "
+        r"slow when $c-b$ is small"),
     "hill_survival": Asymptotic(
         r"C (x/K)^{b} e^{-(x/L)^{d}} / (1 + (x/K)^{b})",
         "heterogeneous interference",
@@ -559,6 +580,17 @@ def class_of_fit_detail(func_name: str, params, x_max: float | None = None,
         b, c = p[1], p[3]
         if c > b:
             return "C", ""
+        if c < b:
+            return "A", f"b>c: grows as N^{b - c:.3g}"
+        return "B", "b=c (plateau)"
+    if n == "broken_power":                         # tail A x0^q x^(-q)
+        s = _sgn(p[3])
+        return ("C", "") if s > 0 else (("A", f"q<0: grows as N^{-p[3]:.3g}")
+                                        if s < 0 else ("B", "q=0 (plateau)"))
+    if n == "floor_double_power":                   # y0 + a K^c x^(b-c)
+        y0, b, c = p[0], p[2], p[4]
+        if c > b:
+            return ("B", "") if y0 > 0 else ("C", "y0=0 (double_power)")
         if c < b:
             return "A", f"b>c: grows as N^{b - c:.3g}"
         return "B", "b=c (plateau)"

@@ -4,9 +4,8 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-3776ab.svg)](requirements.txt)
 
-Data and code for the paper **Descriptive Universality in Retrograde
-Scalability: A Few Laws Fit Curves from Ten Fields but Disagree Beyond the
-Measured Window** (Heiko Hamann, manuscript in preparation for submission).
+Data and code for the paper **Common Scalability Laws Across
+Ten Fields and the Limits of Locating the Optimum** (Heiko Hamann, manuscript in preparation for submission).
 
 Many systems perform best at an intermediate size: robot swarms, road traffic,
 animal groups, electrolytes, databases. Adding members (robots, cars, threads) first helps, then hurts.
@@ -22,10 +21,11 @@ measured sizes.
 - **32 curves** of performance versus system size: 30 traced from published
   figures, one supplied by the authors of its study, one from our own
   simulation, each with its source (`datasets/SOURCES.csv`).
-- **32 candidate laws** in 30 families, from Amdahl and Gunther's universal
+- **34 candidate laws** in 32 families, from Amdahl and Gunther's universal
   scalability law to peaked and saturating forms, each fitted to every curve.
   Four of them are derived from a model in which parallel tasks lose output to
-  interference.
+  interference, and two were suggested by a symbolic-regression search on the
+  curves (EqFind).
 - **Three traffic cellular automata** (Nagel-Schreckenberg and two variants)
   with all raw runs, as controls whose mechanism is known.
 - **Window and extrapolation analyses**: laws fitted to the first part of a
@@ -35,14 +35,14 @@ measured sizes.
 
 ## The function library
 
-Each curve is fitted with 32 candidate laws. They differ most in what they
+Each curve is fitted with 34 candidate laws. They differ most in what they
 predict beyond the data, so the paper groups them into six classes by their
 behavior at large size: persistent growth, a nonzero ceiling, algebraic decline,
 exponential-family decline, lognormal decline, or a local polynomial that
 eventually turns or diverges. Supplementary Table S2 of the paper gives the
 formulas, parameters and origins; `functions.py` implements them.
 
-![The 32 laws in six classes, each drawn with typical parameters, with its formula.](assets/function_library.png)
+![The 34 laws in six classes, each drawn with typical parameters, with its formula.](assets/function_library.png)
 
 ## Quick start
 
@@ -59,7 +59,7 @@ Fig. 4. It writes the paper's numbers, tables
 and figures under `paper/` and ends with
 
 ```
-205 of 205 numbers of the paper reproduced
+221 of 221 numbers of the paper reproduced
 ```
 
 or lists every number that differs (exit status 1).
@@ -170,6 +170,9 @@ cite its source as well as this benchmark.
 
 ## Versions
 
+- **v1.1.0** (30 December 2026): 34 laws. Adds the broken power law and the
+  double power law with a constant, both chosen after seeing the curves; all
+  analyses rerun with them. New paper title.
 - **v1.0.0** (December 2026): 32 laws. Adds four laws of the interference model
   (generalized Lamb-Oseen, generalized Planck, Hill and Weibull activation ×
   survival), all analyses rerun with them, Fig. 3, and an exploratory selection
@@ -191,8 +194,8 @@ If you use the benchmark, please cite the paper and this repository
 ```bibtex
 @unpublished{hamann2026scalability,
   author = {Hamann, Heiko},
-  title  = {Descriptive Universality in Retrograde Scalability: A Few Laws Fit
-            Curves from Ten Fields but Disagree Beyond the Measured Window},
+  title  = {Common Scalability Laws Across Ten Fields and the Limits of
+            Locating the Optimum},
   year   = {2026},
   note   = {Manuscript in preparation. Data and code:
             https://github.com/heiko-hamann/retrograde-scalability-benchmark}

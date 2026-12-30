@@ -76,6 +76,7 @@ SHORT = {"gen_lamb_oseen": "gen. Lamb–Oseen", "gen_planck": "gen. Planck",
          "gen_hamann": "gen. interference", "electrolyte2": "ext. Kohlrausch",
          "hill_survival": "Hill act.×surv.",
          "weibull_survival": "Weibull act.×surv.",
+         "broken_power": "broken power", "floor_double_power": "const. + dbl. power",
          "gamma_peak": "gamma peak", "lognormal_peak": "lognormal peak"}
 RIVALS = {}                  # v1 -> [(family, form, delta AICc)], set in main
 RIV_LINES = {}               # v1 -> [[(family, form, delta), ...], ...]
@@ -420,8 +421,11 @@ def legend(P, ri, col, span):
     notes = ["Shades of one hue are different forms of one class.",
              "Dots: the curve; line: the form selected by AICc.",
              "Dashed: other families within ΔAICc < 2, named with their ΔAICc."]
-    if span >= 4:
-        notes = [" ".join(notes)]
+    if span >= 4:                    # one line if it fits, otherwise two
+        t = P.bg.text(0, 0, " ".join(notes), fontsize=FS_META)
+        fits = P.width(t) <= w
+        t.remove()
+        notes = [" ".join(notes)] if fits else [" ".join(notes[:2]), notes[2]]
     for k, note in enumerate(notes):
         P.text(x0, top - 19.0 - nrow * 10.5 - 1.5 - k * 7.5, note,
                fontsize=FS_META, color="#666666", maxw=w)

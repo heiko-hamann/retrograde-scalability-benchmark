@@ -393,6 +393,33 @@ def weibull_survival(x, C, b, K, d, L):
     return np.where(np.isfinite(out), out, np.nan)
 
 
+def broken_power(x, A, x0, p, q):
+    """Broken power law: A·(x/x0)^p below x0, A·(x/x0)^(−q) from x0 on.
+
+    A sharp switch between two limiting factors; p = q = 1 is min(a·x, b/x).
+    Suggested by symbolic regression (eqfind, 29 Dec 2026) on v1 ds30, i.e.
+    chosen after seeing the corpus.  q < 0 keeps growing after the break.
+    Nests power_law (q = −p).
+    """
+    with np.errstate(all="ignore"):
+        u = np.asarray(x, dtype=float) / x0
+        out = A * np.where(u < 1, u ** p, u ** (-q))
+    return np.where(np.isfinite(out), out, np.nan)
+
+
+def floor_double_power(x, y0, a, b, K, c):
+    """Constant + double power law: y0 + a·x^b / (1 + (x/K)^c), y0 >= 0.
+
+    y0 is the value at x -> 0 and, when c > b, also the limit at x -> inf.
+    Suggested by symbolic regression (eqfind, 29 Dec 2026) on v1 ds28, i.e.
+    chosen after seeing the corpus.  Five parameters.  Nests double_power
+    (y0 = 0).
+    """
+    with np.errstate(all="ignore"):
+        out = y0 + a * x ** b / (1.0 + (x / K) ** c)
+    return np.where(np.isfinite(out), out, np.nan)
+
+
 def gamma_peak(x, a, b, c):
     """Gamma-shaped peak: a·x^b·exp(−c·x).
 
@@ -809,6 +836,33 @@ def _make_registry():
             primitives=["power", "exponential"],
             requires_positive_x=True,
         ),
+        # Suggested by symbolic regression with eqfind (29 Dec 2026); passed
+        # the inclusion rule in analysis_candidate_forms.py.  Appended LAST so
+        # the RNG streams of the 32 earlier forms do not change.
+        FitFunction(
+            name="broken_power",
+            display_name="Broken power law",
+            func=broken_power,
+            param_names=["A", "x0", "p", "q"],
+            n_params=4,
+            default_p0_key="broken_power",
+            bounds=PARAM_BOUNDS["broken_power"],
+            formula="A·(x/x0)^p for x < x0; A·(x/x0)^(−q) for x ≥ x0",
+            primitives=["power", "piecewise"],
+            requires_positive_x=True,
+        ),
+        FitFunction(
+            name="floor_double_power",
+            display_name="Constant + double power",
+            func=floor_double_power,
+            param_names=["y0", "a", "b", "K", "c"],
+            n_params=5,
+            default_p0_key="floor_double_power",
+            bounds=PARAM_BOUNDS["floor_double_power"],
+            formula="y0 + a·x^b/(1 + (x/K)^c)",
+            primitives=["constant", "power", "rational"],
+            requires_positive_x=True,
+        ),
     ]
 
 
@@ -854,6 +908,9 @@ FUNC_COLORS = [
     "#e7ba52",  # gen_planck       mustard
     "#cedb9c",  # hill_survival    pale olive
     "#de9ed6",  # weibull_survival orchid
+    # symbolic regression with eqfind (29 Dec 2026)
+    "#843c39",  # broken_power       brick
+    "#5254a3",  # floor_double_power indigo
 ]
 
 

@@ -36,7 +36,9 @@ ROWS = [
     [("A", ["linear", "power_law", "log_linear", "g", "sqrt_affine"])],
     [("B", ["amdahl", "mm", "neg_exp", "hill", "logistic", "gompertz",
             "weibull", "richards"])],
-    [("C", ["hamel", "hayes", "gunther", "double_power", "gen_lamb_oseen"])],
+    [("B", ["floor_double_power"]),
+     ("C", ["hamel", "hayes", "gunther", "double_power", "gen_lamb_oseen",
+            "broken_power"])],
     [("D", ["f", "hamann", "gamma_peak", "gumbel", "planck", "gen_hamann",
             "double_gompertz", "gen_planck"])],
     [("D", ["hill_survival", "weibull_survival"]),
@@ -62,6 +64,8 @@ SHAPE = {
     "hayes": dict(a6=4.0, b6=1.0),
     "gunther": dict(a1=0.1, b1=0.05, c1=1.0),
     "double_power": dict(a=1.0, b=1.5, K=3.0, c=3.0),
+    "floor_double_power": dict(y0=0.4, a=1.0, b=2.0, K=3.0, c=4.5),
+    "broken_power": dict(A=1.0, x0=4.0, p=1.0, q=1.0),
     "gen_lamb_oseen": dict(a=1.0, b=1.2, K=3.5, d=2.4),
     "f": dict(a7=1.0, b7=0.5),
     "hamann": dict(a2=1.0, b2=1.5, c2=-0.6),
@@ -79,7 +83,9 @@ SHAPE = {
     "quad_peak": dict(a=0.0, b=1.0, c=-0.12),
 }
 # formulas set inline where the table's version stacks a fraction
-INLINE = {"lognormal_peak": r"a\,\exp(-(\ln x-\mu)^{2}/2\sigma^{2})"}
+INLINE = {"lognormal_peak": r"a\,\exp(-(\ln x-\mu)^{2}/2\sigma^{2})",
+          # left and right of the break x_0 (for p, q > 0)
+          "broken_power": r"A(x/x_0)^{p}\ \mathrm{or}\ A(x/x_0)^{-q}"}
 NCOL = 8
 INK, MUTED = "#333333", "#888888"
 

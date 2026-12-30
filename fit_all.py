@@ -389,6 +389,20 @@ def scale_p0(p0: np.ndarray, func_name: str,
         p[0] = 1.0
         shape = float(_FM[func_name].func(np.array([max(x_peak, 1e-9)]), *p)[0])
         p[0] = max(y_max / shape, 1e-300) if np.isfinite(shape) and shape > 0 else y_max
+    elif func_name == "broken_power":
+        # p = [A, x0, p, q]: break at the data's peak, height y_max
+        p[0] = max(y_max, 1e-300)
+        p[1] = max(float(x_peak), 1e-9)
+    elif func_name == "floor_double_power":
+        # p = [y0, a, b, K, c]: y0 from the first (smallest-x) point, K at the
+        # peak, a so that f(K) = y0 + a K^b / 2 ~ y_max.  A curve that starts
+        # near its maximum starts from its minimum instead.
+        y_first = float(y[np.argmin(x)]) if len(y) > 0 else 0.0
+        if y_first > 0.9 * y_max:
+            y_first = float(np.min(y))
+        p[0] = max(y_first, 1e-3 * y_max)
+        p[3] = max(float(x_peak), 1e-9)
+        p[1] = max(2.0 * (y_max - p[0]) / max(p[3] ** p[2], 1e-300), 1e-300)
     elif func_name == "double_gompertz":
         # p = [a, b, c]; plateau ≈ a for small |b|; collapse where
         # e^(c·x) ~ ln(1/|b|) → with b=-0.02, put it at ~2/3 of the range:

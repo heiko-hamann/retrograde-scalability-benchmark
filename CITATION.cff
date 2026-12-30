@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these data or this code, please cite the paper (preferred-citation) and this repository."
-title: "Retrograde scalability benchmark: data and code for 'Descriptive Universality in Retrograde Scalability'"
+title: "Retrograde scalability benchmark: data and code for 'Common Scalability Laws Across Ten Fields'"
 type: dataset
 authors:
   - family-names: Hamann
@@ -19,11 +19,11 @@ keywords:
   - benchmark
 # Fill in when the archived copy exists (for example on Zenodo):
 # doi: "10.5281/zenodo.XXXXXXX"
-version: "1.0.0"
-date-released: "2026-12-21"
+version: "1.1.0"
+date-released: "2026-12-30"
 preferred-citation:
   type: article
-  title: "Descriptive Universality in Retrograde Scalability: A Few Laws Fit Curves from Ten Fields but Disagree Beyond the Measured Window"
+  title: "Common Scalability Laws Across Ten Fields and the Limits of Locating the Optimum"
   authors:
     - family-names: Hamann
       given-names: Heiko

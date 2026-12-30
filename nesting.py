@@ -69,6 +69,11 @@ NESTED_EMBED = [
     ("gen_planck",     "planck",  lambda p: ([p[0] / p[2], p[1] - 1.0,
                                               1.0 / p[2], 1.0]
                                              if _pos(p[2]) else None)),
+    # symbolic regression with eqfind (29 Dec 2026)
+    #   a x^b = broken_power(A=a, x0=1, p=b, q=-b)
+    ("broken_power", "power_law", lambda p: [p[0], 1.0, p[1], -p[1]]),
+    #   double_power = floor_double_power(y0=0); after every double_power pair
+    ("floor_double_power", "double_power", lambda p: [0.0, p[0], p[1], p[2], p[3]]),
     # sigmoids
     ("richards", "logistic", lambda p: [p[0], p[1], p[2], 1.0]),
     ("weibull",  "neg_exp",  lambda p: ([p[0], 1.0 / p[1], 1.0]

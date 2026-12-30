@@ -47,6 +47,7 @@ FUNC_CLASS = {
     "lognormal_peak": "E",
     "gen_lamb_oseen": "C", "gen_planck": "D",
     "hill_survival": "D", "weibull_survival": "D",
+    "broken_power": "C", "floor_double_power": "B",
     "electrolyte": "F", "electrolyte2": "F", "quad_peak": "F",
 }
 
@@ -70,7 +71,9 @@ FUNC_COLOR = {
     "hill_survival": darken(CLASS_HUE["D"], 0.60),
     "weibull_survival": lighten(CLASS_HUE["D"], 0.60),
     "gen_lamb_oseen": darken(CLASS_HUE["C"], 0.50),
+    "broken_power": lighten(CLASS_HUE["C"], 0.55),
     # class B (yellow): richards is the base
+    "floor_double_power": darken(CLASS_HUE["B"], 0.50),
     "richards": CLASS_HUE["B"],
     "logistic": darken(CLASS_HUE["B"], 0.22),
     "amdahl": lighten(CLASS_HUE["B"], 0.30),
@@ -116,6 +119,8 @@ FUNC_DISPLAY = {
     "gen_planck": "generalized Planck",
     "hill_survival": "Hill activation \u00d7 survival",
     "weibull_survival": "Weibull activation \u00d7 survival",
+    "broken_power": "broken power law",
+    "floor_double_power": "constant + double power",
 }
 
 

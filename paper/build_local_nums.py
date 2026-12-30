@@ -117,10 +117,13 @@ sr = [n for n in names if n in ("sqrt_affine", "double_gompertz")]
 # the four forms derived from heterogeneous interference (revision 2026-12)
 derived = [n for n in names if n in ("gen_lamb_oseen", "gen_planck",
                                      "hill_survival", "weibull_survival")]
-assert len(sr) == 2 and len(derived) == 4 and len(names) == 32
+# the two forms suggested by EqFind (29 Dec 2026)
+eq = [n for n in names if n in ("broken_power", "floor_double_power")]
+assert len(sr) == 2 and len(derived) == 4 and len(eq) == 2 and len(names) == 34
 put("LocFormsSR", len(sr), "functions.FUNCTION_REGISTRY (docstrings: symbolic regression)")
 put("LocFormsDerived", len(derived), "functions.FUNCTION_REGISTRY (heterogeneous interference)")
-put("LocFormsLit", len(names) - len(sr) - len(derived), "functions.FUNCTION_REGISTRY")
+put("LocFormsLit", len(names) - len(sr) - len(derived) - len(eq), "functions.FUNCTION_REGISTRY")
+put("LocFormsEq", len(eq), "functions.FUNCTION_REGISTRY (EqFind search)")
 put("LocFormsMaxK", max(r.n_params for r in reg), "functions.FUNCTION_REGISTRY")
 pairs = nesting.NESTED_EMBED
 put("LocNestedPairs", len(pairs), "nesting.NESTED_EMBED")
@@ -199,13 +202,13 @@ put("LocPeakBeyondDouble", len(short),
 assert (_M["RobSBeforeCapTwoCurvesN"] == _M["RobSBeforeCapTwoCurvesFitBetter"]
         == 2), "prose says 'both eligible curves'"
 inside = S[S.x_hat_opt <= S.x_cut + awr.TIE_TOL]
-assert len(inside) == 3, len(inside)
+assert len(inside) == _M["RobWinBeforeInsideN"], len(inside)
 put("LocInsideMaxRegret", num(inside.regret.max(), 3),
     "window_ladder_summary.csv: before stratum, paired curves, x_hat <= x_cut")
 put("LocInsideMaxCurve", int(inside.loc[inside.regret.idxmax(), "v2_id"]),
     "same row, v2 id")
 
-# ---- library of 28 against 32 forms, and where the fixed-fraction windows end
+# ---- library of 28 against 34 forms, and where the fixed-fraction windows end
 # (paper check 21 Dec 2026, items L4 and L5) --------------------------------
 _new = {"gen_lamb_oseen", "gen_planck", "hill_survival", "weibull_survival"}
 _iw = pd.read_csv("results/analysis/extrapolation_inwindow.csv")
@@ -221,14 +224,22 @@ def _winner_tail(t):
             .set_index(["dataset_id", "cut"]).tail_nrmse.sort_index())
 
 
-_t28, _t32 = _winner_tail(_xf[~_xf.func_name.isin(_new)]), _winner_tail(_xf)
-assert len(_t28) == len(_t32) == len(_iw)
-assert abs(_t32.median() - _iw.tail_nrmse.median()) < 1e-6
-_d = (_t32.groupby("dataset_id").median() - _t28.groupby("dataset_id").median())
+_eq = set(eq)
+_t28 = _winner_tail(_xf[~_xf.func_name.isin(_new | _eq)])
+_t32, _t34 = _winner_tail(_xf[~_xf.func_name.isin(_eq)]), _winner_tail(_xf)
+assert len(_t28) == len(_t32) == len(_t34) == len(_iw)
+put("LocMidLibTail", num(_t32.median(), 3),
+    "extrapolation_full.csv: median tail error of the AICc winner, 32 forms")
+_e = (_t34.groupby("dataset_id").median() - _t32.groupby("dataset_id").median())
+put("LocEqCurvesBetter", int((_e < -1e-9).sum()), "same: curves better with 34 than with 32 forms")
+put("LocEqCurvesWorse", int((_e > 1e-9).sum()), "same: curves worse with 34 than with 32 forms")
+put("LocEqCurvesTie", int((_e.abs() <= 1e-9).sum()), "same: ties")
+assert abs(_t34.median() - _iw.tail_nrmse.median()) < 1e-6
+_d = (_t34.groupby("dataset_id").median() - _t28.groupby("dataset_id").median())
 _lo, _hi = int((_d < -1e-9).sum()), int((_d > 1e-9).sum())
 put("LocOldLibTail", num(_t28.median(), 3),
     "extrapolation_full.csv: median tail error of the AICc winner, 28 forms")
-put("LocLibCurvesBetter", _lo, "same: curves whose median tail error fell with 32 forms")
+put("LocLibCurvesBetter", _lo, "same: curves whose median tail error fell from 28 to 34 forms")
 put("LocLibCurvesWorse", _hi, "same: curves whose median tail error rose")
 put("LocLibCurvesTie", len(_d) - _lo - _hi, "same: curves unchanged")
 put("LocLibSignP", f"{binomtest(_lo, _lo + _hi).pvalue:.2f}", "same: exact two-sided sign test")
@@ -238,6 +249,32 @@ put("LocIWPastN", len(_past), "extrapolation_inwindow.csv: windows ending past t
 put("LocIWPastBeats", int(_past.beats_median.sum()), "same, winner beats the median family")
 put("LocIWBeforeN", len(_bef), "extrapolation_inwindow.csv: windows ending before the optimum")
 put("LocIWBeforeBeats", int(_bef.beats_median.sum()), "same, winner beats the median family")
+
+# how often the added forms change the selection (Results 2.2, 29 Dec 2026)
+from functions import canonical_func_name as _can      # noqa: E402
+_ft = pd.read_csv("results/analysis/aicc_full_table.csv")
+_ft = _ft[_ft.dataset_id.isin(v2) & np.isfinite(_ft.aicc)]
+
+
+def _win(t, by, crit):
+    return (t.sort_values([crit, "func_name"], kind="mergesort").drop_duplicates(by)
+            .set_index(by).func_name.map(_can).sort_index())
+
+
+_w28, _w32, _w34 = (_win(_ft[~_ft.func_name.isin(x)], ["dataset_id"], "aicc")
+                    for x in (_new | _eq, _eq, set()))
+put("LocNewWinChanged", int((_w28 != _w34).sum()), "aicc_full_table.csv: curves whose winning family changes, 28 to 34 forms")
+put("LocEqWinChanged", int((_w32 != _w34).sum()), "same, 32 to 34 forms")
+_pk = pd.read_csv("results/analysis/extrapolation_full_peak.csv")
+_pk = _pk[(_pk.peak_stratum == "before") & np.isfinite(_pk.train_aicc) & np.isfinite(_pk.tail_nrmse)]
+_p28, _p34 = (_win(_pk[~_pk.func_name.isin(x)], ["dataset_id", "f"], "train_aicc") for x in (_new | _eq, set()))
+assert len(_p28) == len(_p34) == _M["RobPBeforeN"]
+put("LocNewPreChanged", int((_p28 != _p34).sum()), "extrapolation_full_peak.csv: pre-optimum windows whose selected family changes, 28 to 34 forms")
+# the losses of the first windows fall into two groups
+_small = S.regret[S.regret <= awr.LARGE_LOSS]
+put("LocSmallLossN", len(_small), "window_ladder_summary.csv: first windows with a loss of at most LARGE_LOSS")
+put("LocSmallLossMax", num(_small.max(), 3), "same, largest of these losses")
+put("LocLargeLossMin", num(S.regret[S.regret > awr.LARGE_LOSS].min(), 3), "same, smallest loss of the others")
 
 # ---- traffic automata -------------------------------------------------------
 AUTO = {"toy_nasch_traffic": "sims/nasch/nasch_raw.csv",
@@ -273,9 +310,9 @@ c6 = c6[c6.dataset.isin(AUTO)]
 uw = c6[c6.kind == "unweighted"].sort_values("aicc").drop_duplicates("dataset")
 ww = c6[c6.kind == "weighted"].sort_values("aicc").drop_duplicates("dataset")
 assert len(uw) == len(ww) == 3
-# prose: with weights the USL or the double power law stays best (L6)
-assert set(ww.func) == {"gunther", "double_power"}, set(ww.func)
-assert set(uw.func) <= _new, set(uw.func)
+# prose: an EqFind form has the lowest AICc, with weights the broken power law
+assert set(ww.func) == {"broken_power"}, set(ww.func)
+assert set(uw.func) <= _eq, set(uw.func)
 put("LocAutoRsqLo", num(uw.r2.min(), 3), "c6_fits.csv: R^2 of the unweighted AICc winner, min over 3 automata")
 put("LocAutoRsqHi", num(uw.r2.max(), 3), "c6_fits.csv: same, max")
 put("LocAutoChiLo", sci(ww.red_chi2.min()), "c6_fits.csv: reduced chi^2 of the weighted winner, min over 3 automata")

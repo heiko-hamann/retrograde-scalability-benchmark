@@ -820,7 +820,8 @@ def paper_nums():
         for fam, tag in (("double_power", "DP"), ("gen_hamann", "GH"),
                          ("gamma_peak", "Ham"), ("gunther", "USL"),
                          ("gen_lamb_oseen", "GLO"), ("gen_planck", "GPL"),
-                         ("hill_survival", "HS"), ("weibull_survival", "WS")):
+                         ("hill_survival", "HS"), ("weibull_survival", "WS"),
+                         ("broken_power", "BP"), ("floor_double_power", "FDP")):
             if fam not in C["forms"]:
                 continue
             f = C["forms"][fam]

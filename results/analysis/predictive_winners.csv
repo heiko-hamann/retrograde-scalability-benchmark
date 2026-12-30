@@ -1,37 +1,37 @@
 dataset_id,dataset_label,description,n_data,aicc_winner,loocv_winner,loocv_best_rmse,holdout_winner,holdout_best_rmse,aicc_loocv_agree,loocv_mean_baseline_rmse,holdout_mean_baseline_rmse,excluded
 1,ds01,Car traffic (1_carTraffic),77,electrolyte2,gen_lamb_oseen,27.0477,f,26.7267,False,113.604,107.51,False
-2,ds02,Car traffic (2_carTraffic),275,gen_lamb_oseen,logistic,357.783,gen_lamb_oseen,357.792,False,483.584,467.086,False
+2,ds02,Car traffic (2_carTraffic),275,broken_power,logistic,357.783,broken_power,356.831,False,483.584,467.086,False
 3,ds03,Denebourg ant foraging,5,linear,lognormal_peak,31.7964,,,False,109.583,,True
 4,ds04,"Robot foraging: 1200 s minus the time to collect all objects, avoid time 3 s, embodied simulation (Lerman, Martinoli & Galstyan 2004, Fig. 3b)",10,lognormal_peak,lognormal_peak,113.954,,,True,222.493,,False
-5,ds05,Task allocation (BruPin 2014),27,sqrt_affine,hill_survival,2.56958,hill_survival,2.43332,False,121.349,122.639,False
-6,ds06,"Robot swarm, base-target (tree formation) scenario: success probability vs robot density at fixed N = 100 (Hamann, Diplomarbeit 2006, Fig. 9.6)",24,hill_survival,hill_survival,0.0668807,hill_survival,0.0635059,True,0.352959,0.35229,False
+5,ds05,Task allocation (BruPin 2014),27,sqrt_affine,hill_survival,2.56962,hill_survival,2.43332,False,121.349,122.639,False
+6,ds06,"Robot swarm, base-target (tree formation) scenario: success probability vs robot density at fixed N = 100 (Hamann, Diplomarbeit 2006, Fig. 9.6)",24,hill_survival,hill_survival,0.0668808,hill_survival,0.0635061,True,0.352959,0.35229,False
 7,ds07,Bucket brigading (7a),8,electrolyte,electrolyte2,3.59898,,,False,20.7187,,False
-8,ds08,Lerman-Galstyan foraging (8a),39,hill_survival,hill_survival,1.81423e-05,gen_planck,2.2259e-05,True,0.000977891,0.000964166,False
+8,ds08,Lerman-Galstyan foraging (8a),39,hill_survival,weibull_survival,1.69792e-05,gen_planck,2.2259e-05,False,0.000977891,0.000964166,False
 9,ds09,Rosenfeld team coordination (9a),29,gen_lamb_oseen,gen_lamb_oseen,0.742693,gen_lamb_oseen,0.72808,True,6.46424,6.40598,False
-10,ds10,Hamann ARCS 2018 network,44,richards,richards,0.0112123,richards,0.011921,True,0.0511614,0.0505645,False
+10,ds10,Hamann ARCS 2018 network,44,floor_double_power,floor_double_power,0.0032191,floor_double_power,0.00335246,True,0.0511614,0.0505645,False
 11,ds11,"Swarm taxis success rate (author's unpublished simulation output, data/11/taxisSuccessRate; no published figure)",51,weibull_survival,weibull_survival,0.0289138,weibull_survival,0.026514,True,0.354178,0.367526,False
 12,ds12,Car traffic (duplicate of ds01),77,electrolyte2,electrolyte2,26.8134,f,26.4521,True,108.138,106.659,True
 13,ds13,"HNO₃ electrolyte conductivity, 20 °C isotherm (Haase 1965; file 13_20)",38,weibull_survival,weibull_survival,0.016217,weibull_survival,0.0170005,True,0.28789,0.289248,False
-14,ds14,"Linear-threshold consensus on a directed random network: polarization speed vs outdegree k at N = 2048 (Mateo, Kuan & Bouffanais 2017, Sci. Rep. 7:10388, Fig. 3, random topology)",20,hill_survival,weibull_survival,0.00258739,hill_survival,0.00296372,False,0.0543085,0.0553627,False
-15,ds15,Coverage (y²/x transform),20,gen_lamb_oseen,gen_lamb_oseen,9.61746,gen_lamb_oseen,9.55969,True,57.7816,55.9985,False
+14,ds14,"Linear-threshold consensus on a directed random network: polarization speed vs outdegree k at N = 2048 (Mateo, Kuan & Bouffanais 2017, Sci. Rep. 7:10388, Fig. 3, random topology)",20,hill_survival,weibull_survival,0.00258739,hill_survival,0.00296409,False,0.0543085,0.0553627,False
+15,ds15,Coverage (y²/x transform),20,floor_double_power,gen_lamb_oseen,9.61747,gen_lamb_oseen,9.55966,False,57.7816,55.9985,False
 16,ds16,"Heterogeneous swarm tracking 2 evasive targets: performance vs number of neighbours k at N = 50 (arXiv:2207.13523, Fig. 1)",44,double_power,double_power,0.00335049,double_power,0.0033024,True,0.0562869,0.0550957,False
-17,ds17,Collective chase-escape dynamics,14,richards,richards,4.49555,,,True,38.6126,,False
+17,ds17,Collective chase-escape dynamics,14,floor_double_power,floor_double_power,0.815974,,,True,38.6126,,False
 18,ds18,"Two competing swarms, both avoid collisions: total pucks collected in 10 min vs total robots (Katz, MSc thesis, Bar-Ilan 2023, Fig. 6.1a)",10,gamma_peak,weibull_survival,1.00954,,,False,13.9905,,False
 19,ds19,LiPF6 electrolyte conductivity vs salt fraction,11,weibull_survival,weibull_survival,0.050138,,,True,1.49431,,False
-20,ds20,Distributed odor source localization,10,gamma_peak,hamann,0.00135614,,,True,0.0071128,,False
+20,ds20,Distributed odor source localization,10,gamma_peak,gamma_peak,0.00135614,,,True,0.0071128,,False
 21,ds21,Cooperative excavation completion time,8,power_law,quad_peak,7.05939,,,False,17.9909,,True
-22,ds22,"MySQL 5.7 sysbench OLTP RW (memory), no proxy: throughput vs client threads (Percona blog 2016; categorical thread axis)",18,weibull_survival,weibull_survival,411.955,weibull_survival,448.612,True,4939.21,4917.24,False
+22,ds22,"MySQL 5.7 sysbench OLTP RW (memory), no proxy: throughput vs client threads (Percona blog 2016; categorical thread axis)",18,weibull_survival,weibull_survival,411.955,weibull_survival,448.611,True,4939.21,4917.24,False
 23,ds23,Robot swarm object manipulation reward,16,planck,planck,0.000191014,planck,0.00019168,True,0.00116811,0.00107947,False
-24,ds24,"Juvenile coho salmon foraging success vs group size, 88 of the 92 groups separable in Fig. 5A (Hintz & Lonzarich 2018)",88,gumbel,quad_peak,2.58536,gumbel,2.74073,False,3.4306,3.62753,False
+24,ds24,"Juvenile coho salmon foraging success vs group size, 88 of the 92 groups separable in Fig. 5A (Hintz & Lonzarich 2018)",88,broken_power,floor_double_power,2.55678,gumbel,2.74073,False,3.4306,3.62753,False
 25,ds25,"Warehouse lifelong MAPF, human-designed layout, RHCR planner, setup 1 (Zhang et al. IJCAI-23, Fig. 5e)",78,hill_survival,hill_survival,0.224566,hill_survival,0.188338,True,1.34562,1.26182,False
 26,ds26,"N-bead swimmer locomotion (neuroevolution, rise-then-fall)",26,hill_survival,gunther,0.00128345,gunther,0.00124243,False,0.00440878,0.00433626,False
-27,ds27,"Multi-robot foraging throughput (s=6, d=1)",35,gen_lamb_oseen,gen_lamb_oseen,1.12479,gen_lamb_oseen,1.11604,True,4.45977,4.48244,False
-28,ds28,Collective decision accuracy vs competition,27,richards,richards,0.0343748,richards,0.0331973,True,0.116112,0.116263,False
-29,ds29,Zero-temperature Ising dynamics on random graphs: mean absorption time vs mean degree (not an order parameter; a relaxation time),41,gen_lamb_oseen,gen_lamb_oseen,9.72755,gen_lamb_oseen,10.1209,True,200.328,204.163,False
-30,ds30,"Sailfish group-hunting model (individual-based simulation): relative per-capita capture rate at T = 0.5 h vs predator group size (Herbert-Read et al. 2016, Fig. 2b)",59,gen_lamb_oseen,gen_lamb_oseen,0.135351,gen_lamb_oseen,0.228828,True,1.60764,1.70068,False
+27,ds27,"Multi-robot foraging throughput (s=6, d=1)",35,floor_double_power,floor_double_power,0.587616,floor_double_power,0.58504,True,4.45977,4.48244,False
+28,ds28,Collective decision accuracy vs competition,27,floor_double_power,floor_double_power,0.00748665,floor_double_power,0.00722299,True,0.116112,0.116263,False
+29,ds29,Zero-temperature Ising dynamics on random graphs: mean absorption time vs mean degree (not an order parameter; a relaxation time),41,floor_double_power,floor_double_power,5.43519,floor_double_power,5.51081,True,200.328,204.163,False
+30,ds30,"Sailfish group-hunting model (individual-based simulation): relative per-capita capture rate at T = 0.5 h vs predator group size (Herbert-Read et al. 2016, Fig. 2b)",59,broken_power,broken_power,0.0353442,broken_power,0.0370631,True,1.60764,1.70068,False
 31,ds31,"Robot foraging with virtual pheromone, 4 source areas: average collection per robot vs swarm size (Font Llenas et al. 2018, Fig. 4, right axis)",13,weibull_survival,weibull_survival,0.0423045,,,True,1.2101,,False
-32,ds32,"MFEM BP1 on 512 BG/Q nodes (16,384 MPI ranks), p = 3: work rate vs grid points per node (Fischer et al. 2020, Fig. 4b)",12,double_power,hill_survival,295658,,,False,1.55857e+07,,False
+32,ds32,"MFEM BP1 on 512 BG/Q nodes (16,384 MPI ranks), p = 3: work rate vs grid points per node (Fischer et al. 2020, Fig. 4b)",12,double_power,hill_survival,291887,,,False,1.55857e+07,,False
 33,ds33,"Li-ion electrolyte conductivity vs Li concentration, electrolyte e (data compiled in Prada et al. 2012, Fig. 4)",25,gen_hamann,gen_hamann,0.0165189,gen_hamann,0.0164511,True,1.9258,1.90645,False
 34,ds34,"Stick pulling, real robots (Ijspeert et al. 2001, Fig. 9 left). n=5 (N=2..6) — EXCLUDED from aggregates on sample-size grounds: AICc's n-k-1 denominator is undefined at k=4 and near-degenerate at k=3, so only k<=2 functions are comparable. Its scientific value is as the truncated window whose ground truth we possess independently (ARGoS toys 107-109); see docs/RESULTS_STICK_PULLING.md and datasets/digitized/34_README.md",5,linear,electrolyte,0.0743105,,,False,0.495437,,True
-40,ds40,"LMAPF-R2 lifelong MAPF throughput, Paris_1_256_small map (Causal PIBT). The published window ends BEFORE the peak (N*=384) — see docs/RESULTS_LMAPF.md B3",10,gen_lamb_oseen,mm,0.0436374,,,False,0.212416,,False
-41,ds41,"Stick pulling, ARGoS regeneration (envelope: optimal total collaboration rate over gripping time, N=2..32, 120 seeds/point; superlinear onset at low N; our own generated data, datasets/generated/toy_stick_pulling_envelope.csv). Registered 30 Aug 2026, v2-only",31,hill_survival,hill_survival,0.0302371,hill_survival,0.0326272,True,0.463512,0.428395,False
+40,ds40,"LMAPF-R2 lifelong MAPF throughput, Paris_1_256_small map (Causal PIBT). The published window ends BEFORE the peak (N*=384) — see docs/RESULTS_LMAPF.md B3",10,broken_power,mm,0.0436374,,,False,0.212416,,False
+41,ds41,"Stick pulling, ARGoS regeneration (envelope: optimal total collaboration rate over gripping time, N=2..32, 120 seeds/point; superlinear onset at low N; our own generated data, datasets/generated/toy_stick_pulling_envelope.csv). Registered 30 Aug 2026, v2-only",31,hill_survival,hill_survival,0.030237,hill_survival,0.0326273,True,0.463512,0.428395,False

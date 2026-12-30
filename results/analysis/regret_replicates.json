@@ -6,8 +6,8 @@
   "regret_fitted": {
    "n": 9,
    "coverage": 1.0,
-   "median": 0.03089916463041875,
-   "p90": 0.12984083231331892
+   "median": 0.002391663820638934,
+   "p90": 0.063357359893885
   },
   "regret_observed_best": {
    "n": 9,
@@ -24,8 +24,8 @@
   "regret_fitted_capped": {
    "n": 9,
    "coverage": 1.0,
-   "median": 0.03089916463041875,
-   "p90": 0.12984083231331892
+   "median": 0.002391663820638934,
+   "p90": 0.063357359893885
   },
   "regret_noise_floor": {
    "n": 9,
@@ -36,12 +36,12 @@
   "paired": {
    "n": 9,
    "n_systems": 3,
-   "median_fitted": 0.03089916463041875,
+   "median_fitted": 0.002391663820638934,
    "median_observed_best": 0.0,
-   "median_diff": 0.03089916463041875,
+   "median_diff": 0.002391663820638934,
    "fitted_better": 0,
    "observed_best_better": 9,
-   "per_system_median_diff": 0.03236380763546424,
+   "per_system_median_diff": 0.003230073250322022,
    "per_system_fitted_better": 0,
    "per_system_observed_best_better": 3
   },
@@ -52,7 +52,7 @@
     "n": 3,
     "regret_fitted": {
      "n": 3,
-     "median": 0.03089916463041875
+     "median": 0.0014965102775067463
     },
     "regret_observed_best": {
      "n": 3,
@@ -63,7 +63,7 @@
     "n": 3,
     "regret_fitted": {
      "n": 3,
-     "median": 0.027386089133107694
+     "median": 0.002391663820638934
     },
     "regret_observed_best": {
      "n": 3,
@@ -74,7 +74,7 @@
     "n": 3,
     "regret_fitted": {
      "n": 3,
-     "median": 0.12945598975041195
+     "median": 0.06250183265420717
     },
     "regret_observed_best": {
      "n": 3,
@@ -255,8 +255,8 @@
   "regret_fitted": {
    "n": 3,
    "coverage": 1.0,
-   "median": 0.011220948631026295,
-   "p90": 0.014676863815346742
+   "median": 0.012475593596363632,
+   "p90": 0.016451923920519064
   },
   "regret_observed_best": {
    "n": 3,
@@ -273,8 +273,8 @@
   "regret_fitted_capped": {
    "n": 3,
    "coverage": 1.0,
-   "median": 0.011220948631026295,
-   "p90": 0.014676863815346742
+   "median": 0.012475593596363632,
+   "p90": 0.016451923920519064
   },
   "regret_noise_floor": {
    "n": 3,
@@ -285,12 +285,12 @@
   "paired": {
    "n": 3,
    "n_systems": 3,
-   "median_fitted": 0.011220948631026295,
+   "median_fitted": 0.012475593596363632,
    "median_observed_best": 0.0,
-   "median_diff": 0.011220948631026295,
+   "median_diff": 0.012475593596363632,
    "fitted_better": 0,
    "observed_best_better": 3,
-   "per_system_median_diff": 0.011220948631026295,
+   "per_system_median_diff": 0.012475593596363632,
    "per_system_fitted_better": 0,
    "per_system_observed_best_better": 3
   },
@@ -301,7 +301,7 @@
     "n": 1,
     "regret_fitted": {
      "n": 1,
-     "median": 0.010027578598074793
+     "median": 0.01020121898348414
     },
     "regret_observed_best": {
      "n": 1,
@@ -312,7 +312,7 @@
     "n": 1,
     "regret_fitted": {
      "n": 1,
-     "median": 0.011220948631026295
+     "median": 0.01744600650155792
     },
     "regret_observed_best": {
      "n": 1,
@@ -323,7 +323,7 @@
     "n": 1,
     "regret_fitted": {
      "n": 1,
-     "median": 0.015540842611426853
+     "median": 0.012475593596363632
     },
     "regret_observed_best": {
      "n": 1,

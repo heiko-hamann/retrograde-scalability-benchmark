@@ -9,29 +9,29 @@
   "P": {
    "bin_diffs": {
     "2-4x": 0.4572748,
-    "4-8x": 0.24110691499999998,
-    "8-infx": 0.041019700000000006
+    "4-8x": 0.176973965,
+    "8-infx": 0.036641652
    },
    "n_cells": 75,
    "n_datasets": 21,
    "n_datasets_both_strata": 18,
    "n_post": 14,
    "n_pre": 43,
-   "p_block": 0.004995004995004995,
-   "p_perm": 0.03996003996003996,
+   "p_block": 0.012987012987012988,
+   "p_perm": 0.07592407592407592,
    "populated_bins": [
     "2-4x",
     "4-8x",
     "8-infx"
    ],
-   "post_median": 0.03538505,
+   "post_median": 0.009337505,
    "pre_higher_in_all_bins": true,
-   "pre_median": 0.106774,
-   "stat": 0.36578004000000003
+   "pre_median": 0.092415,
+   "stat": 0.3471436222857143
   },
   "S": {
    "bin_diffs": {
-    "1-2x": 0.021779060000000003
+    "1-2x": 0.022765670000000002
    },
    "n_cells": 72,
    "n_datasets": 26,
@@ -39,14 +39,14 @@
    "n_post": 67,
    "n_pre": 5,
    "p_block": 1.0,
-   "p_perm": 0.06893106893106893,
+   "p_perm": 0.029970029970029972,
    "populated_bins": [
     "1-2x"
    ],
-   "post_median": 0.00345224,
+   "post_median": 0.00246563,
    "pre_higher_in_all_bins": true,
    "pre_median": 0.0252313,
-   "stat": 0.021779060000000003
+   "stat": 0.022765670000000002
   }
  },
  "interpretation": "descriptive; permutation p-values are not a test of an independent content effect",
@@ -71,18 +71,18 @@
    "ds33",
    "ds41"
   ],
-  "mean_paired_diff": 0.14213001864705882,
+  "mean_paired_diff": 0.14173602058823528,
   "median_dist_f100": 3.19167,
   "median_dist_f125": 2.66356,
   "median_f100": 0.18837,
-  "median_f125": 0.0251292,
-  "median_paired_diff": 0.00031398000000000016,
+  "median_f125": 0.00828851,
+  "median_paired_diff": 0.0008288219999999999,
   "n_better_at_f100": 2,
   "n_pairs": 17,
-  "n_tied": 5,
-  "n_worse_at_f100": 10,
-  "p_sign_test": 0.03857421875,
-  "p_signed_rank": 0.0280561241492436
+  "n_tied": 3,
+  "n_worse_at_f100": 12,
+  "p_sign_test": 0.012939453125,
+  "p_signed_rank": 0.013150364234284668
  },
  "seed": 5042
 }
